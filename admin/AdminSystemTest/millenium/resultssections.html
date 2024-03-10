@@ -1,0 +1,56 @@
+<div class="row">
+	<div class="col-sm-2">
+		<label for="milleniumyear" class="label label-info">Year</label>
+		<select id="milleniumyear" class="form-control">
+            <option value="2018">2018</option>
+            <option value="2017">2017</option>
+			<option value="2016">2016</option>
+            <option value="2015">2015</option>
+			<option value="2014">2014</option>
+			<option value="2014">2013</option>
+			<option value="2014">2012</option>
+			<option value="2014">2011</option>
+			<option value="2014">2010</option>
+			<option value="2014">2009</option>
+			<option value="2014">2007</option>
+			<option value="2014">2006</option>
+			<option value="2014">2005</option>
+			<option value="2014">2004</option>
+			<option value="2014">2003</option>
+			<option value="2014">2002</option>
+			<option value="2014">2001</option>
+            <option value="2014">2000</option>
+		</select>
+        <div id="section1">
+            <input  id="seniorsection" type="radio" value="senior" name="section" checked="checked">
+            <label for="seniorsection" class="label label-success" >Senior</label><br />
+            <input   id="intermediatesection" type="radio" value="intermediate" name="section" >
+            <label for="intermediatesection" class="label label-success">Intermediate</label><br />
+            <input  id="juniorsection" type="radio" value="junior" name="section" >
+            <label for="juniorsection" class="label label-success">Junior</label><br />
+        </div>
+        <div id="section2">
+            <input   id="majorsection" type="radio" value="major" name="section" >
+            <label for="majorsection" class="label label-success">Major</label><br />
+            <input   id="challengerssection" type="radio" value="challengers" name="section">
+            <label for="challengerssection" class="label label-success">Challengers</label>	<br />
+        </div>
+        <div id="section3">
+            <input   id="open" type="radio" value="open" name="section" onclick="sectionchange('open')">
+            <label for="open" class="label label-success">Open</label>	<br />
+            <input   id="under1800" type="radio" value="under1800" name="section">
+            <label for="under1800" class="label label-success">Under 1800</label><br />
+            <input   id="under1400" type="radio" value="under1400" name="section">
+            <label for="under1400" class="label label-success">Under 1400</label><br />
+        </div>
+        <div id="section4">
+            <input   id="open1" type="radio" value="open" name="section">
+            <label for="open1" class="label label-success">Open</label>	<br />
+            <input   id="under1600" type="radio" value="under1600" name="section">
+            <label for="under1600" class="label label-success">Under 1600</label>
+        </div>
+	</div>
+	<div id="milleniumresultsdisplay" class="col-sm-10">
+		<?php require 'results/2018/senior/result.html';?>
+	</div>
+</div>

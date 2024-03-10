@@ -1,0 +1,167 @@
+body
+ {	height:100%;
+	background: -moz-radial-gradient(center, ellipse cover, #c0c0c0 0%, #ffffff 50%, #808080 100%); /* ff3.6+ */
+	background: -webkit-gradient(radial, center center, 0px, center center, 100%, color-stop(0%, #c0c0c0), color-stop(50%, #ffffff), color-stop(100%, #808080)); /* safari4+,chrome */
+	background: -webkit-radial-gradient(center, ellipse cover, #c0c0c0 0%, #ffffff 50%, #808080 100%); /* safari5.1+,chrome10+ */
+	background: -o-radial-gradient(center, ellipse cover, #c0c0c0 0%, #ffffff 50%, #808080 100%); /* opera 11.10+ */
+	background: -ms-radial-gradient(center, ellipse cover, #c0c0c0 0%, #ffffff 50%, #808080 100%); /* ie10+ */
+	background: radial-gradient(ellipse at center, #c0c0c0 0%, #ffffff 50%, #808080 100%); /* w3c */
+	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#c0c0c0', endColorstr='#808080',GradientType=1 );
+}
+p{text-align:justify;}
+
+<pre{font-family: Inconsolata;}
+/*#adminmenu,#logoutadmin,#milleniumdetails,#milleniumdraw {display:none;}*/
+#googlemap{float:right;margin-left:1%;margin-top:2%;width:330px;height:250px;border:double;}
+/*#admin {display: none;}
+#LoginModal {display: none;}
+#loginError {visibility: hidden;}*/
+ #content1, #footer1, #footer2 {
+    margin: 0px auto;
+    background: #fafafa;
+    border: 1px solid #aaa;
+}
+
+#content {
+    width: 80%;
+    border-radius: 3px;
+    padding: 4px;
+ }
+
+#footer1 {
+    width: 79%;
+}
+
+
+#footer2 {
+    width: 78%;
+}
+
+#footer1, #footer2 {
+    height: 3px;
+    border-top-width: 0px;
+    border-bottom-right-radius: 3px;
+    border-bottom-left-radius: 3px;
+}
+
+.Group{font-weight:bold;text-decoration: underline;text-align:center;}
+.Address1 {text-align:center;}
+
+.entryform {background: white; border: 1px solid black;padding:2%;}
+.entryform h3 {text-align: center;font-weight: bold;}
+.entryform p {text-align: center;font-weight: bold;}
+.entryformsection1 span {font-weight: bold;text-decoration: underline; }
+.entryformsection1{margin-top:2%;}
+#section1{display:block;}
+#section2{display:none;}
+#section3{display:none;}
+#section4{display:none;}
+.numberedlist ol {
+  list-style-type: none;
+  counter-reset: item;
+  margin: 0;
+  padding: 0;
+}
+.numberedlist li {
+  display: table;
+  counter-increment: item;
+  text-align: justify;
+  margin-bottom: 0.6em;
+}
+.numberedlistli:before {
+    content: counters(item, ".") ". ";
+    display: table-cell;
+    padding-right: 0.6em;
+}
+.numberedlist li li {
+    margin: 0;
+}
+.numberedlist li li:before {
+    content: counters(item, ".") " ";
+}
+#tournamentvenue{align-content: center;}
+.label-success{background:transparent;color:#000000;font-weight:bold;}
+
+.check-margin10 { margin-left:40px; /* Set as you wish */ }
+
+#uLogFile td {background: #fff;color:#000;border:1px solid black;}
+#LogFile th,{background: #fff;color:#000;border:1px solid black;}
+#uploadLog{font-size: 4;}
+
+$bgDefault   : #e74c3c;
+$bgHighlight : #c0392b;
+$colDefault  : #ff8000;
+$colHighlight: #ffbbbc;
+.navbar-nav {
+    > li {
+      > a {
+        color: $colDefault;
+        &:hover,  &:focus {
+          color: $colHighlight; }}}
+    > .active {
+      > a, > a:hover, > a:focus {
+        color: $colHighlight;
+        background-color: $bgHighlight; }}
+    > .open {
+      > a, > a:hover, > a:focus {
+        color: $colHighlight;
+        background-color: $bgHighlight; }}}
+
+@media(max-width: 991px) {
+body{font-size:16px;line-height:1.0;}
+#headerTitle{display: none;}
+#navTitle{display:inline;font-size:150%;color:#ff8000;}
+.menu{color:#ffffff;}
+}
+
+@media(max-width: 414px) {
+body{font-size:14px;line-height:1.0;}
+#headerTitle{display: none;}
+#navTitle{display:inline;font-size:130%;color:#ff8000;}
+.menu{color:#ffffff;}
+}
+@media(max-width: 320px) {
+body{font-size:10px;line-height:1.0;}
+#headerTitle{display: none;}
+#navTitle{display:inline;font-size:130%;color:#ff8000;}
+.menu{color:#ffffff;}
+}
+@media(max-width: 240px) {
+body{font-size:10px;line-height:1.0;}
+#headerTitle{display: none;}
+#navTitle{display:inline;font-size:130%;color:#ff8000;}
+.menu{color:#ffffff;}
+}
+@media(min-width: 992px) {
+	.navbar-inverse{background:transparent;border:none;}
+    .navbar-default{background:transparent;border:none;}
+	.menu{color:#ff8000;}
+	body{font-size:20px;line-height:1.2;}
+	#navTitle{display:none;}
+	#headerTitle
+{	display: block;
+	font-weight:bold;
+	font-size:400%;
+	text-align:center;
+	vertical-align:top;
+	color:#808080;
+	text-shadow: 3px 3px 0px #2c2e38, 5px 5px 0px #5c5f72;
+	font:'BazarMedium';
+	letter-spacing: 10px;
+
+}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
