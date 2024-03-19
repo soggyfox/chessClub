@@ -1,0 +1,868 @@
+[
+    {
+        "No": 1,
+        "Name": "Nedelcho Cheparinov",
+        "Start No.": 5,
+        "Fed": "BUL",
+        "F-Id": 2905426,
+        "Id": 17619,
+        "F-Rtg": 2120,
+        "Rtg": 2050,
+        "Club": "BULGARIA",
+        "Total": 5.0,
+        "Results": [
+            {
+                "Opponent No.": 12,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 11,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 8,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 2,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 7,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 3,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 2,
+        "Name": "Colm Daly [FM]",
+        "Start No.": 1,
+        "Fed": "IRL",
+        "F-Id": 2500434,
+        "Id": 295,
+        "F-Rtg": 2332,
+        "Rtg": 2249,
+        "Club": "Bray/Greystones",
+        "Total": 5.0,
+        "Results": [
+            {
+                "Opponent No.": 15,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 19,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 5,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 1,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 3,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 8,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 3,
+        "Name": "Killian Delaney",
+        "Start No.": 3,
+        "Fed": "IRL",
+        "F-Id": 2501570,
+        "Id": 5104,
+        "F-Rtg": 2165,
+        "Rtg": 2108,
+        "Club": "Gonzaga",
+        "Total": 4.5,
+        "Results": [
+            {
+                "Opponent No.": 0,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 20,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 10,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 4,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 2,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 1,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 4,
+        "Name": "John Aherne",
+        "Start No.": 12,
+        "Fed": "IRL",
+        "F-Id": 2501805,
+        "Id": 9,
+        "F-Rtg": 1945,
+        "Rtg": 1808,
+        "Club": "Rathmines",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 6,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 16,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 9,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 3,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 10,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 5,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 5,
+        "Name": "Henry Li",
+        "Start No.": 10,
+        "Fed": "IRL",
+        "F-Id": 2508524,
+        "Id": 13498,
+        "F-Rtg": 1966,
+        "Rtg": 2050,
+        "Club": "Gonzaga",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 0,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 13,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 2,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 16,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 8,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 4,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 6,
+        "Name": "Tim McCarthy",
+        "Start No.": 6,
+        "Fed": "IRL",
+        "F-Id": 2500710,
+        "Id": 1032,
+        "F-Rtg": 2039,
+        "Rtg": 1963,
+        "Club": "St. Benildus",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 4,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 15,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 18,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 17,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 9,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 12,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 7,
+        "Name": "Gordon Freeman",
+        "Start No.": 4,
+        "Fed": "IRL",
+        "F-Id": 2501309,
+        "Id": 4153,
+        "F-Rtg": 2141,
+        "Rtg": 2095,
+        "Club": "Gonzaga",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 23,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 21,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 17,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 13,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 1,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 11,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 8,
+        "Name": "Tom O'Gorman",
+        "Start No.": 2,
+        "Fed": "IRL",
+        "F-Id": 2508249,
+        "Id": 13368,
+        "F-Rtg": 2175,
+        "Rtg": 2161,
+        "Club": "Dun Laoghaire",
+        "Total": 3.5,
+        "Results": [
+            {
+                "Opponent No.": 17,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 23,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 1,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 15,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 5,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 2,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 9,
+        "Name": "Gerardo Artola",
+        "Start No.": 7,
+        "Fed": "IRL",
+        "F-Id": 150878,
+        "Id": 13616,
+        "F-Rtg": 1992,
+        "Rtg": 1764,
+        "Club": "Dublin",
+        "Total": 3.5,
+        "Results": [
+            {
+                "Opponent No.": 10,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 14,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 4,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 11,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 6,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 13,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 10,
+        "Name": "Rudolf Tirziman",
+        "Start No.": 18,
+        "Fed": "IRL",
+        "F-Id": 2508664,
+        "Id": 12736,
+        "F-Rtg": 1865,
+        "Rtg": 1920,
+        "Club": "Blanchardstown",
+        "Total": 3.5,
+        "Results": [
+            {
+                "Opponent No.": 9,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 22,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 3,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 14,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 4,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 15,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 11,
+        "Name": "Fiachra Scallan",
+        "Start No.": 20,
+        "Fed": "IRL",
+        "F-Id": 2507528,
+        "Id": 12696,
+        "F-Rtg": 1828,
+        "Rtg": 1720,
+        "Club": "Rathmines",
+        "Total": 3.0,
+        "Results": [
+            {
+                "Opponent No.": 21,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 1,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 23,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 9,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 15,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 7,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 12,
+        "Name": "Shahram Nikrow",
+        "Start No.": 19,
+        "Fed": "IRL",
+        "F-Id": 2506424,
+        "Id": 7132,
+        "F-Rtg": 1836,
+        "Rtg": 1720,
+        "Club": "Dublin",
+        "Total": 3.0,
+        "Results": [
+            {
+                "Opponent No.": 1,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 0,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 15,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 21,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 19,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 6,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 13,
+        "Name": "Ross Beatty",
+        "Start No.": 22,
+        "Fed": "IRL",
+        "F-Id": 2507552,
+        "Id": 13041,
+        "F-Rtg": 1802,
+        "Rtg": 1988,
+        "Club": "St. Benildus",
+        "Total": 3.0,
+        "Results": [
+            {
+                "Opponent No.": 18,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 5,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 20,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 7,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 16,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 9,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 14,
+        "Name": "Agust&#237;n Plaza Reino",
+        "Start No.": 21,
+        "Fed": "IRL",
+        "F-Id": 32083483,
+        "Id": 13539,
+        "F-Rtg": 1803,
+        "Rtg": 1717,
+        "Club": "Enniscorthy",
+        "Total": 3.0,
+        "Results": [
+            {
+                "Opponent No.": 0,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 9,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 22,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 10,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 20,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 18,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 15,
+        "Name": "Bernard Boyle",
+        "Start No.": 14,
+        "Fed": "IRL",
+        "F-Id": 2501830,
+        "Id": 3172,
+        "F-Rtg": 1885,
+        "Rtg": 1808,
+        "Club": "Elm Mount",
+        "Total": 2.5,
+        "Results": [
+            {
+                "Opponent No.": 2,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 6,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 12,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 8,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 11,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 10,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 16,
+        "Name": "Shane Melaugh",
+        "Start No.": 23,
+        "Fed": "IRL",
+        "F-Id": 2509580,
+        "Id": 12055,
+        "F-Rtg": 1801,
+        "Rtg": 1653,
+        "Club": "Elm Mount",
+        "Total": 2.5,
+        "Results": [
+            {
+                "Opponent No.": 0,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 4,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 19,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 5,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 13,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 20,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 17,
+        "Name": "Kieran Rogers",
+        "Start No.": 16,
+        "Fed": "IRL",
+        "F-Id": 2505223,
+        "Id": 4028,
+        "F-Rtg": 1869,
+        "Rtg": 1733,
+        "Club": "Drogheda",
+        "Total": 2.5,
+        "Results": [
+            {
+                "Opponent No.": 8,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 18,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 7,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 6,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 22,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 19,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 18,
+        "Name": "Ravshan Khaydarov",
+        "Start No.": 8,
+        "Fed": "UZB",
+        "F-Id": 14205653,
+        "Id": 13456,
+        "F-Rtg": 1978,
+        "Rtg": 1862,
+        "Club": "Lucan",
+        "Total": 2.5,
+        "Results": [
+            {
+                "Opponent No.": 13,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 17,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 6,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 0,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 21,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 14,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 19,
+        "Name": "G&#225;bor B&#246;lk&#233;ny",
+        "Start No.": 13,
+        "Fed": "HUN",
+        "F-Id": 729043,
+        "Id": 12568,
+        "F-Rtg": 1896,
+        "Rtg": 1781,
+        "Club": "Blanchardstown",
+        "Total": 2.5,
+        "Results": [
+            {
+                "Opponent No.": 0,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 2,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 16,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 22,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 12,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 17,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 20,
+        "Name": "Marin Vlaicevic",
+        "Start No.": 9,
+        "Fed": "CRO",
+        "F-Id": 14512394,
+        "Id": 17643,
+        "F-Rtg": 1972,
+        "Rtg": 1927,
+        "Club": "Rathmines",
+        "Total": 2.0,
+        "Results": [
+            {
+                "Opponent No.": 22,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 3,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 13,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 23,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 14,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 16,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 21,
+        "Name": "Ray O'Rourke",
+        "Start No.": 11,
+        "Fed": "IRL",
+        "F-Id": 2501023,
+        "Id": 1321,
+        "F-Rtg": 1952,
+        "Rtg": 1814,
+        "Club": "Elm Mount",
+        "Total": 1.5,
+        "Results": [
+            {
+                "Opponent No.": 11,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 7,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 0,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 12,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 18,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 22,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 22,
+        "Name": "John Loughran",
+        "Start No.": 17,
+        "Fed": "IRL",
+        "F-Id": 2501562,
+        "Id": 795,
+        "F-Rtg": 1868,
+        "Rtg": 1727,
+        "Club": "Skerries",
+        "Total": 1.0,
+        "Results": [
+            {
+                "Opponent No.": 20,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 10,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 14,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 19,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 17,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 21,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 23,
+        "Name": "Drahoslav Stejskal",
+        "Start No.": 15,
+        "Fed": "CZE",
+        "F-Id": 321435,
+        "Id": 16700,
+        "F-Rtg": 1880,
+        "Rtg": 1852,
+        "Club": "Adare",
+        "Total": 1.0,
+        "Results": [
+            {
+                "Opponent No.": 7,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 8,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 11,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 20,
+                "Result": "L"
+            }
+        ]
+    }
+]

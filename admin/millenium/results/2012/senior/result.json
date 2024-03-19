@@ -1,0 +1,788 @@
+[
+    {
+        "No": 1,
+        "Name": "Petar Arnaudov [IM]",
+        "Start No.": 2,
+        "Fed": "BUL",
+        "F-Id": 2907127,
+        "Id": 13314,
+        "F-Rtg": 2477,
+        "Rtg": 2477,
+        "Club": "\"BULGARIA\"",
+        "Total": 5.0,
+        "Results": [
+            {
+                "Opponent No.": 16,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 9,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 5,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 11,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 2,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 3,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 2,
+        "Name": "Krasimir Rusev [GM]",
+        "Start No.": 1,
+        "Fed": "BUL",
+        "F-Id": 2905434,
+        "Id": 9043,
+        "F-Rtg": 2525,
+        "Rtg": 2525,
+        "Club": "\"BULGARIA\"",
+        "Total": 4.5,
+        "Results": [
+            {
+                "Opponent No.": 10,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 11,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 6,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 4,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 1,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 5,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 3,
+        "Name": "Colm Daly [FM]",
+        "Start No.": 3,
+        "Fed": "IRL",
+        "F-Id": 2500434,
+        "Id": 295,
+        "F-Rtg": 2291,
+        "Rtg": 2242,
+        "Club": "Bray/Greystones",
+        "Total": 4.5,
+        "Results": [
+            {
+                "Opponent No.": 6,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 7,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 4,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 0,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 11,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 1,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 4,
+        "Name": "David Fitzsimons",
+        "Start No.": 4,
+        "Fed": "IRL",
+        "F-Id": 2501961,
+        "Id": 6236,
+        "F-Rtg": 2251,
+        "Rtg": 2265,
+        "Club": "Elm Mount",
+        "Total": 4.5,
+        "Results": [
+            {
+                "Opponent No.": 21,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 12,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 3,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 2,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 14,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 11,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 5,
+        "Name": "John Delaney [FM]",
+        "Start No.": 5,
+        "Fed": "IRL",
+        "F-Id": 2500060,
+        "Id": 318,
+        "F-Rtg": 2244,
+        "Rtg": 2246,
+        "Club": "Blanchardstown Juniors",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 14,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 8,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 1,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 17,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 7,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 2,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 6,
+        "Name": "Rory Delaney",
+        "Start No.": 13,
+        "Fed": "IRL",
+        "F-Id": 2502208,
+        "Id": 5160,
+        "F-Rtg": 1975,
+        "Rtg": 1864,
+        "Club": "Trinity College Dublin",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 3,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 15,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 2,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 21,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 17,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 13,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 7,
+        "Name": "Gordon Freeman",
+        "Start No.": 7,
+        "Fed": "IRL",
+        "F-Id": 2501309,
+        "Id": 4153,
+        "F-Rtg": 2161,
+        "Rtg": 2145,
+        "Club": "Gonzaga",
+        "Total": 3.5,
+        "Results": [
+            {
+                "Opponent No.": 15,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 3,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 14,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 12,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 5,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 19,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 8,
+        "Name": "Conor E. O'Donnell",
+        "Start No.": 20,
+        "Fed": "IRL",
+        "F-Id": 2504243,
+        "Id": 10792,
+        "F-Rtg": 1860,
+        "Rtg": 1944,
+        "Club": "Bray/Greystones",
+        "Total": 3.5,
+        "Results": [
+            {
+                "Opponent No.": 20,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 5,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 9,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 13,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 12,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 14,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 9,
+        "Name": "Richard O'Donovan",
+        "Start No.": 8,
+        "Fed": "IRL",
+        "F-Id": 2500868,
+        "Id": 1263,
+        "F-Rtg": 2098,
+        "Rtg": 2001,
+        "Club": "Phibsboro",
+        "Total": 3.5,
+        "Results": [
+            {
+                "Opponent No.": 18,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 1,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 8,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 14,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 20,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 17,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 10,
+        "Name": "Seamus Duffy",
+        "Start No.": 11,
+        "Fed": "IRL",
+        "F-Id": 2501708,
+        "Id": 378,
+        "F-Rtg": 1995,
+        "Rtg": 1857,
+        "Club": "Bray/Greystones",
+        "Total": 3.5,
+        "Results": [
+            {
+                "Opponent No.": 2,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 20,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 12,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 15,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 18,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 21,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 11,
+        "Name": "Daire McMahon [FM]",
+        "Start No.": 6,
+        "Fed": "IRL",
+        "F-Id": 2500477,
+        "Id": 1139,
+        "F-Rtg": 2229,
+        "Rtg": 2172,
+        "Club": "Rathmines",
+        "Total": 3.0,
+        "Results": [
+            {
+                "Opponent No.": 22,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 2,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 13,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 1,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 3,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 4,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 12,
+        "Name": "Mindaugas Janusaitis",
+        "Start No.": 10,
+        "Fed": "LTU",
+        "F-Id": 12802530,
+        "Id": 12148,
+        "F-Rtg": 2001,
+        "Rtg": 1825,
+        "Club": "Rathmines",
+        "Total": 3.0,
+        "Results": [
+            {
+                "Opponent No.": 19,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 4,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 10,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 7,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 8,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 16,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 13,
+        "Name": "Ronan Magee",
+        "Start No.": 15,
+        "Fed": "IRL",
+        "F-Id": 2503000,
+        "Id": 10470,
+        "F-Rtg": 1951,
+        "Rtg": 1957,
+        "Club": "Tralee",
+        "Total": 3.0,
+        "Results": [
+            {
+                "Opponent No.": 0,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 17,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 11,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 8,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 19,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 6,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 14,
+        "Name": "Robert Kreyssig",
+        "Start No.": 16,
+        "Fed": "GER",
+        "F-Id": 4662881,
+        "Id": 13156,
+        "F-Rtg": 1935,
+        "Rtg": 1935,
+        "Club": "\"GERMANY\"",
+        "Total": 2.5,
+        "Results": [
+            {
+                "Opponent No.": 5,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 19,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 7,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 9,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 4,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 8,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 15,
+        "Name": "Colm Buckley",
+        "Start No.": 19,
+        "Fed": "IRL",
+        "F-Id": 2505916,
+        "Id": 117,
+        "F-Rtg": 1866,
+        "Rtg": 1731,
+        "Club": "Portmarnock",
+        "Total": 2.5,
+        "Results": [
+            {
+                "Opponent No.": 7,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 6,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 22,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 10,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 16,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 20,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 16,
+        "Name": "Melvyn King",
+        "Start No.": 12,
+        "Fed": "IRL",
+        "F-Id": 2503379,
+        "Id": 10214,
+        "F-Rtg": 1978,
+        "Rtg": 1793,
+        "Club": "Malahide",
+        "Total": 2.5,
+        "Results": [
+            {
+                "Opponent No.": 1,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 22,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 17,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 18,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 15,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 12,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 18,
+        "Name": "Terry Creighton",
+        "Start No.": 21,
+        "Fed": "IRL",
+        "F-Id": 2503670,
+        "Id": 4616,
+        "F-Rtg": 1720,
+        "Rtg": 1715,
+        "Club": "Elm Mount",
+        "Total": 2.0,
+        "Results": [
+            {
+                "Opponent No.": 9,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 21,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 20,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 16,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 10,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 0,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 19,
+        "Name": "Eamon Keogh [NM]",
+        "Start No.": 9,
+        "Fed": "IRL",
+        "F-Id": 2500264,
+        "Id": 731,
+        "F-Rtg": 2013,
+        "Rtg": 1843,
+        "Club": "Kilkenny",
+        "Total": 2.0,
+        "Results": [
+            {
+                "Opponent No.": 12,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 14,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 21,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 20,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 13,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 7,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 20,
+        "Name": "Frank McMahon",
+        "Start No.": 17,
+        "Fed": "IRL",
+        "F-Id": 2503395,
+        "Id": 12188,
+        "F-Rtg": 1934,
+        "Rtg": 1869,
+        "Club": "Malahide",
+        "Total": 1.5,
+        "Results": [
+            {
+                "Opponent No.": 8,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 10,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 18,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 19,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 9,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 15,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 21,
+        "Name": "Gerard Buckley",
+        "Start No.": 14,
+        "Fed": "IRL",
+        "F-Id": 2503239,
+        "Id": 3075,
+        "F-Rtg": 1962,
+        "Rtg": 1716,
+        "Club": "Malahide",
+        "Total": 1.5,
+        "Results": [
+            {
+                "Opponent No.": 4,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 18,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 19,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 6,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 10,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 22,
+        "Name": "Paulo Jorge Pereira Barbosa",
+        "Start No.": 18,
+        "Fed": "POR",
+        "F-Id": 1904612,
+        "Id": 12140,
+        "F-Rtg": 1923,
+        "Rtg": 1816,
+        "Club": "\"PORTUGAL\"",
+        "Total": 1.0,
+        "Results": [
+            {
+                "Opponent No.": 11,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 16,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 15,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 0,
+                "Result": "W"
+            }
+        ]
+    }
+]

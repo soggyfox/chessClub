@@ -1,0 +1,643 @@
+[
+    {
+        "No": 1,
+        "Name": "KENNY Mc INTYRE",
+        "Start No.": 2,
+        "Id": 1115,
+        "Rtg": 1369,
+        "Club": "PORTMARNOCK",
+        "Total": 5.5,
+        "Results": [
+            {
+                "Opponent No.": 24,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 10,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 7,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 5,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 6,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 4,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 2,
+        "Name": "PAT Mc CARRICK",
+        "Start No.": 6,
+        "Id": 5802,
+        "Rtg": 1153,
+        "Club": "LONGFORD",
+        "Total": 4.5,
+        "Results": [
+            {
+                "Opponent No.": 25,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 17,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 3,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 9,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 4,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 5,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 3,
+        "Name": "TOM COOPER",
+        "Start No.": 1,
+        "Id": 4853,
+        "Rtg": 1373,
+        "Club": "U.L.",
+        "Total": 4.5,
+        "Results": [
+            {
+                "Opponent No.": 27,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 4,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 2,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 6,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 19,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 15,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 4,
+        "Name": "JOHN M. FERGUSON",
+        "Start No.": 8,
+        "Id": 4314,
+        "Rtg": 1097,
+        "Club": "WICKLOW",
+        "Total": 4.5,
+        "Results": [
+            {
+                "Opponent No.": 14,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 3,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 24,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 21,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 2,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 1,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 5,
+        "Name": "STEVEN SIEW",
+        "Start No.": 13,
+        "Id": 5334,
+        "Rtg": 995,
+        "Club": "DRIMNAGH CASTLE",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 16,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 15,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 13,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 1,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 8,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 2,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 6,
+        "Name": "SEAN Mc CARRICK",
+        "Start No.": 7,
+        "Id": 5389,
+        "Rtg": 1106,
+        "Club": "LONGFORD",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 12,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 15,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 3,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 1,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 9,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 7,
+        "Name": "PAUL A. LEAVY",
+        "Start No.": 5,
+        "Id": 4332,
+        "Rtg": 1249,
+        "Club": "JOBSTOWN",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 20,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 18,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 1,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 8,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 12,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 13,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 8,
+        "Name": "OISIN BENSON",
+        "Start No.": 11,
+        "Id": 5884,
+        "Rtg": 1004,
+        "Club": "Newtown Park",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 12,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 20,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 16,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 7,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 5,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 19,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 9,
+        "Name": "PETER A. Mc GRATH",
+        "Start No.": 3,
+        "Id": 1105,
+        "Rtg": 1330,
+        "Club": "ELM MOUNT",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 19,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 13,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 12,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 2,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 14,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 6,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 10,
+        "Name": "KEITH SIEW",
+        "Start No.": 9,
+        "Id": 5333,
+        "Rtg": 1040,
+        "Club": "DRIMNAGH CASTLE",
+        "Total": 3.5,
+        "Results": [
+            {
+                "Opponent No.": 26,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 1,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 14,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 13,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 16,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 11,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 13,
+        "Name": "LORCAN MERRIMAN",
+        "Start No.": 10,
+        "Id": 892,
+        "Rtg": 1037,
+        "Club": "AYRFIELD",
+        "Total": 3.0,
+        "Results": [
+            {
+                "Opponent No.": 22,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 9,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 5,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 10,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 17,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 7,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 15,
+        "Name": "ANNE B. COUGHLAN",
+        "Start No.": 4,
+        "Id": 251,
+        "Rtg": 1256,
+        "Club": "CORK CITY",
+        "Total": 3.0,
+        "Results": [
+            {
+                "Opponent No.": 23,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 5,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 6,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 22,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 21,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 3,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 18,
+        "Name": "NIALL SHERRY",
+        "Start No.": 14,
+        "Id": 5828,
+        "Rtg": 985,
+        "Club": "FAUGHS",
+        "Total": 3.0,
+        "Results": [
+            {
+                "Opponent No.": 11,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 7,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 17,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 12,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 24,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 26,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 19,
+        "Name": "MICHAEL HANRAHAN",
+        "Start No.": 16,
+        "Id": 5461,
+        "Rtg": 700,
+        "Club": "PORTMARNOCK",
+        "Total": 2.5,
+        "Results": [
+            {
+                "Opponent No.": 9,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 22,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 25,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 24,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 3,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 8,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 20,
+        "Name": "FREDERICK HANRAHAN",
+        "Start No.": 19,
+        "Id": 5457,
+        "Rtg": 550,
+        "Club": "PORTMARNOCK",
+        "Total": 2.5,
+        "Results": [
+            {
+                "Opponent No.": 7,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 8,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 22,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 26,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 11,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 24,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 21,
+        "Name": "GARETH MURPHY",
+        "Start No.": 12,
+        "Id": 3686,
+        "Rtg": 998,
+        "Club": "St. BENILDUS/DUNDRUM",
+        "Total": 2.0,
+        "Results": [
+            {
+                "Opponent No.": 17,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 25,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 11,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 4,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 15,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 16,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 23,
+        "Name": "LOUISA-MAY HANRAHAN",
+        "Start No.": 17,
+        "Id": 5455,
+        "Rtg": 688,
+        "Club": "PORTMARNOCK",
+        "Total": 2.0,
+        "Results": [
+            {
+                "Opponent No.": 15,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 16,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 26,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 11,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 22,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 25,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 24,
+        "Name": "JOHANNA LOWRY-O'REILLY",
+        "Start No.": 18,
+        "Id": 5535,
+        "Rtg": 642,
+        "Club": "RATHMINES",
+        "Total": 1.0,
+        "Results": [
+            {
+                "Opponent No.": 1,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 26,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 4,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 19,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 18,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 20,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 27,
+        "Name": "PAUL RUSSELL",
+        "Start No.": 15,
+        "Id": 4805,
+        "Rtg": 964,
+        "Club": "LUCAN",
+        "Total": 0.0,
+        "Results": [
+            {
+                "Opponent No.": 3,
+                "Result": "L"
+            }
+        ]
+    }
+]

@@ -1,0 +1,2342 @@
+[
+    {
+        "No": 1,
+        "Name": "Kavin Venkatesan",
+        "Start No.": 12,
+        "Id": 17739,
+        "Rtg": 1150,
+        "Club": "St. Benildus",
+        "Total": 6.0,
+        "Results": [
+            {
+                "Opponent No.": 68,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 44,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 2,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 4,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 11,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 5,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 2,
+        "Name": "Richard Sheahan",
+        "Start No.": 28,
+        "Id": 17570,
+        "Rtg": 955,
+        "Club": "Rathmines",
+        "Total": 5.0,
+        "Results": [
+            {
+                "Opponent No.": 60,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 26,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 1,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 34,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 20,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 13,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 3,
+        "Name": "William Hackett",
+        "Start No.": 15,
+        "Id": 17542,
+        "Rtg": 1133,
+        "Club": "Malahide",
+        "Total": 5.0,
+        "Results": [
+            {
+                "Opponent No.": 45,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 62,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 0,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 35,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 36,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 11,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 4,
+        "Name": "Yubo Wang",
+        "Start No.": 33,
+        "Id": 17716,
+        "Rtg": 912,
+        "Club": "Rathmines",
+        "Total": 4.5,
+        "Results": [
+            {
+                "Opponent No.": 0,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 14,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 18,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 1,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 10,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 34,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 5,
+        "Name": "Jimmy Deneher",
+        "Start No.": 5,
+        "Id": 13376,
+        "Rtg": 1282,
+        "Club": "Malahide",
+        "Total": 4.5,
+        "Results": [
+            {
+                "Opponent No.": 30,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 15,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 27,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 31,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 24,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 1,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 6,
+        "Name": "Nikolai Dimitrov",
+        "Start No.": 22,
+        "Id": 17485,
+        "Rtg": 1017,
+        "Club": "Skerries",
+        "Total": 4.5,
+        "Results": [
+            {
+                "Opponent No.": 25,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 31,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 64,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 14,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 26,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 7,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 7,
+        "Name": "Desmond Martin",
+        "Start No.": 10,
+        "Id": 864,
+        "Rtg": 1172,
+        "Club": "Naomh Barr&#243;g",
+        "Total": 4.5,
+        "Results": [
+            {
+                "Opponent No.": 65,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 27,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 47,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 12,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 33,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 6,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 8,
+        "Name": "Rohan Devereux",
+        "Start No.": 16,
+        "Id": 17990,
+        "Rtg": 1102,
+        "Club": "Gonzaga",
+        "Total": 4.5,
+        "Results": [
+            {
+                "Opponent No.": 58,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 38,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 32,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 11,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 9,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 24,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 9,
+        "Name": "Niall Whelan",
+        "Start No.": 2,
+        "Id": 1674,
+        "Rtg": 1355,
+        "Club": "Rathmines",
+        "Total": 4.5,
+        "Results": [
+            {
+                "Opponent No.": 53,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 66,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 40,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 22,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 8,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 27,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 10,
+        "Name": "Patryk Brozynski",
+        "Start No.": 14,
+        "Id": 17868,
+        "Rtg": 1146,
+        "Club": "Malahide",
+        "Total": 4.5,
+        "Results": [
+            {
+                "Opponent No.": 31,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 60,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 54,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 32,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 4,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 25,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 11,
+        "Name": "Rafael Renji",
+        "Start No.": 35,
+        "Id": 18095,
+        "Rtg": 908,
+        "Club": "Armenian",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 36,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 29,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 22,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 8,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 1,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 3,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 12,
+        "Name": "Tathya Srivastava",
+        "Start No.": 26,
+        "Id": 17544,
+        "Rtg": 982,
+        "Club": "Malahide",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 57,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 69,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 24,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 7,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 13,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 44,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 13,
+        "Name": "Mervyn Honner",
+        "Start No.": 13,
+        "Id": 2831,
+        "Rtg": 1149,
+        "Club": "Bray",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 43,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 28,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 44,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 12,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 2,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 14,
+        "Name": "Gagik Avetisyan",
+        "Start No.": 11,
+        "Id": 18191,
+        "Rtg": 1156,
+        "Club": "Armenian",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 37,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 4,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 39,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 6,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 45,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 40,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 15,
+        "Name": "Nived Binu Daniel",
+        "Start No.": 27,
+        "Id": 13633,
+        "Rtg": 970,
+        "Club": "Rathmines",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 61,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 5,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 34,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 45,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 21,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 43,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 16,
+        "Name": "Atharva Paibir",
+        "Start No.": 31,
+        "Id": 18165,
+        "Rtg": 925,
+        "Club": "Co. DUBLIN",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 28,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 24,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 46,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 25,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 65,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 36,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 17,
+        "Name": "John Lacy",
+        "Start No.": 3,
+        "Id": 3938,
+        "Rtg": 1327,
+        "Club": "Gorey",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 35,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 59,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 51,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 33,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 25,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 19,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 18,
+        "Name": "Kieran Howley",
+        "Start No.": 25,
+        "Id": 3509,
+        "Rtg": 983,
+        "Club": "Balbriggan",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 56,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 34,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 4,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 20,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 63,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 42,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 19,
+        "Name": "Derek Stacey",
+        "Start No.": 24,
+        "Id": 4888,
+        "Rtg": 988,
+        "Club": "Curragh",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 71,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 46,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 31,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 24,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 37,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 17,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 20,
+        "Name": "Seamus Martin",
+        "Start No.": 8,
+        "Id": 871,
+        "Rtg": 1242,
+        "Club": "Malahide",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 59,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 35,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 53,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 18,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 2,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 32,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 21,
+        "Name": "Martin Kelly",
+        "Start No.": 7,
+        "Id": 704,
+        "Rtg": 1274,
+        "Club": "BELFAST",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 0,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 48,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 33,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 59,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 15,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 38,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 22,
+        "Name": "Finn Ellingboe",
+        "Start No.": 21,
+        "Id": 13579,
+        "Rtg": 1018,
+        "Club": "Malahide",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 67,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 53,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 11,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 9,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 58,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 31,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 23,
+        "Name": "Arman Arshakyan",
+        "Start No.": 44,
+        "Id": 18217,
+        "Rtg": 760,
+        "Club": "Armenian",
+        "Total": 4.0,
+        "Results": [
+            {
+                "Opponent No.": 24,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 58,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 71,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 46,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 70,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 33,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 24,
+        "Name": "Benjamin Murray",
+        "Start No.": 9,
+        "Id": 17723,
+        "Rtg": 1186,
+        "Club": "St. Benildus",
+        "Total": 3.5,
+        "Results": [
+            {
+                "Opponent No.": 23,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 16,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 12,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 19,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 5,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 8,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 25,
+        "Name": "Zhengjn Wang",
+        "Start No.": 17,
+        "Id": 17713,
+        "Rtg": 1090,
+        "Club": "Rathmines",
+        "Total": 3.5,
+        "Results": [
+            {
+                "Opponent No.": 6,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 56,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 48,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 16,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 17,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 10,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 26,
+        "Name": "Tom Collins",
+        "Start No.": 6,
+        "Id": 12318,
+        "Rtg": 1279,
+        "Club": "Naomh Barr&#243;g",
+        "Total": 3.5,
+        "Results": [
+            {
+                "Opponent No.": 40,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 2,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 30,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 29,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 6,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 48,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 27,
+        "Name": "Eric Wang",
+        "Start No.": 30,
+        "Id": 17706,
+        "Rtg": 926,
+        "Club": "St. Benildus",
+        "Total": 3.5,
+        "Results": [
+            {
+                "Opponent No.": 55,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 7,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 5,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 47,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 60,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 9,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 28,
+        "Name": "Alik Paronyan",
+        "Start No.": 46,
+        "Id": 18213,
+        "Rtg": 700,
+        "Club": "Armenian",
+        "Total": 3.5,
+        "Results": [
+            {
+                "Opponent No.": 16,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 52,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 13,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 39,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 55,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 29,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 29,
+        "Name": "Tom Butler",
+        "Start No.": 18,
+        "Id": 12683,
+        "Rtg": 1070,
+        "Club": "Rathmines",
+        "Total": 3.5,
+        "Results": [
+            {
+                "Opponent No.": 49,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 11,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 58,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 26,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 31,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 28,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 30,
+        "Name": "Joseph Hand",
+        "Start No.": 42,
+        "Id": 18140,
+        "Rtg": 785,
+        "Club": "St. Benildus",
+        "Total": 3.5,
+        "Results": [
+            {
+                "Opponent No.": 5,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 55,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 26,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 64,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 52,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 50,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 31,
+        "Name": "Daniel Fitzpatrick",
+        "Start No.": 59,
+        "Id": 18250,
+        "Rtg": 700,
+        "Club": "Co. MEATH",
+        "Total": 3.0,
+        "Results": [
+            {
+                "Opponent No.": 10,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 6,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 19,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 5,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 29,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 22,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 32,
+        "Name": "Jack McIntyre",
+        "Start No.": 34,
+        "Id": 17724,
+        "Rtg": 910,
+        "Club": "Rathmines",
+        "Total": 3.0,
+        "Results": [
+            {
+                "Opponent No.": 54,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 8,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 10,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 56,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 20,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 33,
+        "Name": "Ethan Lee",
+        "Start No.": 19,
+        "Id": 17657,
+        "Rtg": 1060,
+        "Club": "Malahide",
+        "Total": 3.0,
+        "Results": [
+            {
+                "Opponent No.": 63,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 0,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 21,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 17,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 7,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 23,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 34,
+        "Name": "Paul Leavy",
+        "Start No.": 1,
+        "Id": 4332,
+        "Rtg": 1368,
+        "Club": "Jobstown",
+        "Total": 3.0,
+        "Results": [
+            {
+                "Opponent No.": 50,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 18,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 15,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 2,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 47,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 4,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 35,
+        "Name": "Andrew He",
+        "Start No.": 37,
+        "Id": 17710,
+        "Rtg": 864,
+        "Club": "Rathmines",
+        "Total": 3.0,
+        "Results": [
+            {
+                "Opponent No.": 17,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 20,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 43,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 3,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 39,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 53,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 37,
+        "Name": "Michael Bolger",
+        "Start No.": 64,
+        "Id": 17510,
+        "Rtg": 700,
+        "Club": "Naomh Barr&#243;g",
+        "Total": 3.0,
+        "Results": [
+            {
+                "Opponent No.": 14,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 65,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 0,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 50,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 19,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 41,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 38,
+        "Name": "Venkatesan Kandasamy",
+        "Start No.": 32,
+        "Id": 10341,
+        "Rtg": 922,
+        "Club": "St. Benildus",
+        "Total": 3.0,
+        "Results": [
+            {
+                "Opponent No.": 66,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 8,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 36,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 56,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 0,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 21,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 39,
+        "Name": "Mateo Simonetto",
+        "Start No.": 56,
+        "Id": 18324,
+        "Rtg": 700,
+        "Club": "Ballyroan",
+        "Total": 3.0,
+        "Results": [
+            {
+                "Opponent No.": 44,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 49,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 14,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 28,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 35,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 54,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 40,
+        "Name": "Isaac Flynn",
+        "Start No.": 40,
+        "Id": 17656,
+        "Rtg": 836,
+        "Club": "Malahide",
+        "Total": 3.0,
+        "Results": [
+            {
+                "Opponent No.": 26,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 57,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 9,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 54,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 67,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 14,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 41,
+        "Name": "Gerry O'Reilly",
+        "Start No.": 20,
+        "Id": 17761,
+        "Rtg": 1028,
+        "Club": "Malahide",
+        "Total": 3.0,
+        "Results": [
+            {
+                "Opponent No.": 0,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 45,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 61,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 62,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 37,
+                "Result": "D"
+            }
+        ]
+    },
+    {
+        "No": 42,
+        "Name": "Edmund McIntyre",
+        "Start No.": 67,
+        "Id": 18309,
+        "Rtg": 700,
+        "Club": "Rathmines",
+        "Total": 3.0,
+        "Results": [
+            {
+                "Opponent No.": 46,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 68,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 44,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 49,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 64,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 18,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 43,
+        "Name": "Robbie Creasey",
+        "Start No.": 68,
+        "Id": 18441,
+        "Rtg": 700,
+        "Club": "St. Benildus",
+        "Total": 3.0,
+        "Results": [
+            {
+                "Opponent No.": 13,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 67,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 35,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 70,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 71,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 15,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 44,
+        "Name": "Suzanne Barry",
+        "Start No.": 29,
+        "Id": 12150,
+        "Rtg": 933,
+        "Club": "Naomh Barr&#243;g",
+        "Total": 2.5,
+        "Results": [
+            {
+                "Opponent No.": 39,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 1,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 42,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 13,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 49,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 12,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 45,
+        "Name": "Eoin Harrington",
+        "Start No.": 48,
+        "Id": 18453,
+        "Rtg": 700,
+        "Club": "Ballyroan",
+        "Total": 2.5,
+        "Results": [
+            {
+                "Opponent No.": 3,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 51,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 41,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 15,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 14,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 59,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 47,
+        "Name": "Peter Doody",
+        "Start No.": 62,
+        "Id": 17991,
+        "Rtg": 700,
+        "Club": "Gonzaga",
+        "Total": 2.5,
+        "Results": [
+            {
+                "Opponent No.": 52,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 0,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 7,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 27,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 34,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 61,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 48,
+        "Name": "Jamie Kennedy",
+        "Start No.": 57,
+        "Id": 17571,
+        "Rtg": 700,
+        "Club": "Co. DUBLIN",
+        "Total": 2.5,
+        "Results": [
+            {
+                "Opponent No.": 64,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 21,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 25,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 68,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 46,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 26,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 49,
+        "Name": "Owen Johnston",
+        "Start No.": 41,
+        "Id": 17685,
+        "Rtg": 820,
+        "Club": "Skerries",
+        "Total": 2.5,
+        "Results": [
+            {
+                "Opponent No.": 29,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 39,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 66,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 42,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 44,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 60,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 50,
+        "Name": "Michael Eyers",
+        "Start No.": 36,
+        "Id": 6861,
+        "Rtg": 878,
+        "Club": "Balbriggan",
+        "Total": 2.5,
+        "Results": [
+            {
+                "Opponent No.": 34,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 61,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 62,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 37,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 66,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 30,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 51,
+        "Name": "James Kavanagh",
+        "Start No.": 23,
+        "Id": 17543,
+        "Rtg": 1001,
+        "Club": "Malahide",
+        "Total": 2.5,
+        "Results": [
+            {
+                "Opponent No.": 62,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 45,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 17,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 36,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 61,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 58,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 52,
+        "Name": "John Carton",
+        "Start No.": 66,
+        "Id": 13096,
+        "Rtg": 700,
+        "Club": "Rathmines",
+        "Total": 2.5,
+        "Results": [
+            {
+                "Opponent No.": 47,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 28,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 67,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 66,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 30,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 63,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 53,
+        "Name": "Sean O'Neill",
+        "Start No.": 38,
+        "Id": 13391,
+        "Rtg": 852,
+        "Club": "Naomh Barr&#243;g",
+        "Total": 2.0,
+        "Results": [
+            {
+                "Opponent No.": 9,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 22,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 20,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 67,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 54,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 35,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 54,
+        "Name": "James Mulvey",
+        "Start No.": 60,
+        "Id": 18515,
+        "Rtg": 700,
+        "Club": "Co. WESTMEATH",
+        "Total": 2.0,
+        "Results": [
+            {
+                "Opponent No.": 32,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 70,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 10,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 40,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 53,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 39,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 55,
+        "Name": "Laavanya Srivastava",
+        "Start No.": 63,
+        "Id": 18464,
+        "Rtg": 700,
+        "Club": "Malahide",
+        "Total": 2.0,
+        "Results": [
+            {
+                "Opponent No.": 27,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 30,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 68,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 71,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 28,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 67,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 56,
+        "Name": "Ben O'Riordan",
+        "Start No.": 54,
+        "Id": 18269,
+        "Rtg": 700,
+        "Club": "Ballyroan",
+        "Total": 2.0,
+        "Results": [
+            {
+                "Opponent No.": 18,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 25,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 65,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 38,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 32,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 64,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 57,
+        "Name": "Rory Power Breen",
+        "Start No.": 61,
+        "Id": 18551,
+        "Rtg": 700,
+        "Club": "Elm Mount",
+        "Total": 2.0,
+        "Results": [
+            {
+                "Opponent No.": 12,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 40,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 63,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 65,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 59,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 71,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 58,
+        "Name": "Thomas Hegarty",
+        "Start No.": 65,
+        "Id": 17889,
+        "Rtg": 700,
+        "Club": "Naomh Barr&#243;g",
+        "Total": 1.5,
+        "Results": [
+            {
+                "Opponent No.": 8,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 23,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 29,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 63,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 22,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 51,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 59,
+        "Name": "Liam Cadogan",
+        "Start No.": 43,
+        "Id": 3941,
+        "Rtg": 776,
+        "Club": "Celbridge",
+        "Total": 1.5,
+        "Results": [
+            {
+                "Opponent No.": 20,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 17,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 61,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 21,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 57,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 45,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 60,
+        "Name": "Michael Sheahan",
+        "Start No.": 58,
+        "Id": 17776,
+        "Rtg": 700,
+        "Club": "Co. DUBLIN",
+        "Total": 1.5,
+        "Results": [
+            {
+                "Opponent No.": 2,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 10,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 70,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 62,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 27,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 49,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 61,
+        "Name": "John Purcell",
+        "Start No.": 55,
+        "Id": 18264,
+        "Rtg": 700,
+        "Club": "Ballyroan",
+        "Total": 1.5,
+        "Results": [
+            {
+                "Opponent No.": 15,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 50,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 59,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 41,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 51,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 47,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 62,
+        "Name": "Dylan McBrien",
+        "Start No.": 51,
+        "Id": 18006,
+        "Rtg": 700,
+        "Club": "Ballyroan",
+        "Total": 1.5,
+        "Results": [
+            {
+                "Opponent No.": 51,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 3,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 50,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 60,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 41,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 65,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 63,
+        "Name": "Finnian Kirwan",
+        "Start No.": 49,
+        "Id": 18029,
+        "Rtg": 700,
+        "Club": "Ballyroan",
+        "Total": 1.5,
+        "Results": [
+            {
+                "Opponent No.": 33,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 64,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 57,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 58,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 18,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 52,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 65,
+        "Name": "Hayk Avetisyan",
+        "Start No.": 45,
+        "Id": 18215,
+        "Rtg": 700,
+        "Club": "Armenian",
+        "Total": 1.0,
+        "Results": [
+            {
+                "Opponent No.": 7,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 37,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 56,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 57,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 16,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 62,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 66,
+        "Name": "Saul O'Connell",
+        "Start No.": 53,
+        "Id": 18274,
+        "Rtg": 700,
+        "Club": "Ballyroan",
+        "Total": 1.0,
+        "Results": [
+            {
+                "Opponent No.": 38,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 9,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 49,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 52,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 50,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 0,
+                "Result": "W"
+            }
+        ]
+    },
+    {
+        "No": 67,
+        "Name": "Ben Martins",
+        "Start No.": 50,
+        "Id": 18265,
+        "Rtg": 700,
+        "Club": "Ballyroan",
+        "Total": 1.0,
+        "Results": [
+            {
+                "Opponent No.": 22,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 43,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 52,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 53,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 40,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 55,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 68,
+        "Name": "Daniel Browne",
+        "Start No.": 47,
+        "Id": 18008,
+        "Rtg": 700,
+        "Club": "Ballyroan",
+        "Total": 1.0,
+        "Results": [
+            {
+                "Opponent No.": 1,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 42,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 55,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 48,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 69,
+        "Name": "Luke Hayden",
+        "Start No.": 4,
+        "Id": 12786,
+        "Rtg": 1294,
+        "Club": "U.C.D.",
+        "Total": 1.0,
+        "Results": [
+            {
+                "Opponent No.": 70,
+                "Result": "W"
+            },
+            {
+                "Opponent No.": 12,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 70,
+        "Name": "David Grant",
+        "Start No.": 39,
+        "Id": 17968,
+        "Rtg": 840,
+        "Club": "Ballyroan     .5",
+        "Total": 69.0,
+        "Results": [
+            {
+                "Opponent No.": 54,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 60,
+                "Result": "D"
+            },
+            {
+                "Opponent No.": 43,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 23,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 46,
+                "Result": "L"
+            }
+        ]
+    },
+    {
+        "No": 71,
+        "Name": "Ben McGrath",
+        "Start No.": 52,
+        "Id": 18171,
+        "Rtg": 700,
+        "Club": "Ballyroan",
+        "Total": 0.0,
+        "Results": [
+            {
+                "Opponent No.": 19,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 36,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 23,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 55,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 43,
+                "Result": "L"
+            },
+            {
+                "Opponent No.": 57,
+                "Result": "L"
+            }
+        ]
+    }
+]
