@@ -6,3 +6,5 @@
 - Link to payement methods for upcoming events
 - homepage
 - lichess embed
+
+- fake add
