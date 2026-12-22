@@ -1,0 +1,31 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { tournamentReports } from "../results";
+---
+
+<SiteLayout title="Club Drama" description="Club stories, news and tournament reports from Malahide Chess Club." noIndex>
+  <div class="page-heading" data-section="drama">
+    <p class="eyebrow">Malahide Chess Club</p>
+    <h1>Club Drama</h1>
+    <p>Stories from the club and reports from the tournament floor.</p>
+  </div>
+
+  <div class="detail-grid">
+    <article class="panel">
+      <p class="eyebrow">Club story</p>
+      <h2>The Triumph, with Grief to Follow</h2>
+      <p>Two young club players have set their sights on the Candidate Master (CM) title. The triumph is pencilled in. The grief? That's the bit where you find the right move on the way home.</p>
+      <p>No title to announce yet, but an excellent excuse for one more game.</p>
+    </article>
+
+    <section class="panel" aria-labelledby="drama-reports">
+      <h2 id="drama-reports">Tournament reports</h2>
+      <p>Read the Irish Chess Union's coverage of past Millennium Tournaments.</p>
+      <ul>
+        {[...tournamentReports].map(([year, href]) => (
+          <li><a class="text-link" href={href}>{year} Millennium Tournament report <span aria-hidden="true">↗</span></a></li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</SiteLayout>

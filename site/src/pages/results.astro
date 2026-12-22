@@ -3,44 +3,51 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import ResultYears from "../components/ResultYears.astro";
 import legacyTables from "../data/legacy-results.json";
 import { publishedResults } from "../editorial";
-import { sectionTitle } from "../results";
+import { sectionTitle, tournamentReports } from "../results";
 
 const standings = [
   { year: 2026, senior: 3194, intermediate: 3193, junior: 3192 },
   { year: 2025, senior: 2810, intermediate: 2809, junior: 2808 },
   { year: 2024, senior: 2422, intermediate: 2421, junior: 2419 },
-  { year: 2023, senior: 2079, intermediate: 2080, junior: 2077, report: 1017 },
+  { year: 2023, senior: 2079, intermediate: 2080, junior: 2077 },
   { year: 2019, senior: 1571, intermediate: 1570, junior: 1569 },
-  { year: 2018, senior: 1312, intermediate: 1311, junior: 1310, report: 770 },
-  { year: 2017, senior: 1086, intermediate: 1085, junior: 1084, report: 690 },
-  { year: 2016, senior: 865, intermediate: 864, junior: 863, report: 585 },
+  { year: 2018, senior: 1312, intermediate: 1311, junior: 1310 },
+  { year: 2017, senior: 1086, intermediate: 1085, junior: 1084 },
+  { year: 2016, senior: 865, intermediate: 864, junior: 863 },
   { year: 2015, senior: 619, intermediate: 618, junior: 617 },
   { year: 2014, senior: 442, intermediate: 441, junior: 440 },
   { year: 2013, senior: 282, intermediate: 281, junior: 280 },
   { year: 2012, senior: 119, intermediate: 118, junior: 117 },
 ];
 
-const editions = new Map(standings.map(({ year, senior, intermediate, junior, report }) => {
+const editions = new Map(standings.map(({ year, senior, intermediate, junior }) => {
   const links = [
     { title: "Senior standings", href: `https://ratings.icu.ie/tournaments/${senior}` },
     { title: "Intermediate standings", href: `https://ratings.icu.ie/tournaments/${intermediate}` },
     { title: "Junior standings", href: `https://ratings.icu.ie/tournaments/${junior}` },
   ];
-  if (report) links.push({ title: "Tournament report", href: `https://www.icu.ie/articles/${report}` });
+  const report = tournamentReports.get(year);
+  if (report) links.push({ title: "Tournament report", href: report });
   return [year, { year, links }];
 }));
 
+const officialYears = new Set(editions.keys());
 for (const { year, section } of legacyTables) {
   const edition = editions.get(year) ?? { year, links: [] };
   edition.links.push({
-    title: standings.some((entry) => entry.year === year)
+    title: officialYears.has(year)
       ? `${sectionTitle(section)} club archive`
       : `${sectionTitle(section)} standings`,
     href: `/results/${year}/${section}/`,
   });
   editions.set(year, edition);
 }
-editions.get(2006)?.links.push({ title: "Tournament report", href: "https://www.icu.ie/articles/92" });
+for (const [year, href] of tournamentReports) {
+  if (officialYears.has(year)) continue;
+  const edition = editions.get(year) ?? { year, links: [] };
+  edition.links.push({ title: "Tournament report", href });
+  editions.set(year, edition);
+}
 for (const { year, title, url } of publishedResults) {
   const edition = editions.get(year) ?? { year, links: [] };
   edition.links.push({ title, href: url });
