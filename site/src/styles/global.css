@@ -101,6 +101,7 @@ button:focus-visible {
 
 .brand img {
   display: block;
+  border-radius: 0.45rem;
 }
 
 .brand span span {

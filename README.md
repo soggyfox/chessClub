@@ -36,22 +36,42 @@ GitHub Pages records when making DNS changes.
 
 ## Club editing
 
-Use `https://malahidechessclub.com/admin/` with GitHub write access to the
-publishing repository. The website itself does not accept uploads or logins.
-The admin page links to GitHub's file editor and upload screens:
+The password-protected portal runs on a separate Cloudflare Worker at
+`https://admin.malahidechessclub.com/secret/admin` after deployment. It is not
+linked from the public site, and club editors do not need a GitHub account.
+The portal accepts JPG, PNG and WebP photos, upcoming events with an ICU
+signup link or PDF (or both), and past standings links from Chess-Results.
+Approved submissions trigger the ordinary Pages workflow.
 
-- Add events in `content/events.json`. Use `YYYY-MM-DD` dates and an ICU event
-  link (`icu`), a filename in `uploads/documents/` (`pdf`), or both.
-- Add past results in `content/results.json` using a year, title, and only an
-  HTTPS Chess-Results tournament `url`.
-- Upload public JPG, PNG, or WebP gallery images to `uploads/photos/`. Use
-  descriptive lowercase filenames with hyphens, and confirm permission to
-  publish before uploading. PDFs also need lowercase, hyphenated filenames.
+### Deploying the private portal
 
-The local `site/content/` and `site/uploads/` are for previewing. The workflow
-uses the corresponding files from the publishing repository for production.
-Commit or merge edits to `main` to publish; validation failure leaves the
-last successful deployment online.
+Cloudflare must manage the Worker custom domain. The club domain currently uses
+registrar nameservers, so configure an applicable Cloudflare DNS setup before
+deploying. Preserve the existing GitHub Pages and mail records; this deployment
+does not require changing where the public site is hosted.
+
+Add these as **Actions secrets** in the source `soggyfox/chessClub` repository
+under Settings → Secrets and variables → Actions:
+
+| Secret | Value |
+| --- | --- |
+| `ADMIN_PASSWORD` | Unique, strong club password of at least 20 characters. |
+| `SESSION_SECRET` | Independently generated random secret of at least 32 characters. |
+| `PUBLISH_TOKEN` | Fine-grained GitHub token restricted to `soggyfox/malahidechessclub-site` with Contents write access. |
+| `CLOUDFLARE_API_TOKEN` | Token restricted to the Cloudflare account and zone, with permission to deploy Workers and manage their custom domain. |
+| `CLOUDFLARE_ACCOUNT_ID` | ID of the account hosting the Worker. |
+
+Run **Deploy private club admin** from `main` in the source repository and
+turn off the dry-run option when the secrets and zone are ready. Wrangler
+installs the three application secrets as encrypted Worker bindings. Never
+commit them or enter them into chat. When rotating the admin password,
+rotate `SESSION_SECRET` too and redeploy to revoke active sessions.
+
+For local development with Node 24, install dependencies in both `site/`
+and `site/admin-worker/`, set dummy bindings in an ignored
+`site/admin-worker/.dev.vars`, and run `npm --prefix site/admin-worker run dev`.
+Use `npm --prefix site/admin-worker test` to verify the portal without any
+secrets or live GitHub writes.
 
 ## Historic results
 
