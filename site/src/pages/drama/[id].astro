@@ -1,0 +1,32 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { stories, storyDate } from "../../stories";
+
+export function getStaticPaths() {
+  return stories.map((story) => ({ params: { id: story.id }, props: { story } }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { story } = Astro.props;
+---
+
+<SiteLayout title={story.title} description="A story from Malahide Chess Club." noIndex>
+  <article class="panel">
+    <p><a class="text-link" href="/drama/">All stories</a></p>
+    <h1>{story.title}</h1>
+    <p><time datetime={story.date}>{storyDate.format(new Date(story.date))}</time></p>
+    <p class="story-body">{story.body}</p>
+  </article>
+</SiteLayout>
+
+<style>
+  h1 {
+    margin-bottom: 0.75rem;
+  }
+
+  .story-body {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+</style>

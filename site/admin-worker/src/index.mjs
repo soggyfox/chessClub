@@ -1,5 +1,6 @@
-import { adminPath, dashboard, login } from "./pages.mjs";
-import { InputError, maxUploadBytes, publish } from "./publishing.mjs";
+import { storyDraftSchema, storyIdSchema } from "../../src/editorial-schema.mjs";
+import { adminPath, dashboard, dramaPath, login, storyDetails, storyEditor, storyList } from "./pages.mjs";
+import { InputError, maxUploadBytes, publish, storyStore } from "./publishing.mjs";
 
 const cookie = "__Host-malahide-admin";
 const ttl = 60 * 60;
@@ -7,12 +8,22 @@ const encoder = new TextEncoder();
 const actions = new Set(["login", "logout", "photo", "event", "result"]);
 const cookieAttributes = "Path=/; Secure; HttpOnly; SameSite=Strict";
 
+function storyRoute(pathname) {
+  const path = pathname.replace(/\/$/, "");
+  if (path === dramaPath) return { path };
+  if (path === `${dramaPath}/new`) return { path, editor: true };
+  const match = /^\/drama\/([^/]+)(\/edit)?$/.exec(path);
+  if (match && storyIdSchema.safeParse(match[1]).success) {
+    return { path, id: match[1], editor: Boolean(match[2]) };
+  }
+}
+
 function plain(message, status) {
   return new Response(message, { status, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 }
 
 function redirect(location, sessionCookie) {
-  const headers = { Location: location, "Cache-Control": "no-store" };
+  const headers = { Location: location, "Cache-Control": "no-store", "X-Robots-Tag": "noindex" };
   if (sessionCookie) headers["Set-Cookie"] = sessionCookie;
   return new Response(null, { status: 303, headers });
 }
@@ -68,6 +79,42 @@ async function readForm(request, maxBytes) {
   }
 }
 
+async function handleStory(request, route, stories) {
+  const { id, editor } = route;
+  if (request.method === "GET") {
+    if (!id) return editor ? storyEditor() : storyList(await stories.list());
+    const story = await stories.get(id);
+    if (!story) return plain("Story not found.", 404);
+    return editor ? storyEditor(id, story) : storyDetails(story, new URL(request.url).searchParams.get("saved") === "1");
+  }
+
+  let form;
+  try {
+    form = await readForm(request, 128 * 1024);
+  } catch (error) {
+    if (!(error instanceof InputError)) throw error;
+    return storyEditor(id, undefined, error.message, error.status);
+  }
+
+  const fields = Object.fromEntries(["title", "date", "body"].map((key) => {
+    const value = form.get(key);
+    return [key, typeof value === "string" ? value : ""];
+  }));
+  const result = storyDraftSchema.safeParse(fields);
+  if (!result.success) {
+    const [issue] = result.error.issues;
+    return storyEditor(id, fields, `${issue.path.join(".")}: ${issue.message}`, 400);
+  }
+
+  try {
+    const saved = await stories.save(id, result.data);
+    return redirect(`${dramaPath}/${saved}?saved=1`);
+  } catch (error) {
+    if (!(error instanceof InputError)) throw error;
+    return storyEditor(id, fields, error.message, error.status);
+  }
+}
+
 export async function handleRequest(request, env, fetcher = fetch) {
   const url = new URL(request.url);
   if (url.protocol !== "https:" && !["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)) {
@@ -78,9 +125,13 @@ export async function handleRequest(request, env, fetcher = fetch) {
   if (request.method === "GET" && url.pathname === `${adminPath}/`) return redirect(adminPath);
   const action = url.pathname.startsWith(`${adminPath}/`) ? url.pathname.slice(adminPath.length + 1) : "";
   const onDashboard = url.pathname === adminPath;
-  if (!onDashboard && !actions.has(action)) return plain("Not found", 404);
-  if (request.method !== (onDashboard ? "GET" : "POST")) return plain("Method not allowed", 405);
-  if (!onDashboard && request.headers.get("Origin") !== url.origin) return plain("Invalid request origin", 403);
+  const story = storyRoute(url.pathname);
+  const posting = request.method === "POST";
+  if (!story && !onDashboard && !actions.has(action)) return plain("Not found", 404);
+  if (story
+    ? request.method !== "GET" && !(story.editor && posting)
+    : request.method !== (onDashboard ? "GET" : "POST")) return plain("Method not allowed", 405);
+  if (posting && request.headers.get("Origin") !== url.origin) return plain("Invalid request origin", 403);
 
   if ((env.ADMIN_PASSWORD?.length ?? 0) < 20
     || (env.SESSION_SECRET?.length ?? 0) < 32 || !env.PUBLISH_TOKEN || !env.LOGIN_LIMIT) {
@@ -95,16 +146,22 @@ export async function handleRequest(request, env, fetcher = fetch) {
       if (!success) return login("Too many sign-in attempts. Try again in one minute.", 429, { "Retry-After": "60" });
       const form = await readForm(request, 4096);
       const entered = form.get("password");
+      const returnTo = form.get("returnTo");
+      const destination = typeof returnTo === "string" ? storyRoute(returnTo)?.path : undefined;
       const expected = await sign(key, `password:${env.ADMIN_PASSWORD}`);
       if (typeof entered !== "string" || entered.length > 1024
         || !await crypto.subtle.verify("HMAC", key, expected, encoder.encode(`password:${entered}`))) {
-        return login("The password was not accepted.", 401);
+        return login("The password was not accepted.", 401, undefined, destination);
       }
-      return redirect(adminPath, await session(key));
+      return redirect(destination ?? adminPath, await session(key));
     }
 
     if (!await authenticated(request, key)) {
+      if (story) return posting ? plain("Sign in before saving a story.", 401) : login(undefined, 401, undefined, story.path);
       return onDashboard ? login() : plain("Sign in before publishing changes.", 401);
+    }
+    if (story) {
+      return await handleStory(request, story, storyStore(env.PUBLISH_TOKEN, fetcher));
     }
     if (onDashboard) {
       return dashboard(url.searchParams.get("saved") === "1" ? "Saved. The public website will update after the publishing build passes." : undefined);
@@ -115,6 +172,10 @@ export async function handleRequest(request, env, fetcher = fetch) {
     await publish(action, form, env.PUBLISH_TOKEN, fetcher);
     return redirect(`${adminPath}?saved=1`);
   } catch (error) {
+    if (story) {
+      console.error("Club stories request failed:", error instanceof Error ? error.name : "unexpected error");
+      return plain("Could not complete the story request. Try again later.", 502);
+    }
     if (error instanceof InputError) {
       return action === "login" ? login(error.message, error.status) : dashboard(error.message, error.status);
     }

@@ -1,8 +1,9 @@
 import { z } from "astro/zod";
-import { eventSchema, pdfName, photoName, resultSchema } from "../../src/editorial-schema.mjs";
+import { eventSchema, pdfName, photoName, resultSchema, storiesSchema } from "../../src/editorial-schema.mjs";
 
 const api = "https://api.github.com/repos/soggyfox/malahidechessclub-site";
 const branch = "heads/main";
+const storiesPath = "content/stories.json";
 export const maxUploadBytes = 5 * 1024 * 1024;
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
@@ -85,10 +86,8 @@ async function prepare(kind, form) {
   return { file, entry, schema: eventSchema, path: "content/events.json" };
 }
 
-export async function publish(kind, form, token, fetcher) {
-  const change = await prepare(kind, form);
-
-  async function github(path, method = "GET", data, allowMissing = false) {
+function githubClient(token, fetcher) {
+  return async (path, method = "GET", data, allowMissing = false) => {
     const response = await fetcher(`${api}/${path}`, {
       method,
       redirect: "error",
@@ -108,35 +107,22 @@ export async function publish(kind, form, token, fetcher) {
     }
     if (!response.ok) throw new Error(`GitHub publishing request failed (${method} ${response.status}).`);
     return response.json();
-  }
+  };
+}
 
+async function editorialEntries(github, path, ref, schema) {
+  const item = await github(`contents/${path}?ref=${ref}`);
+  return schema.parse(JSON.parse(decoder.decode(Uint8Array.from(atob(item.content), (char) => char.charCodeAt(0)))));
+}
+
+function jsonFile(path, entries) {
+  return { path, mode: "100644", type: "blob", content: `${JSON.stringify(entries, null, 2)}\n` };
+}
+
+async function publishCommit(github, kind, makeTree) {
   const { object: { sha: parent } } = await github(`git/ref/${branch}`);
   const { tree: { sha: base_tree } } = await github(`git/commits/${parent}`);
-  const tree = [];
-
-  if (change.path) {
-    const item = await github(`contents/${change.path}?ref=${parent}`);
-    const existing = z.array(change.schema).parse(JSON.parse(decoder.decode(Uint8Array.from(atob(item.content), (char) => char.charCodeAt(0)))));
-    if (kind === "result" && existing.some(({ url }) => url === change.entry.url)) {
-      throw new InputError("This result link has already been published.", 409);
-    }
-    tree.push({
-      path: change.path,
-      mode: "100644",
-      type: "blob",
-      content: `${JSON.stringify([...existing, change.entry], null, 2)}\n`,
-    });
-  }
-
-  if (change.file) {
-    const { path, content } = change.file;
-    if (await github(`contents/${path}?ref=${parent}`, "GET", undefined, true)) {
-      throw new InputError("That filename already exists. Rename the file before uploading.", 409);
-    }
-    const { sha } = await github("git/blobs", "POST", { content, encoding: "base64" });
-    tree.push({ path, mode: "100644", type: "blob", sha });
-  }
-
+  const tree = await makeTree(parent);
   const { sha: newTree } = await github("git/trees", "POST", { base_tree, tree });
   const { sha } = await github("git/commits", "POST", {
     message: `Publish club ${kind} from the admin portal`,
@@ -144,4 +130,52 @@ export async function publish(kind, form, token, fetcher) {
     parents: [parent],
   });
   await github(`git/refs/${branch}`, "PATCH", { sha, force: false });
+}
+
+export async function publish(kind, form, token, fetcher) {
+  const change = await prepare(kind, form);
+  const github = githubClient(token, fetcher);
+  await publishCommit(github, kind, async (parent) => {
+    const tree = [];
+    if (change.path) {
+      const existing = await editorialEntries(github, change.path, parent, z.array(change.schema));
+      if (kind === "result" && existing.some(({ url }) => url === change.entry.url)) {
+        throw new InputError("This result link has already been published.", 409);
+      }
+      tree.push(jsonFile(change.path, [...existing, change.entry]));
+    }
+
+    if (change.file) {
+      const { path, content } = change.file;
+      if (await github(`contents/${path}?ref=${parent}`, "GET", undefined, true)) {
+        throw new InputError("That filename already exists. Rename the file before uploading.", 409);
+      }
+      const { sha } = await github("git/blobs", "POST", { content, encoding: "base64" });
+      tree.push({ path, mode: "100644", type: "blob", sha });
+    }
+    return tree;
+  });
+}
+
+export function storyStore(token, fetcher) {
+  const github = githubClient(token, fetcher);
+  const readStories = (ref = "main") => editorialEntries(github, storiesPath, ref, storiesSchema);
+  return {
+    async list() {
+      return (await readStories()).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+    },
+    async get(id) {
+      return (await readStories()).find((story) => story.id === id);
+    },
+    async save(id, story) {
+      const entry = { ...story, id: id ?? crypto.randomUUID() };
+      await publishCommit(github, "story", async (parent) => {
+        const existing = await readStories(parent);
+        if (id && !existing.some((item) => item.id === id)) throw new InputError("Story not found.", 404);
+        const stories = id ? existing.map((item) => item.id === id ? entry : item) : [...existing, entry];
+        return [jsonFile(storiesPath, stories)];
+      });
+      return entry.id;
+    },
+  };
 }

@@ -43,6 +43,13 @@ The portal accepts JPG, PNG and WebP photos, upcoming events with an ICU
 signup link or PDF (or both), and past standings links from Chess-Results.
 Approved submissions trigger the ordinary Pages workflow.
 
+Club stories are unlisted, not private. Anyone with the direct public link can
+read them, but the story index and individual stories are omitted from
+navigation and marked `noindex`. To create or edit a dated story, open the same
+path directly on the admin hostname and sign in. The editor is not linked from
+the dashboard. Saves go through the ordinary Pages publishing workflow and
+become publicly readable after a successful deployment.
+
 ### Deploying the private portal
 
 Cloudflare must manage the Worker custom domain. The club domain currently uses

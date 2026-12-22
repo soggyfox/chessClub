@@ -1,0 +1,21 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { stories, storyDate } from "../../stories";
+---
+
+<SiteLayout title="Club Drama" description="Stories from Malahide Chess Club." noIndex>
+  <div class="page-heading" data-section="drama">
+    <p class="eyebrow">Malahide Chess Club</p>
+    <h1>Club Drama</h1>
+    <p>Stories from the club.</p>
+  </div>
+
+  <div class="content-stack">
+    {stories.length ? stories.map(({ id, title, date }) => (
+      <article class="panel">
+        <h2><a href={`/drama/${id}/`}>{title}</a></h2>
+        <p><time datetime={date}>{storyDate.format(new Date(date))}</time></p>
+      </article>
+    )) : <p>No stories yet.</p>}
+  </div>
+</SiteLayout>

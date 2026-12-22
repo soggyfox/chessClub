@@ -1,4 +1,5 @@
 export const adminPath = "/secret/admin";
+export const dramaPath = "/drama";
 
 const escape = (text) => text.replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -10,7 +11,7 @@ function page(title, content, status, headers = {}) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${title} | Malahide Chess Club</title>
+  <title>${escape(title)} | Malahide Chess Club</title>
   <style>
     *{box-sizing:border-box}
     body{margin:0;background:#f7f5ef;color:#20342d;font:1rem/1.5 system-ui,sans-serif}
@@ -28,6 +29,7 @@ function page(title, content, status, headers = {}) {
     .grid>label{flex:1 1 11rem}.header{justify-content:space-between;align-items:start}
     .notice{border-left:4px solid #235848;padding:.75rem;background:#e3efe7}
     .error{border-color:#aa3728;background:#fce7e1}
+    .story-body{white-space:pre-wrap;overflow-wrap:anywhere}
   </style>
 </head>
 <body>
@@ -52,12 +54,13 @@ function notice(message, status) {
   return message ? `<p class="notice${status >= 400 ? " error" : ""}" role="${status >= 400 ? "alert" : "status"}">${escape(message)}</p>` : "";
 }
 
-export function login(message, status = 200, headers) {
+export function login(message, status = 200, headers, returnTo) {
   return page("Admin login", `<section class="panel login">
   <h1>Club admin login</h1>
   <p>Sign in with the club’s admin password.</p>
   ${notice(message, status)}
   <form method="post" action="${adminPath}/login">
+    ${returnTo ? `<input type="hidden" name="returnTo" value="${escape(returnTo)}">` : ""}
     <label>Password <input type="password" name="password" autocomplete="current-password" maxlength="1024" required></label>
     <button>Sign in</button>
   </form>
@@ -102,6 +105,51 @@ ${notice(message, status)}
     <label>Year <input name="year" type="number" min="1900" max="${new Date().getUTCFullYear()}" required></label>
     <label>Chess-Results link <input type="url" name="url" maxlength="500" required></label>
     <button>Publish result</button>
+  </form>
+</section>`, status);
+}
+
+const storyDate = new Intl.DateTimeFormat("en-IE", { dateStyle: "long", timeZone: "UTC" });
+
+function dateLabel(date) {
+  return `<time datetime="${escape(date)}">${storyDate.format(new Date(date))}</time>`;
+}
+
+export function storyList(stories) {
+  return page("Club Drama", `<div class="header">
+  <h1>Club Drama</h1>
+  <form method="post" action="${adminPath}/logout"><button>Sign out</button></form>
+</div>
+<p><a href="${dramaPath}/new">New story</a></p>
+${stories.length ? stories.map(({ id, title, date }) => `<article class="panel">
+  <h2><a href="${dramaPath}/${id}">${escape(title)}</a></h2>
+  <p>${dateLabel(date)}</p>
+</article>`).join("") : "<p>No stories yet.</p>"}`, 200);
+}
+
+export function storyDetails({ id, title, date, body }, saved) {
+  return page(title, `<p><a href="${dramaPath}">All stories</a></p>
+${saved ? notice("Saved. The public website will update after the publishing build passes.", 200) : ""}
+<article class="panel">
+  <h1>${escape(title)}</h1>
+  <p>${dateLabel(date)}</p>
+  <p class="story-body">${escape(body)}</p>
+  <a href="${dramaPath}/${id}/edit">Edit story</a>
+</article>`, 200);
+}
+
+export function storyEditor(id, { title = "", date = new Date().toISOString().slice(0, 10), body = "" } = {}, message, status = 200) {
+  const heading = id ? "Edit story" : "New story";
+  const back = id ? `${dramaPath}/${id}` : dramaPath;
+  return page(heading, `<p><a href="${back}">${id ? "Back to story" : "All stories"}</a></p>
+<section class="panel">
+  <h1>${heading}</h1>
+  ${notice(message, status)}
+  <form method="post" action="${id ? `${back}/edit` : `${dramaPath}/new`}">
+    <label>Title <input name="title" value="${escape(title)}" maxlength="160" required></label>
+    <label>Story date <input name="date" type="date" value="${escape(date)}" required></label>
+    <label>Story <textarea name="body" maxlength="8000" rows="10" required>${escape(body)}</textarea></label>
+    <button>Save story</button>
   </form>
 </section>`, status);
 }

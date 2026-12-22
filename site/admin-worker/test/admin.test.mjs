@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import test from "node:test";
 import { handleRequest } from "../src/index.mjs";
-import { adminPath } from "../src/pages.mjs";
+import { adminPath, dramaPath } from "../src/pages.mjs";
 
 const origin = "https://admin.malahidechessclub.com";
 const env = {
@@ -13,7 +13,11 @@ const env = {
 };
 
 function request(path = "", body, headers) {
-  return new Request(`${origin}${adminPath}${path}`, {
+  return requestAt(`${adminPath}${path}`, body, headers);
+}
+
+function requestAt(path, body, headers) {
+  return new Request(`${origin}${path}`, {
     method: body === undefined ? "GET" : "POST",
     body,
     headers: { Origin: origin, ...headers },
@@ -105,4 +109,104 @@ test("the publishing API rejects unsupported uploads and results before touching
   const photo = await handleRequest(request("/photo", form, headers), env, unexpected);
   assert.equal(photo.status, 400);
   assert.match(await photo.text(), /does not match its file type/);
+});
+
+test("the unlisted story editor requires admin sign-in and is not linked from the dashboard", async () => {
+  const id = randomUUID();
+  const detail = `${dramaPath}/${id}`;
+  const unexpected = () => assert.fail("Blocked requests must not access the publishing repository");
+  const handle = (req) => handleRequest(req, env, unexpected);
+  for (const path of [dramaPath, detail, `${detail}/edit`]) {
+    const response = await handle(requestAt(path));
+    assert.equal(response.status, 401);
+    assert.equal(response.headers.get("Cache-Control"), "no-store");
+    const body = await response.text();
+    assert.match(body, /Club admin login/);
+    assert.ok(body.includes(`name="returnTo" value="${path}"`));
+  }
+  const edit = requestAt(`${detail}/edit`, new URLSearchParams());
+  assert.equal((await handle(edit)).status, 401);
+
+  const signedIn = await handle(request("/login", new URLSearchParams({
+    password: env.ADMIN_PASSWORD, returnTo: detail,
+  })));
+  assert.equal(signedIn.headers.get("Location"), detail);
+  const Cookie = signedIn.headers.get("Set-Cookie").split(";")[0];
+  const dashboard = await handle(request("", undefined, { Cookie }));
+  assert.equal(dashboard.status, 200);
+  assert.ok(!(await dashboard.text()).includes(dramaPath));
+  const crossSite = requestAt(`${detail}/edit`, new URLSearchParams(), { Cookie, Origin: "https://another.example" });
+  assert.equal((await handle(crossSite)).status, 403);
+
+  const unsafe = await handle(request("/login", new URLSearchParams({
+    password: env.ADMIN_PASSWORD, returnTo: "//another.example/drama",
+  })));
+  assert.equal(unsafe.headers.get("Location"), adminPath);
+});
+
+test("admins can publish, open and edit dated stories through the Pages content file", async () => {
+  const seed = { id: "opening-night", title: "Opening Night", date: "2026-12-01", body: "An earlier story." };
+  let entries = [seed];
+  let pending;
+  const github = async (url, options) => {
+    const path = url.replace("https://api.github.com/repos/soggyfox/malahidechessclub-site/", "");
+    const payload = options.body ? JSON.parse(options.body) : undefined;
+    switch (`${options.method} ${path}`) {
+      case "GET contents/content/stories.json?ref=main":
+      case "GET contents/content/stories.json?ref=parent":
+        return Response.json({ content: btoa(JSON.stringify(entries)) });
+      case "GET git/ref/heads/main":
+        return Response.json({ object: { sha: "parent" } });
+      case "GET git/commits/parent":
+        return Response.json({ tree: { sha: "base" } });
+      case "POST git/trees":
+        assert.equal(payload.tree.length, 1);
+        assert.equal(payload.tree[0].path, "content/stories.json");
+        pending = JSON.parse(payload.tree[0].content);
+        assert.deepEqual(pending[0], seed);
+        return Response.json({ sha: "updated-tree" });
+      case "POST git/commits":
+        assert.deepEqual(payload.parents, ["parent"]);
+        return Response.json({ sha: "commit" });
+      case "PATCH git/refs/heads/main":
+        assert.deepEqual(payload, { sha: "commit", force: false });
+        entries = pending;
+        return Response.json({});
+      default:
+        assert.fail(`Unexpected publishing request: ${options.method} ${path}`);
+    }
+  };
+  const headers = { Cookie: await login() };
+  const visit = (path, form) => handleRequest(requestAt(path, form && new URLSearchParams(form), headers), env, github);
+  const created = await visit(`${dramaPath}/new`, { title: "Test & story", date: "2026-12-22", body: "A club story <draft>." });
+  assert.equal(created.status, 303);
+  const saveLocation = new URL(created.headers.get("Location"), origin);
+  assert.equal(saveLocation.search, "?saved=1");
+  const detail = saveLocation.pathname;
+  assert.match(detail, /^\/drama\/[a-f0-9-]+$/);
+
+  const list = await visit(dramaPath);
+  assert.match(list.headers.get("X-Robots-Tag"), /noindex/);
+  assert.equal(list.headers.get("Cache-Control"), "no-store");
+  const listing = await list.text();
+  assert.ok(listing.includes(`href="${detail}">Test &amp; story`));
+  assert.match(listing, /<time datetime="2026-12-22">22 December 2026<\/time>/);
+  assert.doesNotMatch(listing, /A club story|Tournament reports/);
+
+  const story = await visit(`${detail}${saveLocation.search}`);
+  assert.match(await story.text(), /Saved\. The public website will update[\s\S]+A club story &lt;draft&gt;\./);
+  const edit = `${detail}/edit`;
+  assert.match(await (await visit(edit)).text(), /<textarea[^>]+>A club story &lt;draft&gt;\./);
+  const invalid = await visit(edit, { title: "Edited", date: "2026-02-29", body: "Revised story." });
+  assert.equal(invalid.status, 400);
+  assert.match(await invalid.text(), /Revised story\./);
+  assert.equal(entries[1].title, "Test & story");
+
+  const updated = await visit(edit, { title: "Edited", date: "2026-12-23", body: "Revised story." });
+  assert.equal(updated.status, 303);
+  assert.equal(updated.headers.get("Location"), `${detail}?saved=1`);
+  assert.equal(entries.length, 2);
+  const edited = await (await visit(detail)).text();
+  assert.match(edited, /<h1>Edited<\/h1>[\s\S]+datetime="2026-12-23"[\s\S]+Revised story\./);
+  assert.equal((await visit(`${dramaPath}/${randomUUID()}/edit`)).status, 404);
 });

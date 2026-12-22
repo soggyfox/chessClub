@@ -29,3 +29,13 @@ export const resultSchema = z.object({
   title: text,
   url: providerUrl(/^(?:[a-z0-9-]+\.)?chess-results\.com$/, /^\/tnr\d+\.aspx$/i, "Past results must link to an HTTPS Chess-Results tournament."),
 }).strict();
+
+export const storyIdSchema = z.string().max(80).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+  .refine((id) => id !== "new");
+export const storyDraftSchema = z.object({
+  title: text,
+  date: z.string().date(),
+  body: z.string().trim().min(1).max(8000),
+}).strict();
+export const storiesSchema = z.array(storyDraftSchema.extend({ id: storyIdSchema }))
+  .refine((stories) => new Set(stories.map(({ id }) => id)).size === stories.length, "Story IDs must be unique.");
