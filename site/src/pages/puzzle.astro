@@ -1,5 +1,6 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import ExternalLink from "../components/ExternalLink.astro";
 ---
 
 <SiteLayout title="Daily Puzzle" description="Find the best move in a fresh chess position every day, courtesy of Lichess.">
@@ -8,7 +9,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
     <h1>Daily Puzzle</h1>
     <p>Find the best move in a fresh position every day.</p>
     <p>To submit a daily puzzle, contact Kevin.</p>
-    <a class="text-link" href="https://lichess.org/training/daily">Play today’s puzzle on Lichess <span aria-hidden="true">↗</span></a>
+    <ExternalLink class="text-link" href="https://lichess.org/training/daily">Play today’s puzzle on Lichess</ExternalLink>
   </div>
 
   <div class="panel puzzle-frame">

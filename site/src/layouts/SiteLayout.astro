@@ -1,4 +1,5 @@
 ---
+import ExternalLink from "../components/ExternalLink.astro";
 import { sections } from "../sections";
 import "../styles/global.css";
 
@@ -66,7 +67,7 @@ const navItems = [{ title: "Home", href: "/" }, ...sections];
         <span>Malahide Chess Club <span aria-hidden="true">·</span> County Dublin, Ireland</span>
         <div class="footer-links">
           <a href="/gallery/">Photos</a>
-          <a href="https://www.icu.ie/clubs/36">Club contact details <span aria-hidden="true">↗</span></a>
+          <ExternalLink href="https://www.icu.ie/clubs/36">Club contact details</ExternalLink>
         </div>
       </div>
     </footer>

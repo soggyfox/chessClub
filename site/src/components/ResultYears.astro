@@ -1,4 +1,6 @@
 ---
+import ExternalLink from "./ExternalLink.astro";
+
 interface Props {
   editions: {
     year: number;
@@ -7,6 +9,11 @@ interface Props {
 }
 
 const { editions } = Astro.props;
+
+function isExternal(href: string) {
+  const url = new URL(href, Astro.url);
+  return (url.protocol === "https:" || url.protocol === "http:") && url.origin !== Astro.url.origin;
+}
 ---
 
 {
@@ -14,9 +21,18 @@ const { editions } = Astro.props;
     <section class="archive-row" aria-labelledby={`results-${year}`}>
       <h2 id={`results-${year}`}>{year}</h2>
       <ul>
-        {links.map(({ title, href }) => (
-          <li><a href={href} aria-label={`${title} (${year})`}>{title} <span aria-hidden="true">{href.startsWith("/") ? "→" : "↗"}</span></a></li>
-        ))}
+        {links.map(({ title, href }) => {
+          const label = `${title} (${year})`;
+          return (
+            <li>
+              {isExternal(href) ? (
+                <ExternalLink href={href} aria-label={label}>{title}</ExternalLink>
+              ) : (
+                <a href={href} aria-label={label}>{title} <span aria-hidden="true">→</span></a>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </section>
   ))

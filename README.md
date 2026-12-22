@@ -20,6 +20,10 @@ npm --prefix site run preview
 The static output is written to `site/dist/`. The build includes the custom
 domain file and GitHub Pages configuration.
 
+Use [ExternalLink](site/src/components/ExternalLink.astro) for links to other
+sites so they open in a new tab. Keep club navigation and downloads as ordinary
+links.
+
 ## Publishing
 
 The public `soggyfox/malahidechessclub-site` repository deploys
