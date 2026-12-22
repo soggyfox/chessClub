@@ -1,0 +1,38 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { events } from "../editorial";
+
+const dateFormat = new Intl.DateTimeFormat("en-IE", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<SiteLayout title="Events" description="Dates, venue and official entry information for the Malahide Millennium Tournament.">
+  <div class="page-heading" data-section="events">
+    <p class="eyebrow">Tournament calendar</p>
+    <h1>Events</h1>
+    <p>Find upcoming club tournaments and where to enter.</p>
+  </div>
+
+  <div class="content-stack">
+    {events.length ? events.map((event) => (
+      <article class="panel event-card">
+        <p class="event-date">
+          <strong>{dateFormat.formatRange(new Date(event.starts), new Date(event.ends))}</strong>
+        </p>
+        <div>
+          <h2>{event.title}</h2>
+          <p>{event.venue}</p>
+          {event.details && <p>{event.details}</p>}
+          <div class="event-links">
+            {event.icu && <a class="button" href={event.icu}>ICU event &amp; entry details <span aria-hidden="true">↗</span></a>}
+            {event.pdfUrl && <a class="text-link" href={event.pdfUrl} download>Download event PDF</a>}
+          </div>
+        </div>
+      </article>
+    )) : <div class="panel">No upcoming events are listed yet.</div>}
+  </div>
+</SiteLayout>

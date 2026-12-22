@@ -1,0 +1,100 @@
+---
+import { sections } from "../sections";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description: string;
+  noIndex?: boolean;
+}
+
+const { title, description, noIndex } = Astro.props;
+const pageTitle = title ? `${title} | Malahide Chess Club` : "Malahide Chess Club";
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const navItems = [{ title: "Home", href: "/" }, ...sections];
+---
+
+<!doctype html>
+<html lang="en-IE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#183c32" />
+    <meta name="description" content={description} />
+    {noIndex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/knight.svg" type="image/svg+xml" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <img src="/knight.svg" alt="" width="42" height="42" />
+          <span>Malahide <span>Chess Club</span></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path class="menu-bars" d="M4 6h16M4 12h16M4 18h16" />
+            <path class="menu-close" d="m6 6 12 12M18 6 6 18" />
+          </svg>
+          Menu
+        </button>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+          {
+            navItems.map(({ title, href }) => (
+              <a href={href} aria-current={Astro.url.pathname === href ? "page" : undefined}>
+                {title}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Malahide Chess Club <span aria-hidden="true">·</span> County Dublin, Ireland</span>
+        <div class="footer-links">
+          <a href="/gallery/">Photos</a>
+          <a href="https://www.icu.ie/clubs/36">Club contact details <span aria-hidden="true">↗</span></a>
+          <a href="/admin/">Site Admin</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const nav = document.getElementById("main-nav");
+
+  if (toggle && nav) {
+    const mobile = matchMedia("(max-width: 48rem)");
+    const closeMenu = () => toggle.setAttribute("aria-expanded", "false");
+
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => {
+      toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+    });
+    mobile.addEventListener("change", () => {
+      if (mobile.matches && nav.contains(document.activeElement)) toggle.focus();
+      closeMenu();
+    });
+    toggle.closest("header")?.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && mobile.matches && toggle.getAttribute("aria-expanded") === "true") {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+  }
+</script>

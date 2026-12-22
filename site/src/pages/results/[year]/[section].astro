@@ -1,0 +1,54 @@
+---
+import SiteLayout from "../../../layouts/SiteLayout.astro";
+import tables from "../../../data/legacy-results.json";
+import { sectionTitle } from "../../../results";
+
+export function getStaticPaths() {
+  return tables.map((table) => ({
+    params: { year: String(table.year), section: table.section },
+    props: { table },
+  }));
+}
+
+const { table } = Astro.props;
+const title = `${table.year} ${sectionTitle(table.section)} standings`;
+const rounds = Array.from({ length: table.roundCount }, (_, index) => index + 1);
+---
+
+<SiteLayout title={title} description={`${title} from the original Malahide Millennium Tournament archive.`}>
+  <div class="page-heading" data-section="results">
+    <p class="eyebrow">Malahide Millennium Tournament</p>
+    <h1>{title}</h1>
+    <a class="text-link" href="/results/">← All tournament results</a>
+  </div>
+
+  <p class="archive-note" id="round-key">
+    Round cells show the opponent number and outcome as recorded: W = win,
+    D = draw, L = loss. Other marks are preserved from the original tables.
+  </p>
+  <div class="panel standings" role="region" aria-label="Standings table" tabindex="0">
+    <table aria-describedby="round-key">
+      <caption>{title}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Place</th>
+          <th scope="col">Player</th>
+          <th scope="col">Points</th>
+          {rounds.map((round) => <th scope="col">Round {round}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          table.rows.map(({ rank, name, points, rounds }) => (
+            <tr>
+              <td>{rank}</td>
+              <th scope="row">{name}</th>
+              <td>{points}</td>
+              {rounds.map((outcome) => <td>{outcome}</td>)}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</SiteLayout>

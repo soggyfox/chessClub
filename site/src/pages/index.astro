@@ -1,239 +1,34 @@
 ---
-import "../styles/global.css";
-
-const results = [
-  {
-    name: "Senior section",
-    url: "https://s2.chess-results.com/tnr1406697.aspx?lan=1&art=1&rd=6&SNode=S0",
-  },
-  {
-    name: "Junior section",
-    url: "https://s1.chess-results.com/tnr1406700.aspx?lan=1&art=1&rd=6&SNode=S0",
-  },
-];
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { sections } from "../sections";
 ---
 
-<!doctype html>
-<html lang="en-IE">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#183c32" />
-    <meta
-      name="description"
-      content="Find your place at Malahide Chess Club. Join us on Monday nights, explore upcoming tournaments, and play the daily chess puzzle."
-    />
-    <link rel="icon" href="/knight.svg" type="image/svg+xml" />
-    <link rel="canonical" href="https://malahidechessclub.com/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Malahide Chess Club" />
-    <meta
-      property="og:description"
-      content="Good games, good company. Find your place at Malahide Chess Club."
-    />
-    <meta property="og:url" content="https://malahidechessclub.com/" />
-    <title>Malahide Chess Club | Good games, good company</title>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+<SiteLayout description="Join Malahide Chess Club on Monday nights, find tournament dates and results, or try the daily chess puzzle.">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Malahide Chess Club <span aria-hidden="true">/</span> Co. Dublin</p>
+      <h1>Good games.<br /><em>Good company.</em></h1>
+      <p>From your first move to your next competitive game, there’s a place for you at our board.</p>
+      <a class="button button-light" href="/visit/">Plan your first visit <span aria-hidden="true">→</span></a>
+    </div>
 
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="#top" aria-label="Malahide Chess Club home">
-          <span class="brand-mark" aria-hidden="true">♞</span>
-          <span class="brand-name">Malahide <span>Chess Club</span></span>
-        </a>
-        <nav class="main-nav" aria-label="Main navigation">
-          <a href="#visit">The club</a>
-          <a href="#events">Events</a>
-          <a href="#results">Results</a>
-          <a href="#puzzle">Daily puzzle</a>
-        </nav>
-        <a class="header-link" href="#visit">
-          Come say hello <span aria-hidden="true">↗</span>
-        </a>
+    <div class="hero-art" aria-hidden="true">
+      <div class="chessboard">
+        <span class="board-piece">♞</span>
       </div>
-    </header>
+    </div>
+  </section>
 
-    <main id="main">
-      <section class="hero container" id="top" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> MALAHIDE · COUNTY DUBLIN</p>
-          <h1 id="hero-title">Good games.<br /><em>Good company.</em></h1>
-          <p class="hero-intro">
-            Whether you are making your first move or looking for your next
-            competitive game, there is a place for you at the board.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-dark" href="#visit">Find your club night <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="#events">See what&apos;s coming up <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="hero-note">
-            <span class="note-icon" aria-hidden="true">♟</span>
-            <span><strong>All levels welcome</strong><br />Come along and meet the club.</span>
-          </div>
-        </div>
-
-        <div class="hero-art" aria-hidden="true">
-          <div class="board-frame">
-            <div class="chessboard" aria-hidden="true"></div>
-            <span class="board-piece" aria-hidden="true">♞</span>
-            <span class="board-caption">YOUR NEXT MOVE<br />STARTS HERE</span>
-          </div>
-          <span class="art-spark art-spark-one" aria-hidden="true">✳</span>
-          <span class="art-spark art-spark-two" aria-hidden="true">✳</span>
-          <div class="art-label"><span></span> MONDAY CLUB NIGHTS</div>
-        </div>
-      </section>
-
-      <div class="club-ribbon" aria-label="Club details">
-        <div class="container ribbon-inner">
-          <span>GOOD MOVES, MADE TOGETHER</span>
-          <span class="ribbon-divider" aria-hidden="true">✳</span>
-          <span>MALAHIDE, IRELAND</span>
-          <span class="ribbon-divider" aria-hidden="true">✳</span>
-          <span>EST. FOR THE LOVE OF CHESS</span>
-        </div>
-      </div>
-
-      <section class="visit-section section container" id="visit" aria-labelledby="visit-title">
-        <div class="section-heading">
-          <p class="eyebrow">01 / YOUR FIRST VISIT</p>
-          <h2 id="visit-title">Pull up a chair.</h2>
-          <p class="section-intro">
-            A friendly game, a chance to learn, or a new challenge. Start with
-            a Monday night at the club.
-          </p>
-        </div>
-        <div class="visit-card">
-          <div class="visit-details">
-            <span class="card-icon" aria-hidden="true">♙</span>
-            <p class="eyebrow">MONDAY NIGHTS</p>
-            <h3>Find us over the board</h3>
-            <p class="address">
-              St. Sylvester&apos;s GAA Club<br />
-              2 Church Road, Malahide<br />
-              Co. Dublin, K36 EW81
-            </p>
-            <a
-              class="text-link"
-              href="https://www.icu.ie/clubs/36"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Club contacts &amp; details <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <div class="visit-schedule">
-            <div class="schedule-row">
-              <span class="schedule-time">6:30 – 7:30 pm</span>
-              <span class="schedule-name">Juniors</span>
-              <span class="schedule-arrow" aria-hidden="true">↗</span>
-            </div>
-            <div class="schedule-row">
-              <span class="schedule-time">From 8:00 pm</span>
-              <span class="schedule-name">Club night</span>
-              <span class="schedule-arrow" aria-hidden="true">↗</span>
-            </div>
-            <p class="schedule-note">Your first move is just showing up.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="events-section" id="events" aria-labelledby="events-title">
-        <div class="container events-layout">
-          <div class="section-heading">
-            <p class="eyebrow">02 / SAVE THE DATE</p>
-            <h2 id="events-title">Big games<br />on the horizon.</h2>
-            <p class="section-intro">
-              The Malahide Millennium Tournament returns. Check the official
-              listing for the latest entry details.
-            </p>
-            <a
-              class="button button-light"
-              href="https://www.icu.ie/events/2316"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Official event listing <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <article class="event-card">
-            <div class="event-date">
-              <span>01—03</span>
-              <span>MAY 2027</span>
-            </div>
-            <div class="event-card-body">
-              <p class="eyebrow">MALAHIDE MILLENNIUM</p>
-              <h3>Three days.<br />A world of chess.</h3>
-              <p>
-                At Clayton Hotel Dublin Airport Central, incorporating the
-                Leinster Championships.
-              </p>
-              <span class="event-location"><span aria-hidden="true">⌖</span> DUBLIN, IRELAND</span>
-            </div>
-            <span class="event-watermark" aria-hidden="true">♜</span>
-          </article>
-        </div>
-      </section>
-
-      <section class="results-section section container" id="results" aria-labelledby="results-title">
-        <div class="results-heading">
-          <div>
-            <p class="eyebrow">03 / FROM THE BOARD</p>
-            <h2 id="results-title">The 2026 standings.</h2>
-          </div>
-          <p>Revisit the final standings from the last Millennium Tournament.</p>
-        </div>
-        <div class="result-links">
-          {results.map((result, index) => (
-            <a class="result-card" href={result.url} target="_blank" rel="noreferrer">
-              <span class="result-number">0{index + 1}</span>
-              <span class="result-name">{result.name}</span>
-              <span class="result-open">View standings <span aria-hidden="true">↗</span></span>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <section class="puzzle-section" id="puzzle" aria-labelledby="puzzle-title">
-        <div class="container puzzle-layout">
-          <div class="puzzle-copy">
-            <p class="eyebrow">04 / A LITTLE DAILY TACTICS</p>
-            <h2 id="puzzle-title">Your move.</h2>
-            <p>A fresh position every day. Take a moment, find the best move, and see what you spot.</p>
-            <a
-              class="text-link"
-              href="https://lichess.org/training/daily"
-              target="_blank"
-              rel="noreferrer"
-            >
-              More puzzles on Lichess <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <div class="puzzle-frame">
-            <iframe
-              title="Lichess daily chess puzzle"
-              src="https://lichess.org/training/frame?theme=green&bg=light"
-              loading="lazy"
-              width="360"
-              height="404"
-              allowfullscreen
-            ></iframe>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <a class="brand footer-brand" href="#top">
-          <span class="brand-mark" aria-hidden="true">♞</span>
-          <span class="brand-name">Malahide <span>Chess Club</span></span>
+  <nav class="section-grid" aria-label="Explore the club">
+    {
+      sections.map(({ id, title, href, piece, summary }) => (
+        <a class="section-card" data-section={id} id={id} href={href}>
+          <span class="card-icon" aria-hidden="true">{piece}</span>
+          <span class="card-title">{title}</span>
+          <span class="card-summary">{summary}</span>
+          <span class="card-arrow" aria-hidden="true">→</span>
         </a>
-        <p>Good games. Good company. Malahide, County Dublin.</p>
-        <a class="footer-top" href="#top">Back to top ↑</a>
-      </div>
-    </footer>
-  </body>
-</html>
+      ))
+    }
+  </nav>
+</SiteLayout>

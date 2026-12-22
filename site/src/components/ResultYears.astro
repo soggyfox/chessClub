@@ -1,0 +1,23 @@
+---
+interface Props {
+  editions: {
+    year: number;
+    links: { title: string; href: string }[];
+  }[];
+}
+
+const { editions } = Astro.props;
+---
+
+{
+  editions.map(({ year, links }) => (
+    <section class="archive-row" aria-labelledby={`results-${year}`}>
+      <h2 id={`results-${year}`}>{year}</h2>
+      <ul>
+        {links.map(({ title, href }) => (
+          <li><a href={href} aria-label={`${title} (${year})`}>{title} <span aria-hidden="true">{href.startsWith("/") ? "→" : "↗"}</span></a></li>
+        ))}
+      </ul>
+    </section>
+  ))
+}
