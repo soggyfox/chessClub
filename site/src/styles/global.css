@@ -265,8 +265,7 @@ main.container {
   --tint: #e4edf7;
 }
 
-[data-section="puzzle"],
-[data-section="drama"] {
+[data-section="puzzle"] {
   --accent: #643e61;
   --tint: #f1e7f2;
 }
