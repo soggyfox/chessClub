@@ -101,7 +101,6 @@ button:focus-visible {
 
 .brand img {
   display: block;
-  border-radius: 0.45rem;
 }
 
 .brand span span {
@@ -163,7 +162,7 @@ main.container {
 }
 
 .hero-copy {
-  padding: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
 }
 
 .eyebrow {
@@ -184,7 +183,7 @@ main.container {
 
 .hero h1 {
   margin-block: 0.6rem 0.85rem;
-  font-size: clamp(2.4rem, 5.3vw, 4.7rem);
+  font-size: clamp(2.4rem, 5.3vw, 4.25rem);
   letter-spacing: -0.035em;
 }
 
@@ -279,7 +278,7 @@ main.container {
 
 .section-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: 0.85rem;
+  margin-bottom: 0.85rem;
 }
 
 .section-card {

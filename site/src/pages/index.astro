@@ -4,6 +4,19 @@ import { sections } from "../sections";
 ---
 
 <SiteLayout description="Join Malahide Chess Club on Monday nights, find tournament dates and results, or try the daily chess puzzle.">
+  <nav class="section-grid" aria-label="Explore the club">
+    {
+      sections.map(({ id, title, href, piece, summary }) => (
+        <a class="section-card" data-section={id} id={id} href={href}>
+          <span class="card-icon" aria-hidden="true">{piece}</span>
+          <span class="card-title">{title}</span>
+          <span class="card-summary">{summary}</span>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </a>
+      ))
+    }
+  </nav>
+
   <section class="hero">
     <div class="hero-copy">
       <p class="eyebrow">Malahide Chess Club <span aria-hidden="true">/</span> Co. Dublin</p>
@@ -19,16 +32,4 @@ import { sections } from "../sections";
     </div>
   </section>
 
-  <nav class="section-grid" aria-label="Explore the club">
-    {
-      sections.map(({ id, title, href, piece, summary }) => (
-        <a class="section-card" data-section={id} id={id} href={href}>
-          <span class="card-icon" aria-hidden="true">{piece}</span>
-          <span class="card-title">{title}</span>
-          <span class="card-summary">{summary}</span>
-          <span class="card-arrow" aria-hidden="true">→</span>
-        </a>
-      ))
-    }
-  </nav>
 </SiteLayout>
