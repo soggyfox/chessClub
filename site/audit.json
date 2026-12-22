@@ -1,0 +1,86 @@
+{
+  "message": "400 Bad Request - POST https://packagefeedproxy.microsoft.io/npm/-/npm/v1/security/audits/quick - Bad Request",
+  "method": "POST",
+  "uri": "https://packagefeedproxy.microsoft.io/npm/-/npm/v1/security/audits/quick",
+  "headers": {
+    "date": [
+      "Tue, 22 Dec 2026 15:40:16 GMT"
+    ],
+    "content-type": [
+      "text/html"
+    ],
+    "content-length": [
+      "126"
+    ],
+    "connection": [
+      "keep-alive"
+    ],
+    "cache-control": [
+      "no-cache"
+    ],
+    "pragma": [
+      "no-cache"
+    ],
+    "expires": [
+      "-1"
+    ],
+    "p3p": [
+      "CP=\"CAO DSP COR ADMa DEV CONo TELo CUR PSA PSD TAI IVDo OUR SAMi BUS DEM NAV STA UNI COM INT PHY ONL FIN PUR LOC CNT\""
+    ],
+    "x-tfs-processid": [
+      "56d03572-ab25-4ac9-be0e-3a168f7cb893"
+    ],
+    "activityid": [
+      "dd354ea0-afb0-473b-bfa8-b93cf9aa5590"
+    ],
+    "x-tfs-session": [
+      "dd354ea0-afb0-473b-bfa8-b93cf9aa5590"
+    ],
+    "x-vss-e2eid": [
+      "dd354ea0-afb0-473b-bfa8-b93cf9aa5590"
+    ],
+    "x-vss-senderdeploymentid": [
+      "9d0f3377-e4fc-7324-39e6-76e2904b765e"
+    ],
+    "x-frame-options": [
+      "SAMEORIGIN"
+    ],
+    "strict-transport-security": [
+      "max-age=31536000; includeSubDomains"
+    ],
+    "request-context": [
+      "appId=cid-v1:5390e431-7e6f-4217-8ad3-b4e84b17a10b"
+    ],
+    "access-control-expose-headers": [
+      "Request-Context"
+    ],
+    "x-content-type-options": [
+      "nosniff"
+    ],
+    "x-cache": [
+      "CONFIG_NOCACHE"
+    ],
+    "x-msedge-ref": [
+      "Ref A: 54759864BC7F4EC4AC08E7F7EFD4A9B0 Ref B: DUB241062306054 Ref C: 2026-12-22T15:40:16Z"
+    ],
+    "x-azure-ref": [
+      "20261222T154016Z-ier1689fc66dx88qhC1DUBs3u00000001yk000000000hd0g"
+    ],
+    "x-pfp-origin": [
+      "mirror"
+    ],
+    "x-fetch-attempts": [
+      "1"
+    ]
+  },
+  "statusCode": 400,
+  "body": {
+    "statusCode": 400,
+    "error": "Bad Request",
+    "message": "Invalid package tree, run  npm install  to rebuild your package-lock.json"
+  },
+  "error": {
+    "summary": "",
+    "detail": ""
+  }
+}

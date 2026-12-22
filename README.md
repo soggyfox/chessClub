@@ -1,35 +1,43 @@
 # Malahide Chess Club
 
-The club site lists meeting times, tournament details, past results and the Lichess daily puzzle.
+The public website is built with Astro as a static site. The previous React
+version is retained in `my-react-app/`; the new site source lives in `site/`.
+
+## Local development
 
 ```sh
-npm --prefix my-react-app ci
-npm --prefix my-react-app start
-CI=true npm --prefix my-react-app test -- --watchAll=false
+npm --prefix site ci
+npm --prefix site run dev
 ```
+
+Create and preview a production build:
+
+```sh
+npm --prefix site run build
+npm --prefix site run preview
+```
+
+The static output is written to `site/dist/`. The build includes the custom
+domain file and GitHub Pages configuration.
 
 ## Publishing
 
-The source repository stays private. GitHub Pages serves the compiled site from the root of `main` in the separate public `soggyfox/malahidechessclub-site` repository.
+GitHub Pages serves the root of `main` from the public
+`soggyfox/malahidechessclub-site` repository at
+`https://malahidechessclub.com/`.
 
-```sh
-PUBLIC_URL=. GENERATE_SOURCEMAP=false CI=true npm --prefix my-react-app run build
-```
+After building, copy the **contents** of `site/dist/` to the root of a
+deployment checkout of `soggyfox/malahidechessclub-site`. Commit and push only
+those generated static files. Do not copy Astro source, `node_modules`, or
+build caches to the deployment repository.
 
-In the public deployment checkout, replace `index.html`, `knight.svg`, `robots.txt` and the `static/` directory with the corresponding files from `my-react-app/build/`. Keep `.nojekyll`. Commit and push the generated files only; do not copy source, source maps or history from the private repository.
+The custom domain and HTTPS certificate are configured in GitHub Pages. DNS
+for the domain is managed through the domain provider; preserve the existing
+GitHub Pages records when making DNS changes.
 
-## Custom domain
+## Content
 
-Verify `malahidechessclub.com` in the GitHub account's Pages settings using the TXT record GitHub provides, then set it as the custom domain in the public deployment repository's Pages settings. In Namecheap Advanced DNS, replace the parking CNAME and apex URL redirect as follows. Leave unrelated DNS records in place.
-
-| Type | Host | Value |
-| --- | --- | --- |
-| A | `@` | `185.199.108.153` |
-| A | `@` | `185.199.109.153` |
-| A | `@` | `185.199.110.153` |
-| A | `@` | `185.199.111.153` |
-| CNAME | `www` | `soggyfox.github.io` |
-
-Once GitHub Pages accepts the DNS records and issues a certificate, enable **Enforce HTTPS**. Until then, use `https://soggyfox.github.io/malahidechessclub-site/`.
-
-Tournament entry and payment links should be added only once the organiser publishes an official registration page. Chess-Results blocks embedding, so the standings open on Chess-Results instead.
+The page links to the Irish Chess Union for current club and event details,
+Chess-Results for the 2026 tournament standings, and Lichess for the daily
+puzzle. Registration or payment links should be added only when the organiser
+publishes an official registration page.
