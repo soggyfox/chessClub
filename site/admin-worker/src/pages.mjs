@@ -1,4 +1,4 @@
-import { siteCopySchema, storyReactions } from "../../src/editorial-schema.mjs";
+import { siteCopySchema, storyReactionGroups, storyReactionLabels, storyReactions } from "../../src/editorial-schema.mjs";
 
 export const adminPath = "/admin";
 export const dramaPath = `${adminPath}/drama`;
@@ -66,9 +66,16 @@ function page(title, content, status, headers = {}) {
     .forms .tall{grid-row:span 2}
     .muted{color:#56665d}
     .reactions{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
-    .reactions button{background:#fffefa;color:#20342d;border:1px solid #c9cdc2;border-radius:999px;font-weight:600}
-    .reactions button:enabled:hover{border-color:#183c32}
-    .reactions button:disabled{cursor:default}
+    .reactions li{background:#fffefa;border:1px solid #c9cdc2;border-radius:999px;padding:.3rem .75rem;font-weight:600}
+    .picker{margin-top:1rem}
+    .picker summary{display:inline-block;cursor:pointer;padding:.5rem 1rem;border:1px solid #c9cdc2;border-radius:999px;background:#fffefa;font-weight:600}
+    .picker[open] summary{border-color:#183c32}
+    .picker fieldset{border:0;padding:0;margin:.75rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem}
+    .picker legend{font-weight:600;margin-bottom:.35rem}
+    .picker button{background:#fffefa;color:#20342d;border:1px solid #c9cdc2;border-radius:.6rem;min-width:2.9rem;min-height:2.9rem;padding:.2rem;font-size:1.55rem;line-height:1}
+    .picker button:hover{border-color:#183c32;background:#eef3ed}
+    .picker button[aria-pressed=true]{border:2px solid #183c32;background:#dfeadf}
+    .picker fieldset+fieldset button{font-size:2.1rem}
     .comment{border-top:1px solid #e4e5dc;padding-block:.75rem}
     .comment header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem}
   </style>
@@ -209,15 +216,27 @@ ${entries.length ? entries.map(({ id, title, date }) => `<article class="panel">
 
 const postedTime = new Intl.DateTimeFormat("en-IE", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Dublin" });
 
-function storyInteractions(path, { id, comments = [], reactions = {}, reactionSessions = {} }, { draft = {}, reactionId }) {
+function counted(reactions) {
+  const shown = Object.entries(storyReactions).filter(([key]) => reactions[key] > 0);
+  return shown.length ? `<ul class="reactions">${shown.map(([key, emoji]) =>
+    `<li title="${storyReactionLabels[key]}">${emoji} ${reactions[key]}</li>`).join("")}</ul>` : `<p class="muted">No reactions yet.</p>`;
+}
+
+function storyInteractions(path, { id, comments = [], reactions = {}, reactionSessions = {} }, { draft = {}, reactionId, pickerOpen = false }) {
   const base = `${path}/${id}`;
-  const reacted = Object.hasOwn(reactionSessions, reactionId);
+  const mine = Object.hasOwn(reactionSessions, reactionId) ? reactionSessions[reactionId] : undefined;
+  const current = mine?.reaction;
   return `<section class="panel" id="reactions">
   <h2>Reactions</h2>
-  <p class="muted">${reacted ? "You already reacted to this story in this session." : "Choose one emoji per story per sign-in."}</p>
-  <ul class="reactions">${Object.entries(storyReactions).map(([key, emoji]) => `<li><form method="post" action="${base}/react">
-    <input type="hidden" name="reaction" value="${key}"><button${reacted ? " disabled" : ""}>${emoji} ${reactions[key] ?? 0}</button>
-  </form></li>`).join("")}</ul>
+  ${counted(reactions)}
+  ${typeof mine === "number" ? `<p class="muted">You already reacted to this story in this session.</p>` : `<details class="picker"${pickerOpen ? " open" : ""}>
+    <summary>${current ? `${storyReactions[current]} Your reaction` : "🙂 React"}</summary>
+    <form method="post" action="${base}/react">
+      ${storyReactionGroups.map(({ label, options }) => `<fieldset><legend>${label}</legend>${options.map(([key, emoji, name]) =>
+        `<button name="${key === current ? "remove" : "reaction"}" value="${key}" aria-label="${key === current ? `Remove ${name}` : name}" title="${name}" aria-pressed="${key === current}">${emoji}</button>`).join("")}</fieldset>`).join("")}
+    </form>
+    <p class="muted">${current ? "Pick another to change your reaction, or tap yours again to remove it." : "One reaction per story per sign-in."}</p>
+  </details>`}
 </section>
 <section class="panel" id="comments">
   <h2>Comments (${comments.length})</h2>
@@ -234,7 +253,7 @@ function storyInteractions(path, { id, comments = [], reactions = {}, reactionSe
 </section>`;
 }
 
-export function entryDetails({ path, item }, entry, { saved = false, message, status = 200, draft, reactionId } = {}) {
+export function entryDetails({ path, item }, entry, { saved = false, message, status = 200, draft, reactionId, pickerOpen } = {}) {
   const { id, title, date, body, url } = entry;
   const isStory = item === "story";
   return page(title, `<p><a href="${path}">All ${isStory ? "stories" : "posts"}</a></p>
@@ -245,7 +264,7 @@ ${notice(message, status)}
   ${isStory ? `<p>${dateLabel(date)}</p><p class="story-body">${escape(body)}</p>` : `<p class="story-body">${escape(url)}</p>`}
   <a href="${path}/${id}/edit">Edit ${item}</a>
 </article>
-${isStory ? storyInteractions(path, entry, { draft, reactionId }) : ""}`, status);
+${isStory ? storyInteractions(path, entry, { draft, reactionId, pickerOpen }) : ""}`, status);
 }
 
 export function entryEditor({ path, item }, id, { title = "", date = new Date().toISOString().slice(0, 10), body = "", url = "" } = {}, message, status = 200) {

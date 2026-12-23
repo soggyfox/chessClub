@@ -59,14 +59,24 @@ export const storyDraftSchema = z.object({
   body: z.string().trim().min(1).max(8000),
 }).strict();
 
-export const storyReactions = {
-  like: "👍",
-  heart: "❤️",
-  laugh: "😂",
-  wow: "😮",
-  sad: "😢",
-  chess: "♟️",
-};
+// Stored counts are keyed by these IDs; "chess" predates the black pieces group.
+export const storyReactionGroups = [
+  { label: "Reactions", options: [
+    ["like", "👍", "Thumbs up"], ["heart", "❤️", "Heart"], ["laugh", "😂", "Haha"],
+    ["wow", "😮", "Wow"], ["sad", "😢", "Sad"], ["angry", "😠", "Angry"],
+  ] },
+  { label: "White pieces", options: [
+    ["whiteKing", "♔", "White king"], ["whiteQueen", "♕", "White queen"], ["whiteBishop", "♗", "White bishop"],
+    ["whiteKnight", "♘", "White knight"], ["whitePawn", "♙", "White pawn"],
+  ] },
+  { label: "Black pieces", options: [
+    ["blackKing", "♚", "Black king"], ["blackQueen", "♛", "Black queen"], ["blackBishop", "♝", "Black bishop"],
+    ["blackKnight", "♞", "Black knight"], ["chess", "♟", "Black pawn"],
+  ] },
+];
+
+export const storyReactions = Object.fromEntries(storyReactionGroups.flatMap(({ options }) => options.map(([key, emoji]) => [key, emoji])));
+export const storyReactionLabels = Object.fromEntries(storyReactionGroups.flatMap(({ options }) => options.map(([key, , label]) => [key, label])));
 
 export const storyCommentDraftSchema = z.object({
   body: z.string().trim().min(1).max(200),
@@ -83,7 +93,11 @@ const storySchema = storyDraftSchema.extend({
   comments: z.array(storyCommentSchema).max(500).optional(),
   reactions: z.object(Object.fromEntries(Object.keys(storyReactions)
     .map((key) => [key, z.number().int().positive().optional()]))).strict().optional(),
-  reactionSessions: z.record(z.string().regex(/^[a-f0-9]{64}$/), z.number().int().positive()).optional(),
+  // Legacy number entries only record expiry, so their reaction cannot be changed.
+  reactionSessions: z.record(z.string().regex(/^[a-f0-9]{64}$/), z.union([
+    z.number().int().positive(),
+    z.object({ reaction: z.enum(Object.keys(storyReactions)), expires: z.number().int().positive() }).strict(),
+  ])).optional(),
 }).strict();
 
 function uniqueIds(entries) {

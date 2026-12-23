@@ -386,7 +386,7 @@ test("admins can comment on and react to stories, and editing keeps those intera
   assert.match(await invalidComment.text(), /role="alert"[\s\S]+body:/);
 
   const page = await (await visit(detail)).text();
-  assert.match(page, /❤️ 1/);
+  assert.match(page, /❤️ 1<\/li>/);
   assert.ok(page.includes(`<strong>${comment.name}</strong>`));
   assert.ok(page.includes("What a game &lt;3"));
   assert.match(page, /Reply anonymously[\s\S]+maxlength="200"/);
@@ -395,42 +395,66 @@ test("admins can comment on and react to stories, and editing keeps those intera
   await visit(`${detail}/edit`, { title: "Renamed", date: seed.date, body: seed.body });
   assert.equal(entries()[0].title, "Renamed");
   assert.equal(entries()[0].comments.length, 2);
-  assert.equal((await visit(`${detail}/react`, { reaction: "chess" })).status, 409);
-  assert.deepEqual(entries()[0].reactions, { heart: 1 });
+  assert.equal((await visit(`${detail}/react`, { reaction: "chess" })).status, 303);
+  assert.deepEqual(entries()[0].reactions, { chess: 1 });
 
   const oldDelete = requestAt(`${detail}/comments/${comment.id}/delete`, new URLSearchParams({ delete: "1" }), { Cookie: await login() });
   assert.equal((await handleRequest(oldDelete, env, () => assert.fail("Deleting a comment must not reach GitHub"))).status, 404);
   assert.equal(entries()[0].comments.length, 2);
 });
 
-test("a sign-in can add only one reaction per story without changing earlier totals", async () => {
+test("each sign-in has one reaction per story that it can change or remove", async () => {
   const seed = { id: "opening-night", title: "Opening Night", date: "2026-12-01", body: "An earlier story.", reactions: { heart: 4 } };
   const other = { ...seed, id: "closing-night", reactions: undefined };
   const { github, entries } = publishingRepo("content/stories.json", [seed, other]);
   const [first, second] = await Promise.all([login(), login()]);
-  const react = (cookie, id, reaction, fetcher = github) =>
-    handleRequest(requestAt(`${dramaPath}/${id}/react`, new URLSearchParams({ reaction }), { Cookie: cookie }), env, fetcher);
+  const react = (cookie, id, reaction, field = "reaction", fetcher = github) =>
+    handleRequest(requestAt(`${dramaPath}/${id}/react`, new URLSearchParams({ [field]: reaction }), { Cookie: cookie }), env, fetcher);
+  const readOnly = (url, options) => {
+    assert.equal(options.method, "GET", "A repeated reaction must not create a commit");
+    return github(url, options);
+  };
+  const detail = `${dramaPath}/${seed.id}`;
+  const open = async (Cookie) => (await handleRequest(requestAt(detail, undefined, { Cookie }), env, github)).text();
 
   assert.equal((await react("", seed.id, "heart")).status, 401);
   assert.equal((await react(first, seed.id, "heart")).status, 303);
-  const readOnly = (url, options) => {
-    assert.equal(options.method, "GET", "A duplicate reaction must not create a commit");
-    return github(url, options);
-  };
-  for (const reaction of ["heart", "chess"]) {
-    const duplicate = await react(first, seed.id, reaction, readOnly);
-    assert.equal(duplicate.status, 409);
-    assert.match(await duplicate.text(), /role="alert"[^>]*>You already reacted/);
-  }
+  assert.equal((await react(first, seed.id, "heart", "reaction", readOnly)).status, 303, "a stale tab or replay cannot flip it off");
+  assert.equal((await react(first, seed.id, "chess", "remove", readOnly)).status, 303, "removing a reaction you do not have is ignored");
   assert.deepEqual(entries()[0].reactions, { heart: 5 });
+  assert.equal((await react(first, seed.id, "heart", "remove")).status, 303);
+  assert.equal((await react(first, seed.id, "heart", "remove", readOnly)).status, 303);
+  assert.deepEqual(entries()[0].reactions, { heart: 4 }, "tapping your reaction again removes it");
+  assert.equal(entries()[0].reactionSessions, undefined);
 
-  const detail = `${dramaPath}/${seed.id}`;
-  const open = async (Cookie) => (await handleRequest(requestAt(detail, undefined, { Cookie }), env, github)).text();
-  assert.match(await open(first), /<button disabled>❤️ 5<\/button>/);
-  assert.match(await open(second), /<button>❤️ 5<\/button>/);
-  assert.equal((await react(second, seed.id, "chess")).status, 303);
+  assert.equal((await react(first, seed.id, "heart")).status, 303);
+  assert.equal((await react(first, seed.id, "whiteKnight")).status, 303);
+  assert.deepEqual(entries()[0].reactions, { heart: 4, whiteKnight: 1 }, "changing replaces the earlier reaction");
+  const mine = await open(first);
+  assert.match(mine, /<summary>♘ Your reaction<\/summary>/);
+  assert.match(mine, /name="remove" value="whiteKnight" aria-label="Remove White knight"[^>]+aria-pressed="true"/);
+  assert.match(mine, /<li title="White knight">♘ 1<\/li>/);
+
+  const pickerPage = await open(second);
+  assert.match(pickerPage, /<summary>🙂 React<\/summary>[\s\S]+White pieces[\s\S]+Black pieces[\s\S]+value="blackQueen"/);
+  assert.match(pickerPage, /value="angry"/);
+  assert.doesNotMatch(pickerPage, /aria-pressed="true"/);
+  assert.equal((await react(second, seed.id, "whiteKnight")).status, 303);
   assert.equal((await react(first, other.id, "heart")).status, 303);
-  assert.deepEqual(entries().map(({ reactions }) => reactions), [{ heart: 5, chess: 1 }, { heart: 1 }]);
+  assert.deepEqual(entries().map(({ reactions }) => reactions), [{ heart: 4, whiteKnight: 2 }, { heart: 1 }]);
+});
+
+test("legacy reaction records stay locked until they expire", async () => {
+  const cookie = await login();
+  const seed = { id: "opening-night", title: "Opening Night", date: "2026-12-01", body: "An earlier story.", reactions: { chess: 1 } };
+  const probe = publishingRepo("content/stories.json", [seed]);
+  await handleRequest(requestAt(`${dramaPath}/${seed.id}/react`, new URLSearchParams({ reaction: "heart" }), { Cookie: cookie }), env, probe.github);
+  const [reactionId, { expires }] = Object.entries(probe.entries()[0].reactionSessions)[0];
+  const { github, entries } = publishingRepo("content/stories.json", [{ ...seed, reactionSessions: { [reactionId]: expires } }]);
+  const response = await handleRequest(requestAt(`${dramaPath}/${seed.id}/react`, new URLSearchParams({ reaction: "heart" }), { Cookie: cookie }), env, github);
+  assert.equal(response.status, 409);
+  assert.match(await response.text(), /You already reacted/);
+  assert.deepEqual(entries()[0].reactions, { chess: 1 });
 });
 
 test("admins can add and edit Instagram and YouTube media links without accepting lookalike URLs", async () => {
@@ -460,4 +484,29 @@ test("admins can add and edit Instagram and YouTube media links without acceptin
   const revised = { title: "Christmas Blitz", url: "https://www.instagram.com/malahidechessclub/p/DhQc6AYFzwV/" };
   assert.equal((await visit(edit, revised)).headers.get("Location"), `${detail}?saved=1`);
   assert.deepEqual(entries(), [{ id, ...revised }]);
+});
+
+test("stories still load when GitHub omits contents for files over 1 MB", async () => {
+  const stories = [{ id: "big-file", title: "Big file", date: "2026-12-01", body: "Loaded from the blob API." }];
+  const content = btoa(JSON.stringify(stories)).replace(/.{60}/g, "$&\n");
+  const github = async (url) => {
+    const path = url.replace("https://api.github.com/repos/soggyfox/malahidechessclub-site/", "");
+    if (path === "contents/content/stories.json?ref=main") return Response.json({ sha: "large", encoding: "none", content: "" });
+    if (path === "git/blobs/large") return Response.json({ sha: "large", encoding: "base64", content });
+    assert.fail(`Unexpected request: ${path}`);
+  };
+  const response = await handleRequest(requestAt(dramaPath, undefined, { Cookie: await login() }), env, github);
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /Big file/);
+});
+
+test("a reaction that collides with another save keeps the picker open and asks to retry", async () => {
+  const seed = { id: "opening-night", title: "Opening Night", date: "2026-12-01", body: "An earlier story." };
+  const { github } = publishingRepo("content/stories.json", [seed]);
+  const conflicting = (url, options) => options.method === "PATCH" ? new Response(null, { status: 422 }) : github(url, options);
+  const response = await handleRequest(requestAt(`${dramaPath}/${seed.id}/react`, new URLSearchParams({ reaction: "heart" }), { Cookie: await login() }), env, conflicting);
+  assert.equal(response.status, 409);
+  const page = await response.text();
+  assert.match(page, /role="alert"[^>]*>Another change was saved at the same moment/);
+  assert.match(page, /<details class="picker" open>/);
 });

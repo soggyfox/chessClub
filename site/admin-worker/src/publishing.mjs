@@ -121,7 +121,7 @@ function githubClient(token, fetcher) {
 
     if (allowMissing && response.status === 404) return null;
     if (method === "PATCH" && (response.status === 409 || response.status === 422)) {
-      throw new InputError("Publishing was rejected or another edit arrived first. Check the publishing repository and try again.", 409);
+      throw new InputError("Another change was saved at the same moment, so yours was not saved. Please try again.", 409);
     }
     if (!response.ok) throw new Error(`GitHub publishing request failed (${method} ${response.status}).`);
     return response.json();
@@ -129,7 +129,9 @@ function githubClient(token, fetcher) {
 }
 
 async function editorialEntries(github, path, ref, schema) {
-  const item = await github(`contents/${path}?ref=${ref}`);
+  let item = await github(`contents/${path}?ref=${ref}`);
+  // The contents API omits content for files over 1 MB; the blob API returns it.
+  if (item.encoding === "none") item = await github(`git/blobs/${item.sha}`);
   return schema.parse(JSON.parse(decoder.decode(Uint8Array.from(atob(item.content), (char) => char.charCodeAt(0)))));
 }
 
@@ -141,6 +143,7 @@ async function publishCommit(github, kind, makeTree) {
   const { object: { sha: parent } } = await github(`git/ref/${branch}`);
   const { tree: { sha: base_tree } } = await github(`git/commits/${parent}`);
   const tree = await makeTree(parent);
+  if (!tree) return;
   const { sha: newTree } = await github("git/trees", "POST", { base_tree, tree });
   const { sha } = await github("git/commits", "POST", {
     message: `Publish club ${kind} from the admin portal`,
@@ -201,7 +204,9 @@ export function entryStore({ file, schema, item }, token, fetcher) {
         const existing = await readEntries(parent);
         const current = existing.find((entry) => entry.id === id);
         if (!current) throw new InputError(`${item[0].toUpperCase()}${item.slice(1)} not found.`, 404);
-        const entries = parse(schema, existing.map((entry) => entry === current ? change(entry) : entry));
+        const next = change(current);
+        if (next === current) return null;
+        const entries = parse(schema, existing.map((entry) => entry === current ? next : entry));
         return [jsonFile(file, entries)];
       });
     },

@@ -177,18 +177,35 @@ async function handleInteraction(request, { id, interaction, detail, collection 
       return redirect(`${detail}?saved=1#comments`, remember);
     }
 
-    const reaction = form.get("reaction");
+    const removing = form.has("remove");
+    const reaction = form.get(removing ? "remove" : "reaction");
     if (typeof reaction !== "string" || !Object.hasOwn(storyReactions, reaction)) throw new InputError("Choose a reaction.");
     await store.update(id, "story reaction", (story) => {
       const now = nowSeconds();
       if (expiresAt <= now) throw new InputError("Your session expired. Sign in again to react.", 401);
-      const sessions = story.reactionSessions ?? {};
-      if (Object.hasOwn(sessions, reactionId)) throw new InputError("You already reacted to this story in this session.", 409);
-      const activeSessions = Object.fromEntries(Object.entries(sessions).filter(([, expiry]) => expiry > now));
+      const sessions = Object.fromEntries(Object.entries(story.reactionSessions ?? {})
+        .filter(([, value]) => (typeof value === "number" ? value : value.expires) > now));
+      const previous = sessions[reactionId];
+      if (typeof previous === "number") throw new InputError("You already reacted to this story in this session.", 409);
+      // Explicit set/remove keeps stale tabs and repeated submissions from flipping the result.
+      if (removing ? previous?.reaction !== reaction : previous?.reaction === reaction) return story;
+      const counts = { ...story.reactions };
+      const adjust = (key, change) => {
+        const count = (counts[key] ?? 0) + change;
+        if (count > 0) counts[key] = count;
+        else delete counts[key];
+      };
+      if (previous) adjust(previous.reaction, -1);
+      if (removing) delete sessions[reactionId];
+      else {
+        adjust(reaction, 1);
+        sessions[reactionId] = { reaction, expires: expiresAt };
+      }
+      const { reactions: _, reactionSessions: __, ...rest } = story;
       return {
-        ...story,
-        reactions: { ...story.reactions, [reaction]: (story.reactions?.[reaction] ?? 0) + 1 },
-        reactionSessions: { ...activeSessions, [reactionId]: expiresAt },
+        ...rest,
+        ...(Object.keys(counts).length ? { reactions: counts } : {}),
+        ...(Object.keys(sessions).length ? { reactionSessions: sessions } : {}),
       };
     });
     return redirect(`${detail}?saved=1#reactions`);
@@ -196,7 +213,7 @@ async function handleInteraction(request, { id, interaction, detail, collection 
     if (!(error instanceof InputError)) throw error;
     const entry = await store.get(id);
     if (!entry) return plain("Story not found.", 404);
-    return entryDetails(collection, entry, { message: error.message, status: error.status, draft, reactionId });
+    return entryDetails(collection, entry, { message: error.message, status: error.status, draft, reactionId, pickerOpen: interaction === "react" });
   }
 }
 
