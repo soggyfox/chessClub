@@ -89,7 +89,7 @@ function githubClient(token, fetcher) {
   return async (path, method = "GET", data, allowMissing = false) => {
     const response = await fetcher(`${api}/${path}`, {
       method,
-      redirect: "error",
+      redirect: "manual",
       headers: {
         Authorization: `Bearer ${token}`,
         Accept: "application/vnd.github+json",

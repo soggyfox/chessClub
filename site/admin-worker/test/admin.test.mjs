@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import test from "node:test";
-import { fetchPublicSite, handleRequest, publicSite } from "../src/index.mjs";
+import { fetchPublicSite, handleRequest, publicSite } from "../src/app.mjs";
 import { adminPath, copyPath, dramaPath, mediaPath } from "../src/pages.mjs";
 
 const origin = "https://malahidechessclub.com";
