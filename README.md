@@ -57,8 +57,9 @@ read them, but the story index and individual stories are omitted from
 navigation and marked `noindex`. The story editor is also unlisted: open
 `/admin/drama` directly on the admin Worker and sign in to create or edit a
 dated story. On a story's admin page, admins can add emoji reactions, post
-comments under their name, and delete comments. Reactions and comments are
-saved with the story in `content/stories.json` and shown read-only on the public
+anonymous comments under a consistent generated alias, and delete comments.
+Comments are limited to 200 characters. Reactions and comments are saved with
+the story in `content/stories.json` and shown read-only on the public
 story page. Choose **Media** on the dashboard to add or edit Instagram
 post or reel links and YouTube watch, Shorts, or share links. Instagram posts
 are embedded, and uploaded club photos appear below them, at

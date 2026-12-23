@@ -208,7 +208,7 @@ ${entries.length ? entries.map(({ id, title, date }) => `<article class="panel">
 
 const postedTime = new Intl.DateTimeFormat("en-IE", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Dublin" });
 
-function storyInteractions(path, { id, comments = [], reactions = {} }, { draft = {}, name = "" }) {
+function storyInteractions(path, { id, comments = [], reactions = {} }, { draft = {} }) {
   const base = `${path}/${id}`;
   return `<section class="panel" id="reactions">
   <h2>Reactions</h2>
@@ -224,9 +224,9 @@ function storyInteractions(path, { id, comments = [], reactions = {} }, { draft 
     <form method="post" action="${base}/comments/${comment.id}/delete"><input type="hidden" name="delete" value="1"><button>Delete</button></form>
   </article>`).join("") || `<p class="muted">No comments yet.</p>`}
   <form method="post" action="${base}/comment">
-    <h3>Reply</h3>
-    <label>Your name <input name="name" maxlength="60" autocomplete="name" value="${escape(draft.name ?? name)}" required></label>
-    <label>Comment <textarea name="body" rows="4" maxlength="1000" required>${escape(draft.body ?? "")}</textarea></label>
+    <h3>Reply anonymously</h3>
+    <p class="muted">Your comment will use a consistent anonymous name.</p>
+    <label>Comment <textarea name="body" rows="4" maxlength="200" required>${escape(draft.body ?? "")}</textarea></label>
     <button>Post comment</button>
   </form>
 </section>`;

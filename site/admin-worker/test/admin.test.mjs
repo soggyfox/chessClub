@@ -355,16 +355,23 @@ test("admins can comment on and react to stories, and editing keeps those intera
   const visit = (path, form, extra = {}) =>
     handleRequest(requestAt(path, form && new URLSearchParams(form), { ...headers, ...extra }), env, github);
 
-  assert.equal((await handleRequest(requestAt(`${detail}/comment`, new URLSearchParams({ name: "Kei", body: "Hi" })), env, github)).status, 401);
+  assert.equal((await handleRequest(requestAt(`${detail}/comment`, new URLSearchParams({ body: "Hi" })), env, github)).status, 401);
   assert.equal((await visit(`${detail}/react`)).status, 405);
 
-  const commented = await visit(`${detail}/comment`, { name: " Kei ", body: "What a game <3" });
+  const commented = await visit(`${detail}/comment`, { body: "What a game <3" });
   assert.equal(commented.headers.get("Location"), `${detail}?saved=1#comments`);
-  assert.match(commented.headers.get("Set-Cookie"), /^__Secure-malahide-admin-name=Kei;.*Path=\/admin; Secure; HttpOnly; SameSite=Strict/);
+  const anonCookie = commented.headers.get("Set-Cookie");
+  assert.match(anonCookie, /^__Secure-malahide-admin-anon=Anonymous-[A-F0-9]{6};.*Path=\/admin; Secure; HttpOnly; SameSite=Strict/);
+  const savedAnonCookie = anonCookie.split(";")[0];
   const [comment] = entries()[0].comments;
-  assert.equal(comment.name, "Kei");
+  assert.match(comment.name, /^Anonymous-[A-F0-9]{6}$/);
   assert.equal(comment.body, "What a game <3");
   assert.ok(Date.parse(comment.postedAt));
+
+  const longComment = "a".repeat(200);
+  assert.equal((await visit(`${detail}/comment`, { body: longComment }, { Cookie: `${headers.Cookie}; ${savedAnonCookie}` })).status, 303);
+  assert.equal(entries()[0].comments[1].name, comment.name);
+  assert.equal(entries()[0].comments[1].body.length, 200);
 
   for (const reaction of ["heart", "heart", "chess"]) {
     assert.equal((await visit(`${detail}/react`, { reaction })).headers.get("Location"), `${detail}?saved=1#reactions`);
@@ -373,23 +380,29 @@ test("admins can comment on and react to stories, and editing keeps those intera
   const invalidReaction = await visit(`${detail}/react`, { reaction: "__proto__" });
   assert.equal(invalidReaction.status, 400);
 
-  const invalidComment = await visit(`${detail}/comment`, { name: "Kei", body: " " });
+  const tooLongComment = await visit(`${detail}/comment`, { body: "a".repeat(201) });
+  assert.equal(tooLongComment.status, 400);
+  assert.match(await tooLongComment.text(), /body:.*200/);
+
+  const invalidComment = await visit(`${detail}/comment`, { body: " " });
   assert.equal(invalidComment.status, 400);
   assert.match(await invalidComment.text(), /role="alert"[\s\S]+body:/);
 
-  const page = await (await visit(detail, undefined, { Cookie: `${headers.Cookie}; __Secure-malahide-admin-name=Kei%20O'Neill` })).text();
+  const page = await (await visit(detail)).text();
   assert.match(page, /❤️ 2[\s\S]+♟️ 1/);
-  assert.match(page, /<strong>Kei<\/strong>[\s\S]+What a game &lt;3/);
-  assert.match(page, /name="name"[^>]+value="Kei O&#39;Neill"/);
+  assert.ok(page.includes(`<strong>${comment.name}</strong>`));
+  assert.ok(page.includes("What a game &lt;3"));
+  assert.match(page, /Reply anonymously[\s\S]+maxlength="200"/);
+  assert.doesNotMatch(page, /Your name|name="name"/);
 
   await visit(`${detail}/edit`, { title: "Renamed", date: seed.date, body: seed.body });
   assert.equal(entries()[0].title, "Renamed");
-  assert.equal(entries()[0].comments.length, 1);
+  assert.equal(entries()[0].comments.length, 2);
   assert.deepEqual(entries()[0].reactions, { heart: 2, chess: 1 });
 
   const removed = await visit(`${detail}/comments/${comment.id}/delete`, {});
   assert.equal(removed.headers.get("Location"), `${detail}?saved=1#comments`);
-  assert.equal(entries()[0].comments, undefined);
+  assert.equal(entries()[0].comments.length, 1);
   assert.equal((await visit(`${detail}/comments/${comment.id}/delete`, {})).status, 404);
 });
 

@@ -69,11 +69,11 @@ export const storyReactions = {
 };
 
 export const storyCommentDraftSchema = z.object({
-  name: z.string().trim().min(1).max(60),
-  body: z.string().trim().min(1).max(1000),
+  body: z.string().trim().min(1).max(200),
 }).strict();
 
 const storyCommentSchema = storyCommentDraftSchema.extend({
+  name: z.string().trim().min(1).max(60),
   id: z.string().uuid(),
   postedAt: z.string().datetime(),
 }).strict();

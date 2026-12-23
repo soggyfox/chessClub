@@ -3,7 +3,7 @@ import { adminPath, copyEditor, copyPath, dashboard, dramaPath, entryDetails, en
 import { entryStore, InputError, maxUploadBytes, publish, siteCopyStore } from "./publishing.mjs";
 
 const cookie = "__Secure-malahide-admin";
-const nameCookie = "__Secure-malahide-admin-name";
+const anonymousCookie = "__Secure-malahide-admin-anon";
 const ttl = 60 * 60;
 const encoder = new TextEncoder();
 const actions = new Set(["login", "logout", "photo", "event", "result"]);
@@ -64,12 +64,11 @@ function readCookie(request, name) {
     .find((part) => part.startsWith(`${name}=`))?.slice(name.length + 1);
 }
 
-function commenterName(request) {
-  try {
-    return decodeURIComponent(readCookie(request, nameCookie) ?? "").slice(0, 60);
-  } catch {
-    return "";
-  }
+function anonymousName(request) {
+  const existing = readCookie(request, anonymousCookie);
+  return /^Anonymous-[A-F0-9]{6}$/.test(existing ?? "")
+    ? existing
+    : `Anonymous-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
 }
 
 async function authenticated(request, key) {
@@ -118,7 +117,7 @@ async function handleEntry(request, route, store) {
     const entry = await store.get(id);
     if (!entry) return plain(`${collection.item === "story" ? "Story" : "Post"} not found.`, 404);
     if (editor) return entryEditor(collection, id, entry);
-    return entryDetails(collection, entry, { saved: new URL(request.url).searchParams.get("saved") === "1", name: commenterName(request) });
+    return entryDetails(collection, entry, { saved: new URL(request.url).searchParams.get("saved") === "1" });
   }
   if (route.interaction) return handleInteraction(request, route, store);
 
@@ -157,9 +156,10 @@ async function handleInteraction(request, { id, interaction, commentId, detail, 
         const [issue] = result.error.issues;
         throw new InputError(`${issue.path.join(".")}: ${issue.message}`);
       }
-      const comment = { ...result.data, id: crypto.randomUUID(), postedAt: new Date().toISOString() };
+      const name = anonymousName(request);
+      const comment = { ...result.data, name, id: crypto.randomUUID(), postedAt: new Date().toISOString() };
       await store.update(id, "story comment", (story) => ({ ...story, comments: [...story.comments ?? [], comment] }));
-      const remember = `${nameCookie}=${encodeURIComponent(result.data.name)}; Max-Age=31536000; ${cookieAttributes}`;
+      const remember = `${anonymousCookie}=${name}; Max-Age=31536000; ${cookieAttributes}`;
       return redirect(`${detail}?saved=1#comments`, remember);
     }
 
@@ -183,7 +183,7 @@ async function handleInteraction(request, { id, interaction, commentId, detail, 
     if (!(error instanceof InputError)) throw error;
     const entry = await store.get(id);
     if (!entry) return plain("Story not found.", 404);
-    return entryDetails(collection, entry, { message: error.message, status: error.status, draft, name: commenterName(request) });
+    return entryDetails(collection, entry, { message: error.message, status: error.status, draft });
   }
 }
 
