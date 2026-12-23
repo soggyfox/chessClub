@@ -79,8 +79,8 @@ open this settings page:
 
 | Secret | Value |
 | --- | --- |
-| `ADMIN_PASSWORD` | Unique, strong club password of at least 20 characters. |
-| `SESSION_SECRET` | Independently generated random secret of at least 32 characters. |
+| `ADMIN_PASSWORD` | Unique, strong club password. |
+| `SESSION_SECRET` | Independently generated random secret used to sign admin sessions. |
 | `PUBLISH_TOKEN` | Fine-grained GitHub token restricted to `soggyfox/malahidechessclub-site` with Contents write access. |
 | `CLOUDFLARE_API_TOKEN` | Cloudflare **Edit Cloudflare Workers** template token, restricted to the club's account. |
 | `CLOUDFLARE_ACCOUNT_ID` | ID of the account hosting the Worker. |

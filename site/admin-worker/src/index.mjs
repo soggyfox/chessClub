@@ -174,8 +174,7 @@ export async function handleRequest(request, env, fetcher = fetch) {
     : request.method !== (onDashboard ? "GET" : "POST")) return plain("Method not allowed", 405);
   if (posting && request.headers.get("Origin") !== url.origin) return plain("Invalid request origin", 403);
 
-  if ((env.ADMIN_PASSWORD?.length ?? 0) < 20
-    || (env.SESSION_SECRET?.length ?? 0) < 32 || !env.PUBLISH_TOKEN || !env.LOGIN_LIMIT) {
+  if (!env.ADMIN_PASSWORD || !env.SESSION_SECRET || !env.PUBLISH_TOKEN || !env.LOGIN_LIMIT) {
     console.error("Admin secrets or login rate limiting are missing or incorrectly configured.");
     return plain("Admin setup is incomplete.", 503);
   }

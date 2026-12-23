@@ -61,6 +61,15 @@ test("the password protects the dashboard and publishing routes", async () => {
   assert.equal(crossSite.status, 403);
 });
 
+test("non-empty admin secrets are accepted without a minimum length", async () => {
+  const shortSecrets = { ...env, ADMIN_PASSWORD: "club", SESSION_SECRET: "key" };
+  const response = await handleRequest(
+    request("/login", new URLSearchParams({ password: shortSecrets.ADMIN_PASSWORD })),
+    shortSecrets,
+  );
+  assert.equal(response.status, 303);
+});
+
 test("only /admin and its subpaths are handled by the Worker", async () => {
   for (const path of ["/admin-notes?view=full", "/drama/the-triumph-with-grief-to-follow/", "/videos/"]) {
     const publicRequest = requestAt(path);
