@@ -1,0 +1,48 @@
+---
+import ExternalLink from "../components/ExternalLink.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const repoPath = "/soggyfox/malahidechessclub-site";
+const repo = `https://github.com${repoPath}`;
+const signIn = `https://github.com/login?return_to=${encodeURIComponent(repoPath)}`;
+const main = `${repo}/edit/main/content`;
+---
+
+<SiteLayout title="Club editing" description="GitHub editing links for Malahide Chess Club." noIndex>
+  <div class="page-heading">
+    <p class="eyebrow">Malahide Chess Club</p>
+    <h1>Club editing</h1>
+    <p>Sign in to GitHub with an account that has write access to the publishing repository. GitHub handles sign-in and checks permissions; this page does not collect passwords.</p>
+    <p><ExternalLink class="button" href={signIn}>Sign in to GitHub</ExternalLink></p>
+    <p>Choose what to update below. Commit the change, or open a pull request for review. The site updates after the change reaches the main branch and the publishing workflow succeeds.</p>
+  </div>
+
+  <div class="content-stack">
+    <section class="panel">
+      <h2>Club Drama and videos</h2>
+      <ul>
+        <li><ExternalLink href={`${main}/stories.json`}>Edit Club Drama stories on GitHub</ExternalLink> &mdash; enter a unique ID, title, story date (YYYY-MM-DD) and body. Keep existing IDs when editing.</li>
+        <li><ExternalLink href={`${main}/videos.json`}>Edit videos on GitHub</ExternalLink> &mdash; enter a unique ID, title and HTTPS YouTube watch, Shorts or share link. Keep existing IDs when editing.</li>
+      </ul>
+      <p>For example, to add the first video, replace <code>[]</code> with an array containing an entry in this format:</p>
+      <pre><code>{`[
+  {
+    "id": "club-night-highlights",
+    "title": "Club night highlights",
+    "url": "https://youtu.be/VIDEO_ID_HERE"
+  }
+]`}</code></pre>
+      <p>Replace the example URL with the actual YouTube link before committing.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Photos, events and results</h2>
+      <ul>
+        <li><ExternalLink href={`${repo}/upload/main/uploads/photos`}>Upload gallery photos on GitHub</ExternalLink> &mdash; use JPG, PNG or WebP with a lowercase, hyphenated filename such as <code>club-night.jpg</code>.</li>
+        <li><ExternalLink href={`${main}/events.json`}>Edit events on GitHub</ExternalLink> &mdash; add an ICU event link, an event PDF, or both. <ExternalLink href={`${repo}/upload/main/uploads/documents`}>Upload event PDFs on GitHub</ExternalLink> before referencing the filename.</li>
+        <li><ExternalLink href={`${main}/results.json`}>Edit results on GitHub</ExternalLink> &mdash; enter the year, title and a Chess-Results standings link.</li>
+      </ul>
+      <p><ExternalLink href={`${repo}/actions/workflows/publish.yml`}>Check the publishing workflow on GitHub</ExternalLink></p>
+    </section>
+  </div>
+</SiteLayout>
