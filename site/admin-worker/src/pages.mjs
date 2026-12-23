@@ -67,10 +67,10 @@ function page(title, content, status, headers = {}) {
     .muted{color:#56665d}
     .reactions{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
     .reactions button{background:#fffefa;color:#20342d;border:1px solid #c9cdc2;border-radius:999px;font-weight:600}
-    .reactions button:hover{border-color:#183c32}
+    .reactions button:enabled:hover{border-color:#183c32}
+    .reactions button:disabled{cursor:default}
     .comment{border-top:1px solid #e4e5dc;padding-block:.75rem}
     .comment header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem}
-    .comment form button{background:transparent;color:#aa3728;border:1px solid #e3b8ae;min-height:36px;padding:.25rem .6rem}
   </style>
 </head>
 <body>
@@ -209,12 +209,14 @@ ${entries.length ? entries.map(({ id, title, date }) => `<article class="panel">
 
 const postedTime = new Intl.DateTimeFormat("en-IE", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Dublin" });
 
-function storyInteractions(path, { id, comments = [], reactions = {} }, { draft = {} }) {
+function storyInteractions(path, { id, comments = [], reactions = {}, reactionSessions = {} }, { draft = {}, reactionId }) {
   const base = `${path}/${id}`;
+  const reacted = Object.hasOwn(reactionSessions, reactionId);
   return `<section class="panel" id="reactions">
   <h2>Reactions</h2>
+  <p class="muted">${reacted ? "You already reacted to this story in this session." : "Choose one emoji per story per sign-in."}</p>
   <ul class="reactions">${Object.entries(storyReactions).map(([key, emoji]) => `<li><form method="post" action="${base}/react">
-    <input type="hidden" name="reaction" value="${key}"><button>${emoji} ${reactions[key] ?? 0}</button>
+    <input type="hidden" name="reaction" value="${key}"><button${reacted ? " disabled" : ""}>${emoji} ${reactions[key] ?? 0}</button>
   </form></li>`).join("")}</ul>
 </section>
 <section class="panel" id="comments">
@@ -222,7 +224,6 @@ function storyInteractions(path, { id, comments = [], reactions = {} }, { draft 
   ${comments.map((comment) => `<article class="comment">
     <header><strong>${escape(comment.name)}</strong><span class="muted"><time datetime="${escape(comment.postedAt)}">${postedTime.format(new Date(comment.postedAt))}</time></span></header>
     <p class="story-body">${escape(comment.body)}</p>
-    <form method="post" action="${base}/comments/${comment.id}/delete"><input type="hidden" name="delete" value="1"><button>Delete</button></form>
   </article>`).join("") || `<p class="muted">No comments yet.</p>`}
   <form method="post" action="${base}/comment">
     <h3>Reply anonymously</h3>
@@ -233,7 +234,7 @@ function storyInteractions(path, { id, comments = [], reactions = {} }, { draft 
 </section>`;
 }
 
-export function entryDetails({ path, item }, entry, { saved = false, message, status = 200, draft, name } = {}) {
+export function entryDetails({ path, item }, entry, { saved = false, message, status = 200, draft, reactionId } = {}) {
   const { id, title, date, body, url } = entry;
   const isStory = item === "story";
   return page(title, `<p><a href="${path}">All ${isStory ? "stories" : "posts"}</a></p>
@@ -244,7 +245,7 @@ ${notice(message, status)}
   ${isStory ? `<p>${dateLabel(date)}</p><p class="story-body">${escape(body)}</p>` : `<p class="story-body">${escape(url)}</p>`}
   <a href="${path}/${id}/edit">Edit ${item}</a>
 </article>
-${isStory ? storyInteractions(path, entry, { draft, name }) : ""}`, status);
+${isStory ? storyInteractions(path, entry, { draft, reactionId }) : ""}`, status);
 }
 
 export function entryEditor({ path, item }, id, { title = "", date = new Date().toISOString().slice(0, 10), body = "", url = "" } = {}, message, status = 200) {

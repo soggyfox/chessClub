@@ -373,10 +373,7 @@ test("admins can comment on and react to stories, and editing keeps those intera
   assert.equal(entries()[0].comments[1].name, comment.name);
   assert.equal(entries()[0].comments[1].body.length, 200);
 
-  for (const reaction of ["heart", "heart", "chess"]) {
-    assert.equal((await visit(`${detail}/react`, { reaction })).headers.get("Location"), `${detail}?saved=1#reactions`);
-  }
-  assert.deepEqual(entries()[0].reactions, { heart: 2, chess: 1 });
+  assert.equal((await visit(`${detail}/react`, { reaction: "heart" })).headers.get("Location"), `${detail}?saved=1#reactions`);
   const invalidReaction = await visit(`${detail}/react`, { reaction: "__proto__" });
   assert.equal(invalidReaction.status, 400);
 
@@ -389,21 +386,51 @@ test("admins can comment on and react to stories, and editing keeps those intera
   assert.match(await invalidComment.text(), /role="alert"[\s\S]+body:/);
 
   const page = await (await visit(detail)).text();
-  assert.match(page, /❤️ 2[\s\S]+♟️ 1/);
+  assert.match(page, /❤️ 1/);
   assert.ok(page.includes(`<strong>${comment.name}</strong>`));
   assert.ok(page.includes("What a game &lt;3"));
   assert.match(page, /Reply anonymously[\s\S]+maxlength="200"/);
-  assert.doesNotMatch(page, /Your name|name="name"/);
+  assert.doesNotMatch(page, /Your name|name="name"|<button>Delete<\/button>|\/comments\/[^"]+\/delete/);
 
   await visit(`${detail}/edit`, { title: "Renamed", date: seed.date, body: seed.body });
   assert.equal(entries()[0].title, "Renamed");
   assert.equal(entries()[0].comments.length, 2);
-  assert.deepEqual(entries()[0].reactions, { heart: 2, chess: 1 });
+  assert.equal((await visit(`${detail}/react`, { reaction: "chess" })).status, 409);
+  assert.deepEqual(entries()[0].reactions, { heart: 1 });
 
-  const removed = await visit(`${detail}/comments/${comment.id}/delete`, {});
-  assert.equal(removed.headers.get("Location"), `${detail}?saved=1#comments`);
-  assert.equal(entries()[0].comments.length, 1);
-  assert.equal((await visit(`${detail}/comments/${comment.id}/delete`, {})).status, 404);
+  const oldDelete = requestAt(`${detail}/comments/${comment.id}/delete`, new URLSearchParams({ delete: "1" }), { Cookie: await login() });
+  assert.equal((await handleRequest(oldDelete, env, () => assert.fail("Deleting a comment must not reach GitHub"))).status, 404);
+  assert.equal(entries()[0].comments.length, 2);
+});
+
+test("a sign-in can add only one reaction per story without changing earlier totals", async () => {
+  const seed = { id: "opening-night", title: "Opening Night", date: "2026-12-01", body: "An earlier story.", reactions: { heart: 4 } };
+  const other = { ...seed, id: "closing-night", reactions: undefined };
+  const { github, entries } = publishingRepo("content/stories.json", [seed, other]);
+  const [first, second] = await Promise.all([login(), login()]);
+  const react = (cookie, id, reaction, fetcher = github) =>
+    handleRequest(requestAt(`${dramaPath}/${id}/react`, new URLSearchParams({ reaction }), { Cookie: cookie }), env, fetcher);
+
+  assert.equal((await react("", seed.id, "heart")).status, 401);
+  assert.equal((await react(first, seed.id, "heart")).status, 303);
+  const readOnly = (url, options) => {
+    assert.equal(options.method, "GET", "A duplicate reaction must not create a commit");
+    return github(url, options);
+  };
+  for (const reaction of ["heart", "chess"]) {
+    const duplicate = await react(first, seed.id, reaction, readOnly);
+    assert.equal(duplicate.status, 409);
+    assert.match(await duplicate.text(), /role="alert"[^>]*>You already reacted/);
+  }
+  assert.deepEqual(entries()[0].reactions, { heart: 5 });
+
+  const detail = `${dramaPath}/${seed.id}`;
+  const open = async (Cookie) => (await handleRequest(requestAt(detail, undefined, { Cookie }), env, github)).text();
+  assert.match(await open(first), /<button disabled>❤️ 5<\/button>/);
+  assert.match(await open(second), /<button>❤️ 5<\/button>/);
+  assert.equal((await react(second, seed.id, "chess")).status, 303);
+  assert.equal((await react(first, other.id, "heart")).status, 303);
+  assert.deepEqual(entries().map(({ reactions }) => reactions), [{ heart: 5, chess: 1 }, { heart: 1 }]);
 });
 
 test("admins can add and edit Instagram and YouTube media links without accepting lookalike URLs", async () => {

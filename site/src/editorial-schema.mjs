@@ -83,6 +83,7 @@ const storySchema = storyDraftSchema.extend({
   comments: z.array(storyCommentSchema).max(500).optional(),
   reactions: z.object(Object.fromEntries(Object.keys(storyReactions)
     .map((key) => [key, z.number().int().positive().optional()]))).strict().optional(),
+  reactionSessions: z.record(z.string().regex(/^[a-f0-9]{64}$/), z.number().int().positive()).optional(),
 }).strict();
 
 function uniqueIds(entries) {

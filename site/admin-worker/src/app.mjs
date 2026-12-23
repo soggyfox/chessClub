@@ -19,12 +19,12 @@ function entryRoute(pathname) {
   if (!collection) return;
   if (path === collection.path) return { path, collection };
   if (path === `${collection.path}/new`) return { path, collection, editor: true };
-  const match = /^([^/]+)(?:\/(edit|comment|react|comments\/([a-f0-9-]{36})\/delete))?$/.exec(path.slice(collection.path.length + 1));
+  const match = /^([^/]+)(?:\/(edit|comment|react))?$/.exec(path.slice(collection.path.length + 1));
   if (!match || !editorialIdSchema.safeParse(match[1]).success) return;
-  const [, id, action, commentId] = match;
+  const [, id, action] = match;
   if (action === "edit" || !action) return { path, collection, id, editor: Boolean(action) };
   if (collection.item === "story") {
-    return { path, collection, id, interaction: commentId ? "delete" : action, commentId, detail: `${collection.path}/${id}` };
+    return { path, collection, id, interaction: action, detail: `${collection.path}/${id}` };
   }
 }
 
@@ -52,8 +52,12 @@ async function sign(key, value) {
   return new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(value)));
 }
 
+function nowSeconds() {
+  return Math.floor(Date.now() / 1000);
+}
+
 async function session(key) {
-  const payload = `${Math.floor(Date.now() / 1000) + ttl}.${crypto.randomUUID()}`;
+  const payload = `${nowSeconds() + ttl}.${crypto.randomUUID()}`;
   const signature = await sign(key, `session:${payload}`);
   const encoded = btoa(String.fromCharCode(...signature)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
   return `${cookie}=${payload}.${encoded}; Max-Age=${ttl}; ${cookieAttributes}`;
@@ -74,9 +78,18 @@ function anonymousName(request) {
 async function authenticated(request, key) {
   const value = readCookie(request, cookie);
   const match = /^(\d{10}\.[a-f0-9-]{36})\.([a-zA-Z0-9_-]{43})$/.exec(value ?? "");
-  if (!match || Number(match[1].split(".")[0]) <= Math.floor(Date.now() / 1000)) return false;
-  const signature = Uint8Array.from(atob(match[2].replaceAll("-", "+").replaceAll("_", "/")), (char) => char.charCodeAt(0));
-  return crypto.subtle.verify("HMAC", key, signature, encoder.encode(`session:${match[1]}`));
+  if (!match) return;
+  const [, payload, encoded] = match;
+  const expiresAt = Number(payload.split(".")[0]);
+  if (expiresAt <= nowSeconds()) return;
+  const signature = Uint8Array.from(atob(encoded.replaceAll("-", "+").replaceAll("_", "/")), (char) => char.charCodeAt(0));
+  if (await crypto.subtle.verify("HMAC", key, signature, encoder.encode(`session:${payload}`))) return { payload, expiresAt };
+}
+
+async function storyReactionId(id, payload) {
+  // Store a story-specific fingerprint, not the login cookie or session ID.
+  const hash = await crypto.subtle.digest("SHA-256", encoder.encode(`reaction:${id}:${payload}`));
+  return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
 async function readForm(request, maxBytes) {
@@ -110,16 +123,17 @@ async function readForm(request, maxBytes) {
   }
 }
 
-async function handleEntry(request, route, store) {
+async function handleEntry(request, route, store, adminSession) {
   const { id, editor, collection } = route;
+  const reactionId = id && !editor && collection.item === "story" ? await storyReactionId(id, adminSession.payload) : undefined;
   if (request.method === "GET") {
     if (!id) return editor ? entryEditor(collection) : entryList(collection, await store.list());
     const entry = await store.get(id);
     if (!entry) return plain(`${collection.item === "story" ? "Story" : "Post"} not found.`, 404);
     if (editor) return entryEditor(collection, id, entry);
-    return entryDetails(collection, entry, { saved: new URL(request.url).searchParams.get("saved") === "1" });
+    return entryDetails(collection, entry, { saved: new URL(request.url).searchParams.get("saved") === "1", reactionId });
   }
-  if (route.interaction) return handleInteraction(request, route, store);
+  if (route.interaction) return handleInteraction(request, route, store, reactionId, adminSession.expiresAt);
 
   let form;
   try {
@@ -145,7 +159,7 @@ async function handleEntry(request, route, store) {
   }
 }
 
-async function handleInteraction(request, { id, interaction, commentId, detail, collection }, store) {
+async function handleInteraction(request, { id, interaction, detail, collection }, store, reactionId, expiresAt) {
   let draft = {};
   try {
     const form = await readForm(request, 8192);
@@ -163,27 +177,26 @@ async function handleInteraction(request, { id, interaction, commentId, detail, 
       return redirect(`${detail}?saved=1#comments`, remember);
     }
 
-    if (interaction === "react") {
-      const reaction = form.get("reaction");
-      if (typeof reaction !== "string" || !Object.hasOwn(storyReactions, reaction)) throw new InputError("Choose a reaction.");
-      await store.update(id, "story reaction", (story) => ({
+    const reaction = form.get("reaction");
+    if (typeof reaction !== "string" || !Object.hasOwn(storyReactions, reaction)) throw new InputError("Choose a reaction.");
+    await store.update(id, "story reaction", (story) => {
+      const now = nowSeconds();
+      if (expiresAt <= now) throw new InputError("Your session expired. Sign in again to react.", 401);
+      const sessions = story.reactionSessions ?? {};
+      if (Object.hasOwn(sessions, reactionId)) throw new InputError("You already reacted to this story in this session.", 409);
+      const activeSessions = Object.fromEntries(Object.entries(sessions).filter(([, expiry]) => expiry > now));
+      return {
         ...story,
         reactions: { ...story.reactions, [reaction]: (story.reactions?.[reaction] ?? 0) + 1 },
-      }));
-      return redirect(`${detail}?saved=1#reactions`);
-    }
-
-    await store.update(id, "story comment removal", ({ comments = [], ...story }) => {
-      if (!comments.some((comment) => comment.id === commentId)) throw new InputError("Comment not found.", 404);
-      const remaining = comments.filter((comment) => comment.id !== commentId);
-      return remaining.length ? { ...story, comments: remaining } : story;
+        reactionSessions: { ...activeSessions, [reactionId]: expiresAt },
+      };
     });
-    return redirect(`${detail}?saved=1#comments`);
+    return redirect(`${detail}?saved=1#reactions`);
   } catch (error) {
     if (!(error instanceof InputError)) throw error;
     const entry = await store.get(id);
     if (!entry) return plain("Story not found.", 404);
-    return entryDetails(collection, entry, { message: error.message, status: error.status, draft });
+    return entryDetails(collection, entry, { message: error.message, status: error.status, draft, reactionId });
   }
 }
 
@@ -262,13 +275,14 @@ export async function handleRequest(request, env, fetcher = fetch, publicFetcher
       return redirect(destination ?? adminPath, await session(key));
     }
 
-    if (!await authenticated(request, key)) {
+    const adminSession = await authenticated(request, key);
+    if (!adminSession) {
       if (entry) return posting ? plain(`Sign in before saving a ${entry.collection.item}.`, 401) : login(undefined, 401, undefined, entry.path);
       if (section) return posting ? plain("Sign in before saving page text.", 401) : login(undefined, 401, undefined, url.pathname);
       return onDashboard ? login() : plain("Sign in before publishing changes.", 401);
     }
     if (entry) {
-      return await handleEntry(request, entry, entryStore(entry.collection, env.PUBLISH_TOKEN, fetcher));
+      return await handleEntry(request, entry, entryStore(entry.collection, env.PUBLISH_TOKEN, fetcher), adminSession);
     }
     if (section) {
       return await handleCopy(request, section, siteCopyStore(env.PUBLISH_TOKEN, fetcher));
