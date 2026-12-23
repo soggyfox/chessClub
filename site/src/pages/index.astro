@@ -1,9 +1,13 @@
 ---
+import copy from "../../content/site-copy.json";
+import { siteCopySchema } from "../editorial-schema.mjs";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { sections } from "../sections";
+
+const { home } = siteCopySchema.parse(copy);
 ---
 
-<SiteLayout description="Join Malahide Chess Club on Monday nights, find tournament dates and results, or try the daily chess puzzle.">
+<SiteLayout description="Join Malahide Chess Club, find tournament dates and results, or try the daily chess puzzle.">
   <nav class="section-grid" aria-label="Explore the club">
     {
       sections.map(({ id, title, href, piece, summary }) => (
@@ -20,8 +24,8 @@ import { sections } from "../sections";
   <section class="hero">
     <div class="hero-copy">
       <p class="eyebrow">Malahide Chess Club <span aria-hidden="true">/</span> Co. Dublin</p>
-      <h1>Good games.<br /><em>Good company.</em></h1>
-      <p>From your first move to your next competitive game, there’s a place for you at our board.</p>
+      <h1>{home.headline}<br /><em>{home.highlight}</em></h1>
+      <p>{home.intro}</p>
       <a class="button button-light" href="/visit/">Plan your first visit <span aria-hidden="true">→</span></a>
     </div>
 

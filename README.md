@@ -40,24 +40,69 @@ GitHub Pages records when making DNS changes.
 
 ## Club editing
 
-Open [Club editing](https://malahidechessclub.com/admin/) for direct links to
-GitHub's file editors and upload screens. The editing links page is unlisted,
-not password-protected. Editors sign in to their own GitHub accounts and need
-write access to `soggyfox/malahidechessclub-site` to publish. A repository admin
-can grant access under Settings → Collaborators. No separate password,
-Actions secret, or server is needed.
+The password-protected portal runs at `https://malahidechessclub.com/admin`
+after the Cloudflare Worker is deployed. It is not linked from the public
+site, and club editors do not need a GitHub account.
+The portal accepts JPG, PNG and WebP photos, upcoming events with an ICU
+signup link or PDF (or both), and past standings links from Chess-Results.
+**Home page** and **Club Night** open forms for updating the public headline,
+welcome text, meeting times, venue and contact. Editors enter plain text,
+not HTML, and upload photos directly from the dashboard.
+Approved submissions trigger the ordinary Pages workflow.
 
 Club stories are unlisted, not private. Anyone with the direct public link can
 read them, but the story index and individual stories are omitted from
-navigation and marked `noindex`. Use the GitHub editors to add or update
-stories, YouTube links, events and results, or the upload screens for photos
-and event PDFs. Commit to `main` or open a pull request for review.
+navigation and marked `noindex`. Sign in to `/admin` and choose **Club Drama**
+to create or edit a dated story. Choose **Videos** to add or edit YouTube
+watch, Shorts, or share links. Videos are listed publicly at
+`https://malahidechessclub.com/videos/`. Saves go through the ordinary Pages
+publishing workflow and become readable after a successful deployment.
 
-[Publish chess club website](https://github.com/soggyfox/malahidechessclub-site/actions/workflows/publish.yml)
-validates editorial changes and deploys them to GitHub Pages after they reach
-`main`. The old `ADMIN_PASSWORD` and `SESSION_SECRET` can be removed from
-the source repository's Actions secrets if they were set for the retired
-Worker.
+### Deploying the private portal
+
+The Worker uses a path-based route on the club's existing domain. Cloudflare
+requires an active zone and a proxied DNS record for `malahidechessclub.com`.
+Before changing nameservers, copy and verify the existing DNS records, including
+the GitHub Pages addresses and mail records. Keep mail records DNS-only.
+When enabling the proxy on the web records for `malahidechessclub.com`, use
+**Full (strict)** TLS with the existing valid GitHub Pages certificate. The
+Worker handles `/admin` and its subpaths; GitHub Pages remains the origin for
+the public site, including `/drama`. No admin subdomain is needed. Monitor
+the GitHub Pages origin certificate after enabling the proxy, since proxying
+can interfere with Pages certificate renewal.
+
+Add these as [Actions secrets](https://github.com/soggyfox/chessClub/settings/secrets/actions)
+in the source `soggyfox/chessClub` repository. A repository administrator can
+open this settings page:
+
+| Secret | Value |
+| --- | --- |
+| `ADMIN_PASSWORD` | Unique, strong club password of at least 20 characters. |
+| `SESSION_SECRET` | Independently generated random secret of at least 32 characters. |
+| `PUBLISH_TOKEN` | Fine-grained GitHub token restricted to `soggyfox/malahidechessclub-site` with Contents write access. |
+| `CLOUDFLARE_API_TOKEN` | Token restricted to the Cloudflare account and club zone, with Workers Scripts Edit, Workers Routes Edit, and Zone Read permissions. |
+| `CLOUDFLARE_ACCOUNT_ID` | ID of the account hosting the Worker. |
+
+Run **Deploy private club admin** from `main` in the source repository and
+turn off the dry-run option when the secrets and zone are ready. Wrangler
+installs the three application secrets as encrypted Worker bindings. Never
+commit them or enter them into chat. When rotating the admin password,
+rotate `SESSION_SECRET` too and redeploy to revoke active sessions.
+The publishing repository must have `content/videos.json` and
+`content/site-copy.json` and copy them into `source/site/content/` in its
+Pages workflow before deploying the Worker. Until the Worker is deployed,
+the public `/admin` path shows an availability notice and does not
+accept passwords. After deployment, verify `/admin` shows the login over
+HTTPS, `/videos/` is in public navigation, and `/drama/` stays unlisted
+and marked `noindex`.
+
+For local development with Node 24, install dependencies in both `site/`
+and `site/admin-worker/`, set dummy bindings in an ignored
+`site/admin-worker/.dev.vars`, and run
+`npm --prefix site/admin-worker run dev -- --infer-origin-from-routes=false --upstream-protocol=http`.
+Open `/admin` on the loopback URL printed by Wrangler.
+Use `npm --prefix site/admin-worker test` to verify the portal without any
+secrets or live GitHub writes.
 
 ## Historic results
 

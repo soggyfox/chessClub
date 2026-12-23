@@ -1,0 +1,234 @@
+import { editorialIdSchema, siteCopySchema, storiesSchema, storyDraftSchema, videosSchema, videoDraftSchema } from "../../src/editorial-schema.mjs";
+import { adminPath, copyEditor, copyPath, dashboard, dramaPath, entryDetails, entryEditor, entryList, login, videosPath } from "./pages.mjs";
+import { entryStore, InputError, maxUploadBytes, publish, siteCopyStore } from "./publishing.mjs";
+
+const cookie = "__Secure-malahide-admin";
+const ttl = 60 * 60;
+const encoder = new TextEncoder();
+const actions = new Set(["login", "logout", "photo", "event", "result"]);
+const cookieAttributes = `Path=${adminPath}; Secure; HttpOnly; SameSite=Strict`;
+const collections = [
+  { path: dramaPath, item: "story", title: "Club Drama", file: "content/stories.json", schema: storiesSchema, draft: storyDraftSchema },
+  { path: videosPath, item: "video", title: "Videos", file: "content/videos.json", schema: videosSchema, draft: videoDraftSchema },
+];
+
+function entryRoute(pathname) {
+  const path = pathname.replace(/\/$/, "");
+  const collection = collections.find(({ path: base }) => path === base || path.startsWith(`${base}/`));
+  if (!collection) return;
+  if (path === collection.path) return { path, collection };
+  if (path === `${collection.path}/new`) return { path, collection, editor: true };
+  const match = /^([^/]+)(\/edit)?$/.exec(path.slice(collection.path.length + 1));
+  if (match && editorialIdSchema.safeParse(match[1]).success) {
+    return { path, collection, id: match[1], editor: Boolean(match[2]) };
+  }
+}
+
+function copySection(path) {
+  if (path === `${copyPath}/home`) return "home";
+  if (path === `${copyPath}/visit`) return "visit";
+}
+
+function plain(message, status) {
+  return new Response(message, { status, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+}
+
+function redirect(location, sessionCookie) {
+  const headers = { Location: location, "Cache-Control": "no-store", "X-Robots-Tag": "noindex" };
+  if (sessionCookie) headers["Set-Cookie"] = sessionCookie;
+  return new Response(null, { status: 303, headers });
+}
+
+async function sign(key, value) {
+  return new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(value)));
+}
+
+async function session(key) {
+  const payload = `${Math.floor(Date.now() / 1000) + ttl}.${crypto.randomUUID()}`;
+  const signature = await sign(key, `session:${payload}`);
+  const encoded = btoa(String.fromCharCode(...signature)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+  return `${cookie}=${payload}.${encoded}; Max-Age=${ttl}; ${cookieAttributes}`;
+}
+
+async function authenticated(request, key) {
+  const value = request.headers.get("Cookie")?.split(";").map((part) => part.trim())
+    .find((part) => part.startsWith(`${cookie}=`))?.slice(cookie.length + 1);
+  const match = /^(\d{10}\.[a-f0-9-]{36})\.([a-zA-Z0-9_-]{43})$/.exec(value ?? "");
+  if (!match || Number(match[1].split(".")[0]) <= Math.floor(Date.now() / 1000)) return false;
+  const signature = Uint8Array.from(atob(match[2].replaceAll("-", "+").replaceAll("_", "/")), (char) => char.charCodeAt(0));
+  return crypto.subtle.verify("HMAC", key, signature, encoder.encode(`session:${match[1]}`));
+}
+
+async function readForm(request, maxBytes) {
+  const contentType = request.headers.get("Content-Type") ?? "";
+  if (!/^(?:application\/x-www-form-urlencoded|multipart\/form-data)(?:;|$)/i.test(contentType) || !request.body) {
+    throw new InputError("Expected a form submission.", 415);
+  }
+  if (Number(request.headers.get("Content-Length")) > maxBytes) {
+    throw new InputError("This submission is too large.", 413);
+  }
+
+  const stream = request.body.getReader();
+  const chunks = [];
+  let length = 0;
+  for (;;) {
+    const { done, value } = await stream.read();
+    if (done) break;
+    length += value.byteLength;
+    if (length > maxBytes) {
+      await stream.cancel();
+      throw new InputError("This submission is too large.", 413);
+    }
+    chunks.push(value);
+  }
+
+  try {
+    return await new Response(new Blob(chunks), { headers: { "Content-Type": contentType } }).formData();
+  } catch (error) {
+    if (!(error instanceof TypeError)) throw error;
+    throw new InputError("Could not read the submitted form.");
+  }
+}
+
+async function handleEntry(request, route, store) {
+  const { id, editor, collection } = route;
+  if (request.method === "GET") {
+    if (!id) return editor ? entryEditor(collection) : entryList(collection, await store.list());
+    const entry = await store.get(id);
+    if (!entry) return plain(`${collection.item === "story" ? "Story" : "Video"} not found.`, 404);
+    return editor ? entryEditor(collection, id, entry) : entryDetails(collection, entry, new URL(request.url).searchParams.get("saved") === "1");
+  }
+
+  let form;
+  try {
+    form = await readForm(request, 128 * 1024);
+  } catch (error) {
+    if (!(error instanceof InputError)) throw error;
+    return entryEditor(collection, id, undefined, error.message, error.status);
+  }
+
+  const fields = draftFields(collection.draft, form);
+  const result = collection.draft.safeParse(fields);
+  if (!result.success) {
+    const [issue] = result.error.issues;
+    return entryEditor(collection, id, fields, `${issue.path.join(".")}: ${issue.message}`, 400);
+  }
+
+  try {
+    const saved = await store.save(id, result.data);
+    return redirect(`${collection.path}/${saved}?saved=1`);
+  } catch (error) {
+    if (!(error instanceof InputError)) throw error;
+    return entryEditor(collection, id, fields, error.message, error.status);
+  }
+}
+
+function draftFields(schema, form) {
+  return Object.fromEntries(Object.keys(schema.shape).map((key) => {
+    const value = form.get(key);
+    return [key, typeof value === "string" ? value : ""];
+  }));
+}
+
+async function handleCopy(request, section, store) {
+  if (request.method === "GET") {
+    return copyEditor(section, await store.get(section), new URL(request.url).searchParams.get("saved") === "1");
+  }
+
+  let fields;
+  try {
+    const schema = siteCopySchema.shape[section];
+    fields = draftFields(schema, await readForm(request, 16384));
+    const result = schema.safeParse(fields);
+    if (!result.success) {
+      const [issue] = result.error.issues;
+      throw new InputError(`${issue.path.join(".")}: ${issue.message}`);
+    }
+
+    await store.save(section, result.data);
+    return redirect(`${copyPath}/${section}?saved=1`);
+  } catch (error) {
+    if (!(error instanceof InputError)) throw error;
+    return copyEditor(section, fields, false, error.message, error.status);
+  }
+}
+
+export async function handleRequest(request, env, fetcher = fetch) {
+  const url = new URL(request.url);
+  const onDashboard = url.pathname === adminPath;
+  const underAdmin = url.pathname.startsWith(`${adminPath}/`);
+  if (!onDashboard && !underAdmin) return fetcher(request, { redirect: "manual" });
+  if (url.protocol !== "https:" && !["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)) {
+    if (request.method !== "GET") return plain("HTTPS is required.", 403);
+    url.protocol = "https:";
+    return redirect(url.href);
+  }
+  if (request.method === "GET" && url.pathname === `${adminPath}/`) return redirect(`${adminPath}${url.search}`);
+  const action = underAdmin ? url.pathname.slice(adminPath.length + 1) : "";
+  const entry = entryRoute(url.pathname);
+  const section = copySection(url.pathname);
+  const posting = request.method === "POST";
+  if (!entry && !section && !onDashboard && !actions.has(action)) return plain("Not found", 404);
+  if (entry || section
+    ? request.method !== "GET" && !((section || entry?.editor) && posting)
+    : request.method !== (onDashboard ? "GET" : "POST")) return plain("Method not allowed", 405);
+  if (posting && request.headers.get("Origin") !== url.origin) return plain("Invalid request origin", 403);
+
+  if ((env.ADMIN_PASSWORD?.length ?? 0) < 20
+    || (env.SESSION_SECRET?.length ?? 0) < 32 || !env.PUBLISH_TOKEN || !env.LOGIN_LIMIT) {
+    console.error("Admin secrets or login rate limiting are missing or incorrectly configured.");
+    return plain("Admin setup is incomplete.", 503);
+  }
+
+  try {
+    const key = await crypto.subtle.importKey("raw", encoder.encode(env.SESSION_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+    if (action === "login") {
+      const { success } = await env.LOGIN_LIMIT.limit({ key: request.headers.get("CF-Connecting-IP") ?? "unknown" });
+      if (!success) return login("Too many sign-in attempts. Try again in one minute.", 429, { "Retry-After": "60" });
+      const form = await readForm(request, 4096);
+      const entered = form.get("password");
+      const returnTo = form.get("returnTo");
+      const destination = typeof returnTo === "string"
+        ? (copySection(returnTo) ? returnTo : entryRoute(returnTo)?.path) : undefined;
+      const expected = await sign(key, `password:${env.ADMIN_PASSWORD}`);
+      if (typeof entered !== "string" || entered.length > 1024
+        || !await crypto.subtle.verify("HMAC", key, expected, encoder.encode(`password:${entered}`))) {
+        return login("The password was not accepted.", 401, undefined, destination);
+      }
+      return redirect(destination ?? adminPath, await session(key));
+    }
+
+    if (!await authenticated(request, key)) {
+      if (entry) return posting ? plain(`Sign in before saving a ${entry.collection.item}.`, 401) : login(undefined, 401, undefined, entry.path);
+      if (section) return posting ? plain("Sign in before saving page text.", 401) : login(undefined, 401, undefined, url.pathname);
+      return onDashboard ? login() : plain("Sign in before publishing changes.", 401);
+    }
+    if (entry) {
+      return await handleEntry(request, entry, entryStore(entry.collection, env.PUBLISH_TOKEN, fetcher));
+    }
+    if (section) {
+      return await handleCopy(request, section, siteCopyStore(env.PUBLISH_TOKEN, fetcher));
+    }
+    if (onDashboard) {
+      return dashboard(url.searchParams.get("saved") === "1" ? "Saved. The public website will update after the publishing build passes." : undefined);
+    }
+    if (action === "logout") return redirect(adminPath, `${cookie}=; Max-Age=0; ${cookieAttributes}`);
+
+    const form = await readForm(request, action === "result" ? 16384 : maxUploadBytes + 32768);
+    await publish(action, form, env.PUBLISH_TOKEN, fetcher);
+    return redirect(`${adminPath}?saved=1`);
+  } catch (error) {
+    if (entry) {
+      console.error(`Club ${entry.collection.item} request failed:`, error instanceof Error ? error.name : "unexpected error");
+      return plain(`Could not complete the ${entry.collection.item} request. Try again later.`, 502);
+    }
+    if (error instanceof InputError) {
+      return action === "login" ? login(error.message, error.status) : dashboard(error.message, error.status);
+    }
+    console.error("Admin request failed:", error instanceof Error ? error.message : "unexpected error");
+    const message = "Could not complete the request. Try again later.";
+    return onDashboard || section || action === "login" ? plain(message, 502) : dashboard(message, 502);
+  }
+}
+
+export default { fetch: (request, env) => handleRequest(request, env) };

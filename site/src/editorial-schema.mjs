@@ -13,6 +13,25 @@ function providerUrl(host, pathname, message) {
 }
 
 const text = z.string().trim().min(1).max(160);
+const paragraph = z.string().trim().min(1).max(600);
+export const siteCopySchema = z.object({
+  home: z.object({
+    headline: text,
+    highlight: text,
+    intro: paragraph,
+  }).strict(),
+  visit: z.object({
+    subtitle: text,
+    intro: paragraph,
+    juniorsTime: text,
+    clubTime: text,
+    venue: text,
+    street: text,
+    locality: text,
+    contact: text,
+  }).strict(),
+}).strict();
+
 export const eventSchema = z.object({
   title: text,
   starts: z.string().date(),

@@ -1,13 +1,17 @@
 ---
+import copy from "../../content/site-copy.json";
+import { siteCopySchema } from "../editorial-schema.mjs";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import ExternalLink from "../components/ExternalLink.astro";
+
+const { visit } = siteCopySchema.parse(copy);
 ---
 
-<SiteLayout title="Club Night" description="Find Malahide Chess Club’s Monday meeting times and venue at St. Sylvester’s GAA Club.">
+<SiteLayout title="Club Night" description="Find Malahide Chess Club’s meeting times and venue.">
   <div class="page-heading" data-section="visit">
-    <p class="eyebrow">Mondays in Malahide</p>
+    <p class="eyebrow">{visit.subtitle}</p>
     <h1>Club Night</h1>
-    <p>Come for a friendly game, a chance to learn, or a new challenge. All levels are welcome.</p>
+    <p>{visit.intro}</p>
   </div>
 
   <div class="detail-grid">
@@ -16,11 +20,11 @@ import ExternalLink from "../components/ExternalLink.astro";
       <dl class="schedule">
         <div>
           <dt>Juniors</dt>
-          <dd>6:30–7:30 pm</dd>
+          <dd>{visit.juniorsTime}</dd>
         </div>
         <div>
           <dt>Club night</dt>
-          <dd>From 8:00 pm</dd>
+          <dd>{visit.clubTime}</dd>
         </div>
       </dl>
     </section>
@@ -28,11 +32,11 @@ import ExternalLink from "../components/ExternalLink.astro";
     <section class="panel">
       <h2>Where to find us</h2>
       <p>
-        St. Sylvester’s GAA Club<br />
-        2 Church Road, Malahide<br />
-        Co. Dublin, K36 EW81
+        {visit.venue}<br />
+        {visit.street}<br />
+        {visit.locality}
       </p>
-      <p><strong>Club-night contact:</strong> Gerry</p>
+      <p><strong>Club-night contact:</strong> {visit.contact}</p>
       <ExternalLink class="text-link" href="https://www.icu.ie/clubs/36#contact">Official club contact details</ExternalLink>
     </section>
   </div>
