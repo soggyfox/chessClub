@@ -63,6 +63,7 @@ function page(title, content, status, headers = {}) {
     .cards span{color:#56665d;font-size:.95rem}
     .forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:0 1rem;align-items:start}
     .forms .panel{margin-block:0 1rem}
+    .forms .tall{grid-row:span 2}
     .muted{color:#56665d}
     .reactions{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
     .reactions button{background:#fffefa;color:#20342d;border:1px solid #c9cdc2;border-radius:999px;font-weight:600}
@@ -132,7 +133,7 @@ ${notice(message, status)}
     <button>Publish photo</button>
   </form>
 </section>
-<section class="panel">
+<section class="panel tall">
   <h2>Upcoming event</h2>
   <p>Add an Irish Chess Union signup link, an event PDF under 5 MB, or both.</p>
   <form method="post" enctype="multipart/form-data" action="${adminPath}/event">
