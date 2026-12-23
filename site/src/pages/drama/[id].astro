@@ -1,6 +1,7 @@
 ---
 import type { InferGetStaticPropsType } from "astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import { storyReactions } from "../../editorial-schema.mjs";
 import { stories, storyDate } from "../../stories";
 
 export function getStaticPaths() {
@@ -9,6 +10,11 @@ export function getStaticPaths() {
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { story } = Astro.props;
+const comments = story.comments ?? [];
+const reactions = Object.entries(storyReactions)
+  .map(([key, emoji]) => ({ emoji, count: story.reactions?.[key as keyof typeof storyReactions] ?? 0 }))
+  .filter(({ count }) => count > 0);
+const postedTime = new Intl.DateTimeFormat("en-IE", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Dublin" });
 ---
 
 <SiteLayout title={story.title} description="A story from Malahide Chess Club." noIndex>
@@ -17,7 +23,27 @@ const { story } = Astro.props;
     <h1>{story.title}</h1>
     <p><time datetime={story.date}>{storyDate.format(new Date(story.date))}</time></p>
     <p class="story-body">{story.body}</p>
+    {reactions.length > 0 && (
+      <ul class="reactions" aria-label="Reactions">
+        {reactions.map(({ emoji, count }) => <li>{emoji} {count}</li>)}
+      </ul>
+    )}
   </article>
+
+  {comments.length > 0 && (
+    <section class="panel comments" aria-labelledby="comments-heading">
+      <h2 id="comments-heading">Comments</h2>
+      {comments.map((comment) => (
+        <article class="comment">
+          <p class="comment-meta">
+            <strong>{comment.name}</strong>
+            <time datetime={comment.postedAt}>{postedTime.format(new Date(comment.postedAt))}</time>
+          </p>
+          <p class="story-body">{comment.body}</p>
+        </article>
+      ))}
+    </section>
+  )}
 </SiteLayout>
 
 <style>
@@ -28,5 +54,41 @@ const { story } = Astro.props;
   .story-body {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+  }
+
+  .reactions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .reactions li {
+    padding: 0.2rem 0.65rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .comments {
+    margin-top: 1rem;
+  }
+
+  .comment + .comment {
+    border-top: 1px solid rgb(0 0 0 / 12%);
+    padding-top: 0.75rem;
+  }
+
+  .comment-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .comment-meta time {
+    opacity: 0.75;
   }
 </style>

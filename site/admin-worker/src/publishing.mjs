@@ -184,14 +184,26 @@ export function entryStore({ file, schema, item }, token, fetcher) {
       return (await readEntries()).find((entry) => entry.id === id);
     },
     async save(id, draft) {
-      const entry = { ...draft, id: id ?? crypto.randomUUID() };
+      const entryId = id ?? crypto.randomUUID();
       await publishCommit(github, item, async (parent) => {
         const existing = await readEntries(parent);
         if (id && !existing.some((entry) => entry.id === id)) throw new InputError(`${item[0].toUpperCase()}${item.slice(1)} not found.`, 404);
-        const entries = id ? existing.map((current) => current.id === id ? entry : current) : [...existing, entry];
+        // Editing keeps fields outside the draft, such as story comments and reactions.
+        const entries = id
+          ? existing.map((current) => current.id === id ? { ...current, ...draft, id } : current)
+          : [...existing, { ...draft, id: entryId }];
         return [jsonFile(file, entries)];
       });
-      return entry.id;
+      return entryId;
+    },
+    async update(id, kind, change) {
+      await publishCommit(github, kind, async (parent) => {
+        const existing = await readEntries(parent);
+        const current = existing.find((entry) => entry.id === id);
+        if (!current) throw new InputError(`${item[0].toUpperCase()}${item.slice(1)} not found.`, 404);
+        const entries = parse(schema, existing.map((entry) => entry === current ? change(entry) : entry));
+        return [jsonFile(file, entries)];
+      });
     },
   };
 }

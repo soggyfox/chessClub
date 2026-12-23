@@ -58,12 +58,43 @@ export const storyDraftSchema = z.object({
   date: z.string().date(),
   body: z.string().trim().min(1).max(8000),
 }).strict();
-function entriesOf(draftSchema) {
-  return z.array(draftSchema.extend({ id: editorialIdSchema }))
-    .refine((entries) => new Set(entries.map(({ id }) => id)).size === entries.length, "Entry IDs must be unique.");
+
+export const storyReactions = {
+  like: "👍",
+  heart: "❤️",
+  laugh: "😂",
+  wow: "😮",
+  sad: "😢",
+  chess: "♟️",
+};
+
+export const storyCommentDraftSchema = z.object({
+  name: z.string().trim().min(1).max(60),
+  body: z.string().trim().min(1).max(1000),
+}).strict();
+
+const storyCommentSchema = storyCommentDraftSchema.extend({
+  id: z.string().uuid(),
+  postedAt: z.string().datetime(),
+}).strict();
+
+const storySchema = storyDraftSchema.extend({
+  id: editorialIdSchema,
+  comments: z.array(storyCommentSchema).max(500).optional(),
+  reactions: z.object(Object.fromEntries(Object.keys(storyReactions)
+    .map((key) => [key, z.number().int().positive().optional()]))).strict().optional(),
+}).strict();
+
+function uniqueIds(entries) {
+  return new Set(entries.map(({ id }) => id)).size === entries.length;
 }
 
-export const storiesSchema = entriesOf(storyDraftSchema);
+function entriesOf(draftSchema) {
+  return z.array(draftSchema.extend({ id: editorialIdSchema }))
+    .refine(uniqueIds, "Entry IDs must be unique.");
+}
+
+export const storiesSchema = z.array(storySchema).refine(uniqueIds, "Entry IDs must be unique.");
 
 const videoId = /^[a-zA-Z0-9_-]{11}$/;
 const instagramPost = /^\/(?:[\w.]+\/)?(?:p|reel|tv)\/([\w-]{5,40})\/?$/;

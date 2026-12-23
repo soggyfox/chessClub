@@ -1,8 +1,9 @@
-import { editorialIdSchema, siteCopySchema, storiesSchema, storyDraftSchema, videosSchema, videoDraftSchema } from "../../src/editorial-schema.mjs";
+import { editorialIdSchema, siteCopySchema, storiesSchema, storyCommentDraftSchema, storyDraftSchema, storyReactions, videosSchema, videoDraftSchema } from "../../src/editorial-schema.mjs";
 import { adminPath, copyEditor, copyPath, dashboard, dramaPath, entryDetails, entryEditor, entryList, login, mediaPath } from "./pages.mjs";
 import { entryStore, InputError, maxUploadBytes, publish, siteCopyStore } from "./publishing.mjs";
 
 const cookie = "__Secure-malahide-admin";
+const nameCookie = "__Secure-malahide-admin-name";
 const ttl = 60 * 60;
 const encoder = new TextEncoder();
 const actions = new Set(["login", "logout", "photo", "event", "result"]);
@@ -18,10 +19,18 @@ function entryRoute(pathname) {
   if (!collection) return;
   if (path === collection.path) return { path, collection };
   if (path === `${collection.path}/new`) return { path, collection, editor: true };
-  const match = /^([^/]+)(\/edit)?$/.exec(path.slice(collection.path.length + 1));
-  if (match && editorialIdSchema.safeParse(match[1]).success) {
-    return { path, collection, id: match[1], editor: Boolean(match[2]) };
+  const match = /^([^/]+)(?:\/(edit|comment|react|comments\/([a-f0-9-]{36})\/delete))?$/.exec(path.slice(collection.path.length + 1));
+  if (!match || !editorialIdSchema.safeParse(match[1]).success) return;
+  const [, id, action, commentId] = match;
+  if (action === "edit" || !action) return { path, collection, id, editor: Boolean(action) };
+  if (collection.item === "story") {
+    return { path, collection, id, interaction: commentId ? "delete" : action, commentId, detail: `${collection.path}/${id}` };
   }
+}
+
+function pageRoute(path) {
+  const route = entryRoute(path);
+  return route?.interaction ? undefined : route;
 }
 
 function copySection(path) {
@@ -50,9 +59,21 @@ async function session(key) {
   return `${cookie}=${payload}.${encoded}; Max-Age=${ttl}; ${cookieAttributes}`;
 }
 
+function readCookie(request, name) {
+  return request.headers.get("Cookie")?.split(";").map((part) => part.trim())
+    .find((part) => part.startsWith(`${name}=`))?.slice(name.length + 1);
+}
+
+function commenterName(request) {
+  try {
+    return decodeURIComponent(readCookie(request, nameCookie) ?? "").slice(0, 60);
+  } catch {
+    return "";
+  }
+}
+
 async function authenticated(request, key) {
-  const value = request.headers.get("Cookie")?.split(";").map((part) => part.trim())
-    .find((part) => part.startsWith(`${cookie}=`))?.slice(cookie.length + 1);
+  const value = readCookie(request, cookie);
   const match = /^(\d{10}\.[a-f0-9-]{36})\.([a-zA-Z0-9_-]{43})$/.exec(value ?? "");
   if (!match || Number(match[1].split(".")[0]) <= Math.floor(Date.now() / 1000)) return false;
   const signature = Uint8Array.from(atob(match[2].replaceAll("-", "+").replaceAll("_", "/")), (char) => char.charCodeAt(0));
@@ -96,8 +117,10 @@ async function handleEntry(request, route, store) {
     if (!id) return editor ? entryEditor(collection) : entryList(collection, await store.list());
     const entry = await store.get(id);
     if (!entry) return plain(`${collection.item === "story" ? "Story" : "Post"} not found.`, 404);
-    return editor ? entryEditor(collection, id, entry) : entryDetails(collection, entry, new URL(request.url).searchParams.get("saved") === "1");
+    if (editor) return entryEditor(collection, id, entry);
+    return entryDetails(collection, entry, { saved: new URL(request.url).searchParams.get("saved") === "1", name: commenterName(request) });
   }
+  if (route.interaction) return handleInteraction(request, route, store);
 
   let form;
   try {
@@ -120,6 +143,47 @@ async function handleEntry(request, route, store) {
   } catch (error) {
     if (!(error instanceof InputError)) throw error;
     return entryEditor(collection, id, fields, error.message, error.status);
+  }
+}
+
+async function handleInteraction(request, { id, interaction, commentId, detail, collection }, store) {
+  let draft = {};
+  try {
+    const form = await readForm(request, 8192);
+    if (interaction === "comment") {
+      draft = draftFields(storyCommentDraftSchema, form);
+      const result = storyCommentDraftSchema.safeParse(draft);
+      if (!result.success) {
+        const [issue] = result.error.issues;
+        throw new InputError(`${issue.path.join(".")}: ${issue.message}`);
+      }
+      const comment = { ...result.data, id: crypto.randomUUID(), postedAt: new Date().toISOString() };
+      await store.update(id, "story comment", (story) => ({ ...story, comments: [...story.comments ?? [], comment] }));
+      const remember = `${nameCookie}=${encodeURIComponent(result.data.name)}; Max-Age=31536000; ${cookieAttributes}`;
+      return redirect(`${detail}?saved=1#comments`, remember);
+    }
+
+    if (interaction === "react") {
+      const reaction = form.get("reaction");
+      if (typeof reaction !== "string" || !Object.hasOwn(storyReactions, reaction)) throw new InputError("Choose a reaction.");
+      await store.update(id, "story reaction", (story) => ({
+        ...story,
+        reactions: { ...story.reactions, [reaction]: (story.reactions?.[reaction] ?? 0) + 1 },
+      }));
+      return redirect(`${detail}?saved=1#reactions`);
+    }
+
+    await store.update(id, "story comment removal", ({ comments = [], ...story }) => {
+      if (!comments.some((comment) => comment.id === commentId)) throw new InputError("Comment not found.", 404);
+      const remaining = comments.filter((comment) => comment.id !== commentId);
+      return remaining.length ? { ...story, comments: remaining } : story;
+    });
+    return redirect(`${detail}?saved=1#comments`);
+  } catch (error) {
+    if (!(error instanceof InputError)) throw error;
+    const entry = await store.get(id);
+    if (!entry) return plain("Story not found.", 404);
+    return entryDetails(collection, entry, { message: error.message, status: error.status, draft, name: commenterName(request) });
   }
 }
 
@@ -169,9 +233,10 @@ export async function handleRequest(request, env, fetcher = fetch, publicFetcher
   const section = copySection(url.pathname);
   const posting = request.method === "POST";
   if (!entry && !section && !onDashboard && !actions.has(action)) return plain("Not found", 404);
-  if (entry || section
-    ? request.method !== "GET" && !((section || entry?.editor) && posting)
-    : request.method !== (onDashboard ? "GET" : "POST")) return plain("Method not allowed", 405);
+  const allowed = entry?.interaction ? posting
+    : entry || section ? request.method === "GET" || Boolean((section || entry?.editor) && posting)
+    : request.method === (onDashboard ? "GET" : "POST");
+  if (!allowed) return plain("Method not allowed", 405);
   if (posting && request.headers.get("Origin") !== url.origin) return plain("Invalid request origin", 403);
 
   if (!env.ADMIN_PASSWORD || !env.SESSION_SECRET || !env.PUBLISH_TOKEN || !env.LOGIN_LIMIT) {
@@ -188,7 +253,7 @@ export async function handleRequest(request, env, fetcher = fetch, publicFetcher
       const entered = form.get("password");
       const returnTo = form.get("returnTo");
       const destination = typeof returnTo === "string"
-        ? (copySection(returnTo) ? returnTo : entryRoute(returnTo)?.path) : undefined;
+        ? (copySection(returnTo) ? returnTo : pageRoute(returnTo)?.path) : undefined;
       const expected = await sign(key, `password:${env.ADMIN_PASSWORD}`);
       if (typeof entered !== "string" || entered.length > 1024
         || !await crypto.subtle.verify("HMAC", key, expected, encoder.encode(`password:${entered}`))) {
