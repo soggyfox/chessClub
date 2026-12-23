@@ -77,11 +77,15 @@ open this settings page:
 
 | Secret | Value |
 | --- | --- |
-| `ADMIN_PASSWORD` | Unique, strong club password of at least 20 characters. |
+| `CHESS_ADMIN_PASS` | Unique, strong club password of at least 20 characters. |
 | `SESSION_SECRET` | Independently generated random secret of at least 32 characters. |
 | `PUBLISH_TOKEN` | Fine-grained GitHub token restricted to `soggyfox/malahidechessclub-site` with Contents write access. |
 | `CLOUDFLARE_API_TOKEN` | Token restricted to the Cloudflare account and club zone, with Workers Scripts Edit, Workers Routes Edit, and Zone Read permissions. |
 | `CLOUDFLARE_ACCOUNT_ID` | ID of the account hosting the Worker. |
+
+Set the club password with `gh secret set CHESS_ADMIN_PASS --repo soggyfox/chessClub`
+and enter the password at the prompt. The Worker does not use any existing
+`ADMIN_PASSWORD` secret.
 
 Run **Deploy private club admin** from `main` in the source repository and
 turn off the dry-run option when the secrets and zone are ready. Wrangler

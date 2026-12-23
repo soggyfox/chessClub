@@ -9,7 +9,7 @@
     { "pattern": "malahidechessclub.com/admin*", "zone_name": "malahidechessclub.com" }
   ],
   "secrets": {
-    "required": ["ADMIN_PASSWORD", "SESSION_SECRET", "PUBLISH_TOKEN"]
+    "required": ["CHESS_ADMIN_PASS", "SESSION_SECRET", "PUBLISH_TOKEN"]
   },
   "ratelimits": [
     { "name": "LOGIN_LIMIT", "namespace_id": "648921", "simple": { "limit": 5, "period": 60 } }

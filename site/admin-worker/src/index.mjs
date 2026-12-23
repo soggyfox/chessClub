@@ -174,7 +174,7 @@ export async function handleRequest(request, env, fetcher = fetch) {
     : request.method !== (onDashboard ? "GET" : "POST")) return plain("Method not allowed", 405);
   if (posting && request.headers.get("Origin") !== url.origin) return plain("Invalid request origin", 403);
 
-  if ((env.ADMIN_PASSWORD?.length ?? 0) < 20
+  if ((env.CHESS_ADMIN_PASS?.length ?? 0) < 20
     || (env.SESSION_SECRET?.length ?? 0) < 32 || !env.PUBLISH_TOKEN || !env.LOGIN_LIMIT) {
     console.error("Admin secrets or login rate limiting are missing or incorrectly configured.");
     return plain("Admin setup is incomplete.", 503);
@@ -190,7 +190,7 @@ export async function handleRequest(request, env, fetcher = fetch) {
       const returnTo = form.get("returnTo");
       const destination = typeof returnTo === "string"
         ? (copySection(returnTo) ? returnTo : entryRoute(returnTo)?.path) : undefined;
-      const expected = await sign(key, `password:${env.ADMIN_PASSWORD}`);
+      const expected = await sign(key, `password:${env.CHESS_ADMIN_PASS}`);
       if (typeof entered !== "string" || entered.length > 1024
         || !await crypto.subtle.verify("HMAC", key, expected, encoder.encode(`password:${entered}`))) {
         return login("The password was not accepted.", 401, undefined, destination);
