@@ -1,9 +1,8 @@
 import { z } from "astro/zod";
-import { eventSchema, pdfName, photoName, resultSchema, storiesSchema } from "../../src/editorial-schema.mjs";
+import { eventSchema, pdfName, photoName, resultSchema } from "../../src/editorial-schema.mjs";
 
 const api = "https://api.github.com/repos/soggyfox/malahidechessclub-site";
 const branch = "heads/main";
-const storiesPath = "content/stories.json";
 export const maxUploadBytes = 5 * 1024 * 1024;
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
@@ -157,23 +156,21 @@ export async function publish(kind, form, token, fetcher) {
   });
 }
 
-export function storyStore(token, fetcher) {
+export function entryStore({ file, schema, item }, token, fetcher) {
   const github = githubClient(token, fetcher);
-  const readStories = (ref = "main") => editorialEntries(github, storiesPath, ref, storiesSchema);
+  const readEntries = (ref = "main") => editorialEntries(github, file, ref, schema);
   return {
-    async list() {
-      return (await readStories()).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
-    },
+    list: () => readEntries(),
     async get(id) {
-      return (await readStories()).find((story) => story.id === id);
+      return (await readEntries()).find((entry) => entry.id === id);
     },
-    async save(id, story) {
-      const entry = { ...story, id: id ?? crypto.randomUUID() };
-      await publishCommit(github, "story", async (parent) => {
-        const existing = await readStories(parent);
-        if (id && !existing.some((item) => item.id === id)) throw new InputError("Story not found.", 404);
-        const stories = id ? existing.map((item) => item.id === id ? entry : item) : [...existing, entry];
-        return [jsonFile(storiesPath, stories)];
+    async save(id, draft) {
+      const entry = { ...draft, id: id ?? crypto.randomUUID() };
+      await publishCommit(github, item, async (parent) => {
+        const existing = await readEntries(parent);
+        if (id && !existing.some((entry) => entry.id === id)) throw new InputError(`${item[0].toUpperCase()}${item.slice(1)} not found.`, 404);
+        const entries = id ? existing.map((current) => current.id === id ? entry : current) : [...existing, entry];
+        return [jsonFile(file, entries)];
       });
       return entry.id;
     },

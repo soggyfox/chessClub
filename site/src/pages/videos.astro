@@ -1,0 +1,24 @@
+---
+import entries from "../../content/videos.json";
+import ExternalLink from "../components/ExternalLink.astro";
+import { videosSchema } from "../editorial-schema.mjs";
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const videos = videosSchema.parse(entries).reverse();
+---
+
+<SiteLayout title="Videos" description="Chess videos shared by Malahide Chess Club.">
+  <div class="page-heading" data-section="videos">
+    <p class="eyebrow">Malahide Chess Club</p>
+    <h1>Videos</h1>
+    <p>Watch chess videos shared by the club.</p>
+  </div>
+
+  <div class="content-stack">
+    {videos.length ? videos.map(({ title, url }) => (
+      <article class="panel">
+        <h2><ExternalLink href={url}>{title}</ExternalLink></h2>
+      </article>
+    )) : <p>No videos yet.</p>}
+  </div>
+</SiteLayout>

@@ -1,5 +1,6 @@
 export const adminPath = "/admin";
 export const dramaPath = `${adminPath}/drama`;
+export const videosPath = `${adminPath}/videos`;
 
 const escape = (text) => text.replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -41,7 +42,7 @@ function page(title, content, status, headers = {}) {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "no-store",
       "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
-      "Referrer-Policy": "no-referrer",
+      "Referrer-Policy": "same-origin",
       "Strict-Transport-Security": "max-age=31536000",
       "X-Content-Type-Options": "nosniff",
       "X-Robots-Tag": "noindex, nofollow",
@@ -73,6 +74,13 @@ export function dashboard(message, status = 200) {
   <form method="post" action="${adminPath}/logout"><button>Sign out</button></form>
 </div>
 ${notice(message, status)}
+<section class="panel">
+  <h2>Manage pages</h2>
+  <ul>
+    <li><a href="${dramaPath}">Club Drama</a> &ndash; add or edit unlisted stories.</li>
+    <li><a href="${videosPath}">Videos</a> &ndash; add or edit YouTube links.</li>
+  </ul>
+</section>
 <section class="panel">
   <h2>Upload a photo</h2>
   <p>Choose a JPG, PNG or WebP under 5 MB. Use a descriptive hyphenated filename and upload only photos you have permission to publish.</p>
@@ -115,41 +123,49 @@ function dateLabel(date) {
   return `<time datetime="${escape(date)}">${storyDate.format(new Date(date))}</time>`;
 }
 
-export function storyList(stories) {
-  return page("Club Drama", `<div class="header">
-  <h1>Club Drama</h1>
+export function entryList({ path, title, item }, entries) {
+  const isStory = item === "story";
+  const plural = isStory ? "stories" : "videos";
+  if (isStory) entries.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+  else entries.reverse();
+
+  return page(title, `<p><a href="${adminPath}">Back to dashboard</a></p>
+<div class="header">
+  <h1>${title}</h1>
   <form method="post" action="${adminPath}/logout"><button>Sign out</button></form>
 </div>
-<p><a href="${dramaPath}/new">New story</a></p>
-${stories.length ? stories.map(({ id, title, date }) => `<article class="panel">
-  <h2><a href="${dramaPath}/${id}">${escape(title)}</a></h2>
-  <p>${dateLabel(date)}</p>
-</article>`).join("") : "<p>No stories yet.</p>"}`, 200);
+<p><a href="${path}/new">New ${item}</a></p>
+${entries.length ? entries.map(({ id, title, date }) => `<article class="panel">
+  <h2><a href="${path}/${id}">${escape(title)}</a></h2>
+  ${isStory ? `<p>${dateLabel(date)}</p>` : ""}
+</article>`).join("") : `<p>No ${plural} yet.</p>`}`, 200);
 }
 
-export function storyDetails({ id, title, date, body }, saved) {
-  return page(title, `<p><a href="${dramaPath}">All stories</a></p>
+export function entryDetails({ path, item }, { id, title, date, body, url }, saved) {
+  const isStory = item === "story";
+  return page(title, `<p><a href="${path}">All ${isStory ? "stories" : "videos"}</a></p>
 ${saved ? notice("Saved. The public website will update after the publishing build passes.", 200) : ""}
 <article class="panel">
   <h1>${escape(title)}</h1>
-  <p>${dateLabel(date)}</p>
-  <p class="story-body">${escape(body)}</p>
-  <a href="${dramaPath}/${id}/edit">Edit story</a>
+  ${isStory ? `<p>${dateLabel(date)}</p><p class="story-body">${escape(body)}</p>` : `<p class="story-body">${escape(url)}</p>`}
+  <a href="${path}/${id}/edit">Edit ${item}</a>
 </article>`, 200);
 }
 
-export function storyEditor(id, { title = "", date = new Date().toISOString().slice(0, 10), body = "" } = {}, message, status = 200) {
-  const heading = id ? "Edit story" : "New story";
-  const back = id ? `${dramaPath}/${id}` : dramaPath;
-  return page(heading, `<p><a href="${back}">${id ? "Back to story" : "All stories"}</a></p>
+export function entryEditor({ path, item }, id, { title = "", date = new Date().toISOString().slice(0, 10), body = "", url = "" } = {}, message, status = 200) {
+  const isStory = item === "story";
+  const heading = `${id ? "Edit" : "New"} ${item}`;
+  const back = id ? `${path}/${id}` : path;
+  return page(heading, `<p><a href="${back}">${id ? `Back to ${item}` : `All ${isStory ? "stories" : "videos"}`}</a></p>
 <section class="panel">
   <h1>${heading}</h1>
   ${notice(message, status)}
-  <form method="post" action="${id ? `${back}/edit` : `${dramaPath}/new`}">
+  <form method="post" action="${id ? `${back}/edit` : `${path}/new`}">
     <label>Title <input name="title" value="${escape(title)}" maxlength="160" required></label>
-    <label>Story date <input name="date" type="date" value="${escape(date)}" required></label>
-    <label>Story <textarea name="body" maxlength="8000" rows="10" required>${escape(body)}</textarea></label>
-    <button>Save story</button>
+    ${isStory ? `<label>Story date <input name="date" type="date" value="${escape(date)}" required></label>
+    <label>Story <textarea name="body" maxlength="8000" rows="10" required>${escape(body)}</textarea></label>` :
+    `<label>YouTube video link <input type="url" name="url" value="${escape(url)}" maxlength="500" required></label>`}
+    <button>Save ${item}</button>
   </form>
 </section>`, status);
 }

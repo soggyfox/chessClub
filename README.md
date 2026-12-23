@@ -49,10 +49,11 @@ Approved submissions trigger the ordinary Pages workflow.
 
 Club stories are unlisted, not private. Anyone with the direct public link can
 read them, but the story index and individual stories are omitted from
-navigation and marked `noindex`. To create or edit a dated story, open
-`https://malahidechessclub.com/admin/drama` directly and sign in. The editor is
-not linked from the dashboard. Saves go through the ordinary Pages publishing
-workflow and become publicly readable after a successful deployment.
+navigation and marked `noindex`. Sign in to `/admin` and choose **Club Drama**
+to create or edit a dated story. Choose **Videos** to add or edit YouTube
+watch, Shorts, or share links. Videos are listed publicly at
+`https://malahidechessclub.com/videos/`. Saves go through the ordinary Pages
+publishing workflow and become readable after a successful deployment.
 
 ### Deploying the private portal
 
@@ -67,8 +68,9 @@ the public site, including `/drama`. No admin subdomain is needed. Monitor
 the GitHub Pages origin certificate after enabling the proxy, since proxying
 can interfere with Pages certificate renewal.
 
-Add these as **Actions secrets** in the source `soggyfox/chessClub` repository
-under Settings → Secrets and variables → Actions:
+Add these as [Actions secrets](https://github.com/soggyfox/chessClub/settings/secrets/actions)
+in the source `soggyfox/chessClub` repository. A repository administrator can
+open this settings page:
 
 | Secret | Value |
 | --- | --- |
@@ -83,8 +85,11 @@ turn off the dry-run option when the secrets and zone are ready. Wrangler
 installs the three application secrets as encrypted Worker bindings. Never
 commit them or enter them into chat. When rotating the admin password,
 rotate `SESSION_SECRET` too and redeploy to revoke active sessions.
-Verify that `/admin` shows the login over HTTPS and that `/` and `/drama/`
-still serve the public site.
+The publishing repository must have `content/videos.json` (start with `[]`)
+and copy it into `source/site/content/` in its Pages workflow before deploying
+the updated Worker. Verify that `/admin` shows the login over HTTPS, `/videos/`
+is in public navigation, and `/drama/` has no public navigation link and is
+marked `noindex`.
 
 For local development with Node 24, install dependencies in both `site/`
 and `site/admin-worker/`, set dummy bindings in an ignored

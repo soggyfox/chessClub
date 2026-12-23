@@ -30,12 +30,29 @@ export const resultSchema = z.object({
   url: providerUrl(/^(?:[a-z0-9-]+\.)?chess-results\.com$/, /^\/tnr\d+\.aspx$/i, "Past results must link to an HTTPS Chess-Results tournament."),
 }).strict();
 
-export const storyIdSchema = z.string().max(80).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+export const editorialIdSchema = z.string().max(80).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
   .refine((id) => id !== "new");
 export const storyDraftSchema = z.object({
   title: text,
   date: z.string().date(),
   body: z.string().trim().min(1).max(8000),
 }).strict();
-export const storiesSchema = z.array(storyDraftSchema.extend({ id: storyIdSchema }))
-  .refine((stories) => new Set(stories.map(({ id }) => id)).size === stories.length, "Story IDs must be unique.");
+function entriesOf(draftSchema) {
+  return z.array(draftSchema.extend({ id: editorialIdSchema }))
+    .refine((entries) => new Set(entries.map(({ id }) => id)).size === entries.length, "Entry IDs must be unique.");
+}
+
+export const storiesSchema = entriesOf(storyDraftSchema);
+
+const videoId = /^[a-zA-Z0-9_-]{11}$/;
+const youtubeUrl = providerUrl(/^(?:(?:www\.|m\.)?youtube\.com|youtu\.be)$/, /^\/(?:watch|shorts\/[\w-]+|[\w-]+)$/, "Use an HTTPS YouTube video link.")
+  .refine((value) => {
+    if (!URL.canParse(value)) return false;
+    const url = new URL(value);
+    if (url.hostname === "youtu.be") return videoId.test(url.pathname.slice(1));
+    if (url.pathname === "/watch") return videoId.test(url.searchParams.get("v") ?? "");
+    return url.pathname.startsWith("/shorts/") && videoId.test(url.pathname.slice("/shorts/".length));
+  }, "Use a YouTube watch, Shorts or share link.");
+
+export const videoDraftSchema = z.object({ title: text, url: youtubeUrl }).strict();
+export const videosSchema = entriesOf(videoDraftSchema);

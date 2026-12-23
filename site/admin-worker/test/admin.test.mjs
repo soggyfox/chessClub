@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import test from "node:test";
 import { handleRequest } from "../src/index.mjs";
-import { adminPath, dramaPath } from "../src/pages.mjs";
+import { adminPath, dramaPath, videosPath } from "../src/pages.mjs";
 
 const origin = "https://malahidechessclub.com";
 const env = {
@@ -62,7 +62,7 @@ test("the password protects the dashboard and publishing routes", async () => {
 });
 
 test("only /admin and its subpaths are handled by the Worker", async () => {
-  for (const path of ["/admin-notes?view=full", "/drama/the-triumph-with-grief-to-follow/"]) {
+  for (const path of ["/admin-notes?view=full", "/drama/the-triumph-with-grief-to-follow/", "/videos/"]) {
     const publicRequest = requestAt(path);
     const originResponse = new Response("Public site");
     const response = await handleRequest(publicRequest, {}, (forwarded, options) => {
@@ -131,12 +131,12 @@ test("the publishing API rejects unsupported uploads and results before touching
   assert.match(await photo.text(), /does not match its file type/);
 });
 
-test("the unlisted story editor requires admin sign-in and is not linked from the dashboard", async () => {
+test("the dashboard links to editors only after sign-in", async () => {
   const id = randomUUID();
   const detail = `${dramaPath}/${id}`;
   const unexpected = () => assert.fail("Blocked requests must not access the publishing repository");
   const handle = (req) => handleRequest(req, env, unexpected);
-  for (const path of ["/admin/drama", detail, `${detail}/edit`]) {
+  for (const path of [dramaPath, detail, `${detail}/edit`, videosPath, `${videosPath}/new`]) {
     const response = await handle(requestAt(path));
     assert.equal(response.status, 401);
     assert.equal(response.headers.get("Cache-Control"), "no-store");
@@ -146,6 +146,7 @@ test("the unlisted story editor requires admin sign-in and is not linked from th
   }
   const edit = requestAt(`${detail}/edit`, new URLSearchParams());
   assert.equal((await handle(edit)).status, 401);
+  assert.equal((await handle(requestAt(`${videosPath}/new`, new URLSearchParams()))).status, 401);
 
   const signedIn = await handle(request("/login", new URLSearchParams({
     password: env.ADMIN_PASSWORD, returnTo: detail,
@@ -154,7 +155,9 @@ test("the unlisted story editor requires admin sign-in and is not linked from th
   const Cookie = signedIn.headers.get("Set-Cookie").split(";")[0];
   const dashboard = await handle(request("", undefined, { Cookie }));
   assert.equal(dashboard.status, 200);
-  assert.ok(!(await dashboard.text()).includes(dramaPath));
+  const body = await dashboard.text();
+  assert.ok(body.includes(`href="${dramaPath}"`));
+  assert.ok(body.includes(`href="${videosPath}"`));
   const crossSite = requestAt(`${detail}/edit`, new URLSearchParams(), { Cookie, Origin: "https://another.example" });
   assert.equal((await handle(crossSite)).status, 403);
 
@@ -164,16 +167,14 @@ test("the unlisted story editor requires admin sign-in and is not linked from th
   assert.equal(unsafe.headers.get("Location"), adminPath);
 });
 
-test("admins can publish, open and edit dated stories through the Pages content file", async () => {
-  const seed = { id: "opening-night", title: "Opening Night", date: "2026-12-01", body: "An earlier story." };
-  let entries = [seed];
+function publishingRepo(file, entries) {
   let pending;
   const github = async (url, options) => {
     const path = url.replace("https://api.github.com/repos/soggyfox/malahidechessclub-site/", "");
     const payload = options.body ? JSON.parse(options.body) : undefined;
     switch (`${options.method} ${path}`) {
-      case "GET contents/content/stories.json?ref=main":
-      case "GET contents/content/stories.json?ref=parent":
+      case `GET contents/${file}?ref=main`:
+      case `GET contents/${file}?ref=parent`:
         return Response.json({ content: btoa(JSON.stringify(entries)) });
       case "GET git/ref/heads/main":
         return Response.json({ object: { sha: "parent" } });
@@ -181,9 +182,8 @@ test("admins can publish, open and edit dated stories through the Pages content 
         return Response.json({ tree: { sha: "base" } });
       case "POST git/trees":
         assert.equal(payload.tree.length, 1);
-        assert.equal(payload.tree[0].path, "content/stories.json");
+        assert.equal(payload.tree[0].path, file);
         pending = JSON.parse(payload.tree[0].content);
-        assert.deepEqual(pending[0], seed);
         return Response.json({ sha: "updated-tree" });
       case "POST git/commits":
         assert.deepEqual(payload.parents, ["parent"]);
@@ -196,6 +196,12 @@ test("admins can publish, open and edit dated stories through the Pages content 
         assert.fail(`Unexpected publishing request: ${options.method} ${path}`);
     }
   };
+  return { github, entries: () => entries };
+}
+
+test("admins can publish, open and edit dated stories through the Pages content file", async () => {
+  const seed = { id: "opening-night", title: "Opening Night", date: "2026-12-01", body: "An earlier story." };
+  const { github, entries } = publishingRepo("content/stories.json", [seed]);
   const headers = { Cookie: await login() };
   const visit = (path, form) => handleRequest(requestAt(path, form && new URLSearchParams(form), headers), env, github);
   const created = await visit(`${dramaPath}/new`, { title: "Test & story", date: "2026-12-22", body: "A club story <draft>." });
@@ -220,13 +226,43 @@ test("admins can publish, open and edit dated stories through the Pages content 
   const invalid = await visit(edit, { title: "Edited", date: "2026-02-29", body: "Revised story." });
   assert.equal(invalid.status, 400);
   assert.match(await invalid.text(), /Revised story\./);
-  assert.equal(entries[1].title, "Test & story");
+  assert.equal(entries()[1].title, "Test & story");
 
   const updated = await visit(edit, { title: "Edited", date: "2026-12-23", body: "Revised story." });
   assert.equal(updated.status, 303);
   assert.equal(updated.headers.get("Location"), `${detail}?saved=1`);
-  assert.equal(entries.length, 2);
+  assert.deepEqual(entries()[0], seed);
+  assert.equal(entries().length, 2);
   const edited = await (await visit(detail)).text();
   assert.match(edited, /<h1>Edited<\/h1>[\s\S]+datetime="2026-12-23"[\s\S]+Revised story\./);
   assert.equal((await visit(`${dramaPath}/${randomUUID()}/edit`)).status, 404);
+});
+
+test("admins can add and edit public video links without accepting lookalike or non-video URLs", async () => {
+  const { github, entries } = publishingRepo("content/videos.json", []);
+  const headers = { Cookie: await login() };
+  const visit = (path, form, fetcher = github) =>
+    handleRequest(requestAt(path, form && new URLSearchParams(form), headers), env, fetcher);
+  const newPath = `${videosPath}/new`;
+  const title = "Endgames & tactics";
+  for (const url of ["https://youtube.com.example.org/watch?v=abcdefghijk", "https://www.youtube.com/watch", "https://www.youtube.com/redirect?v=abcdefghijk"]) {
+    const invalid = await visit(newPath, { title, url }, () => assert.fail("Invalid video must not reach GitHub"));
+    assert.equal(invalid.status, 400);
+    assert.match(await invalid.text(), /role="alert"[\s\S]+YouTube/);
+  }
+
+  const url = "https://youtu.be/abcdefghijk";
+  const created = await visit(newPath, { title, url });
+  assert.equal(created.status, 303);
+  const detail = new URL(created.headers.get("Location"), origin).pathname;
+  assert.match(detail, /^\/admin\/videos\/[a-f0-9-]+$/);
+  const id = detail.split("/").at(-1);
+  assert.deepEqual(entries(), [{ id, title, url }]);
+  assert.match(await (await visit(videosPath)).text(), /Endgames &amp; tactics/);
+
+  const edit = `${detail}/edit`;
+  assert.match(await (await visit(edit)).text(), /name="url" value="https:\/\/youtu\.be\/abcdefghijk"/);
+  const revised = { title: "Updated video", url: "https://www.youtube.com/watch?v=zyxwvutsrqp" };
+  assert.equal((await visit(edit, revised)).headers.get("Location"), `${detail}?saved=1`);
+  assert.deepEqual(entries(), [{ id, ...revised }]);
 });

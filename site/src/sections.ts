@@ -27,4 +27,11 @@ export const sections = [
     piece: "♞",
     summary: "Find the best move in today’s Lichess puzzle.",
   },
+  {
+    id: "videos",
+    title: "Videos",
+    href: "/videos/",
+    piece: "♝",
+    summary: "Watch chess videos shared by the club.",
+  },
 ] as const;

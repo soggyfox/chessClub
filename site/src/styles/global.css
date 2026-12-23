@@ -266,6 +266,7 @@ main.container {
 }
 
 [data-section="puzzle"],
+[data-section="videos"],
 [data-section="drama"] {
   --accent: #643e61;
   --tint: #f1e7f2;
@@ -278,7 +279,7 @@ main.container {
 }
 
 .section-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   margin-bottom: 0.85rem;
 }
 
