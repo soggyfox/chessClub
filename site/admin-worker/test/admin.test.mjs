@@ -6,7 +6,7 @@ import { adminPath, copyPath, dramaPath, videosPath } from "../src/pages.mjs";
 
 const origin = "https://malahidechessclub.com";
 const env = {
-  CHESS_ADMIN_PASS: randomUUID(),
+  ADMIN_PASSWORD: randomUUID(),
   SESSION_SECRET: randomUUID(),
   PUBLISH_TOKEN: randomUUID(),
   LOGIN_LIMIT: { limit: async () => ({ success: true }) },
@@ -25,7 +25,7 @@ function requestAt(path, body, headers) {
 }
 
 async function login() {
-  const response = await handleRequest(request("/login", new URLSearchParams({ password: env.CHESS_ADMIN_PASS })), env);
+  const response = await handleRequest(request("/login", new URLSearchParams({ password: env.ADMIN_PASSWORD })), env);
   assert.equal(response.status, 303);
   const cookie = response.headers.get("Set-Cookie");
   assert.match(cookie, /^__Secure-malahide-admin=.*; Path=\/admin; Secure; HttpOnly; SameSite=Strict$/);
@@ -40,10 +40,7 @@ test("the password protects the dashboard and publishing routes", async () => {
   assert.match(await anonymous.text(), /Club admin login[\s\S]+action="\/admin\/login"/);
   const trailingSlash = await handleRequest(requestAt("/admin/?saved=1"), env);
   assert.equal(trailingSlash.headers.get("Location"), "/admin?saved=1");
-  const oldPassword = randomUUID();
-  const wrong = await handleRequest(request("/login", new URLSearchParams({ password: oldPassword })), {
-    ...env, ADMIN_PASSWORD: oldPassword,
-  });
+  const wrong = await handleRequest(request("/login", new URLSearchParams({ password: "wrong" })), env);
   assert.equal(wrong.status, 401);
   assert.equal(wrong.headers.has("Set-Cookie"), false);
   const blocked = await handleRequest(request("/login", new URLSearchParams()), {
@@ -153,7 +150,7 @@ test("the dashboard links to editors only after sign-in", async () => {
   assert.equal((await handle(requestAt(`${copyPath}/home`, new URLSearchParams()))).status, 401);
 
   const signedIn = await handle(request("/login", new URLSearchParams({
-    password: env.CHESS_ADMIN_PASS, returnTo: detail,
+    password: env.ADMIN_PASSWORD, returnTo: detail,
   })));
   assert.equal(signedIn.headers.get("Location"), detail);
   const Cookie = signedIn.headers.get("Set-Cookie").split(";")[0];
@@ -170,7 +167,7 @@ test("the dashboard links to editors only after sign-in", async () => {
   assert.equal((await handle(crossSiteCopy)).status, 403);
 
   const unsafe = await handle(request("/login", new URLSearchParams({
-    password: env.CHESS_ADMIN_PASS, returnTo: "//another.example/drama",
+    password: env.ADMIN_PASSWORD, returnTo: "//another.example/drama",
   })));
   assert.equal(unsafe.headers.get("Location"), adminPath);
 });
