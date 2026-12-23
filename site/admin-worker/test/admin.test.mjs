@@ -167,8 +167,10 @@ test("the dashboard links to editors only after sign-in", async () => {
   assert.equal(unsafe.headers.get("Location"), adminPath);
 });
 
-function publishingRepo(file, entries) {
+function publishingRepo(file, entries, uploadPath) {
   let pending;
+  let uploaded;
+  let blob;
   const github = async (url, options) => {
     const path = url.replace("https://api.github.com/repos/soggyfox/malahidechessclub-site/", "");
     const payload = options.body ? JSON.parse(options.body) : undefined;
@@ -180,10 +182,21 @@ function publishingRepo(file, entries) {
         return Response.json({ object: { sha: "parent" } });
       case "GET git/commits/parent":
         return Response.json({ tree: { sha: "base" } });
+      case `GET contents/${uploadPath}?ref=parent`:
+        return uploaded ? Response.json({ sha: "uploaded" }) : new Response(null, { status: 404 });
+      case "POST git/blobs":
+        assert.ok(uploadPath, "Unexpected file upload");
+        assert.equal(payload.encoding, "base64");
+        blob = payload.content;
+        return Response.json({ sha: "uploaded" });
       case "POST git/trees":
         assert.equal(payload.tree.length, 1);
-        assert.equal(payload.tree[0].path, file);
-        pending = JSON.parse(payload.tree[0].content);
+        if (uploadPath) {
+          assert.deepEqual(payload.tree[0], { path: uploadPath, mode: "100644", type: "blob", sha: "uploaded" });
+        } else {
+          assert.equal(payload.tree[0].path, file);
+          pending = JSON.parse(payload.tree[0].content);
+        }
         return Response.json({ sha: "updated-tree" });
       case "POST git/commits":
         assert.deepEqual(payload.parents, ["parent"]);
@@ -191,13 +204,39 @@ function publishingRepo(file, entries) {
       case "PATCH git/refs/heads/main":
         assert.deepEqual(payload, { sha: "commit", force: false });
         entries = pending;
+        if (uploadPath) uploaded = blob;
         return Response.json({});
       default:
         assert.fail(`Unexpected publishing request: ${options.method} ${path}`);
     }
   };
-  return { github, entries: () => entries };
+  return { github, entries: () => entries, uploaded: () => uploaded };
 }
+
+test("photo uploads publish to the gallery's source folder and cannot overwrite existing photos", async () => {
+  const { github, uploaded } = publishingRepo(undefined, undefined, "uploads/photos/club-night.png");
+  const fixture = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR1sAAAAASUVORK5CYII=";
+  const form = new FormData();
+  form.set("photo", new File([Uint8Array.from(atob(fixture), (byte) => byte.charCodeAt(0))], "club-night.png", { type: "image/png" }));
+  const headers = { Cookie: await login() };
+  const submit = () => handleRequest(request("/photo", form, headers), env, github);
+  const saved = await submit();
+  assert.equal(saved.headers.get("Location"), `${adminPath}?saved=1`);
+  assert.equal(uploaded(), fixture);
+  const duplicate = await submit();
+  assert.equal(duplicate.status, 409);
+  assert.match(await duplicate.text(), /That filename already exists/);
+});
+
+test("admins can append a standings link without replacing existing results", async () => {
+  const seed = { title: "Millennium 2024", year: 2024, url: "https://chess-results.com/tnr1170640.aspx" };
+  const draft = { title: "Millennium 2025", year: 2025, url: "https://chess-results.com/tnr1220000.aspx" };
+  const { github, entries } = publishingRepo("content/results.json", [seed]);
+  const headers = { Cookie: await login() };
+  const saved = await handleRequest(request("/result", new URLSearchParams(draft), headers), env, github);
+  assert.equal(saved.headers.get("Location"), `${adminPath}?saved=1`);
+  assert.deepEqual(entries(), [seed, draft]);
+});
 
 test("admins can publish, open and edit dated stories through the Pages content file", async () => {
   const seed = { id: "opening-night", title: "Opening Night", date: "2026-12-01", body: "An earlier story." };
