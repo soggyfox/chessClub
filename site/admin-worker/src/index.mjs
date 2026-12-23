@@ -231,4 +231,13 @@ export async function handleRequest(request, env, fetcher = fetch) {
   }
 }
 
-export default { fetch: (request, env) => handleRequest(request, env) };
+export const publicSite = "https://malahidechessclub.com";
+
+// On workers.dev there is no Pages origin behind the Worker, so send visitors to the public site.
+export function fetchPublicSite(request, options) {
+  const url = new URL(request.url);
+  if (url.origin === publicSite) return fetch(request, options);
+  return Response.redirect(`${publicSite}${url.pathname}${url.search}`, 302);
+}
+
+export default { fetch: (request, env) => handleRequest(request, env, fetchPublicSite) };

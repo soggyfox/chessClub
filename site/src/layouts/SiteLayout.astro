@@ -30,6 +30,7 @@ const navItems = [{ title: "Home", href: "/" }, ...sections];
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <title>{pageTitle}</title>
+    <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

@@ -3,11 +3,11 @@
   "name": "malahide-chess-club-admin",
   "main": "src/index.mjs",
   "compatibility_date": "2026-12-01",
-  "workers_dev": false,
+  // Served from workers.dev while DNS stays at Namecheap. To serve malahidechessclub.com/admin
+  // instead, move the zone to Cloudflare, set workers_dev to false and add:
+  // "routes": [{ "pattern": "malahidechessclub.com/admin*", "zone_name": "malahidechessclub.com" }]
+  "workers_dev": true,
   "preview_urls": false,
-  "routes": [
-    { "pattern": "malahidechessclub.com/admin*", "zone_name": "malahidechessclub.com" }
-  ],
   "secrets": {
     "required": ["ADMIN_PASSWORD", "SESSION_SECRET", "PUBLISH_TOKEN"]
   },

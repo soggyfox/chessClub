@@ -1,10 +1,18 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+
+const configured = import.meta.env.ADMIN_URL;
+const adminUrl = configured && new URL(configured).protocol === "https:" ? new URL("/admin", configured).href : undefined;
 ---
 
 <SiteLayout title="Club admin" description="Malahide Chess Club admin." noIndex>
+  {adminUrl && <meta slot="head" http-equiv="refresh" content={`0; url=${adminUrl}`} />}
   <section class="panel">
     <h1>Club admin</h1>
-    <p>The editing service is not available yet. Once it is set up, club editors can sign in and make changes here.</p>
+    {
+      adminUrl
+        ? <p>Continue to the <a href={adminUrl}>club admin sign-in</a>.</p>
+        : <p>The editing service is not available yet. Once it is set up, club editors can sign in and make changes here.</p>
+    }
   </section>
 </SiteLayout>

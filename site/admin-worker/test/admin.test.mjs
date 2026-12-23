@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import test from "node:test";
-import { handleRequest } from "../src/index.mjs";
+import { fetchPublicSite, handleRequest, publicSite } from "../src/index.mjs";
 import { adminPath, copyPath, dramaPath, videosPath } from "../src/pages.mjs";
 
 const origin = "https://malahidechessclub.com";
@@ -76,6 +76,12 @@ test("only /admin and its subpaths are handled by the Worker", async () => {
     assert.fail("Admin requests must not reach the public origin");
   });
   assert.equal(invalidAdmin.status, 404);
+});
+
+test("on workers.dev, public paths redirect to the club site instead of looping back to the Worker", async () => {
+  const response = await fetchPublicSite(new Request("https://malahide-chess-club-admin.example.workers.dev/videos/?page=2"), { redirect: "manual" });
+  assert.equal(response.status, 302);
+  assert.equal(response.headers.get("Location"), `${publicSite}/videos/?page=2`);
 });
 
 test("publishing keeps the event and attached PDF in the same commit", async () => {

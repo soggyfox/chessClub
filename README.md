@@ -40,9 +40,11 @@ GitHub Pages records when making DNS changes.
 
 ## Club editing
 
-The password-protected portal runs at `https://malahidechessclub.com/admin`
-after the Cloudflare Worker is deployed. It is not linked from the public
-site, and club editors do not need a GitHub account.
+The password-protected portal runs on Cloudflare Workers at
+`https://malahide-chess-club-admin.<account-subdomain>.workers.dev/admin`.
+Once the publishing repository's `ADMIN_URL` variable is set, the public
+`https://malahidechessclub.com/admin` page forwards there. It is not linked
+from the public site, and club editors do not need a GitHub account.
 The portal accepts JPG, PNG and WebP photos, upcoming events with an ICU
 signup link or PDF (or both), and past standings links from Chess-Results.
 **Home page** and **Club Night** open forms for updating the public headline,
@@ -60,16 +62,16 @@ publishing workflow and become readable after a successful deployment.
 
 ### Deploying the private portal
 
-The Worker uses a path-based route on the club's existing domain. Cloudflare
-requires an active zone and a proxied DNS record for `malahidechessclub.com`.
-Before changing nameservers, copy and verify the existing DNS records, including
-the GitHub Pages addresses and mail records. Keep mail records DNS-only.
-When enabling the proxy on the web records for `malahidechessclub.com`, use
-**Full (strict)** TLS with the existing valid GitHub Pages certificate. The
-Worker handles `/admin` and its subpaths; GitHub Pages remains the origin for
-the public site, including `/drama`. No admin subdomain is needed. Monitor
-the GitHub Pages origin certificate after enabling the proxy, since proxying
-can interfere with Pages certificate renewal.
+The Worker runs on its `workers.dev` address, so DNS stays at Namecheap and
+GitHub Pages keeps serving the public site. Requests outside `/admin` on the
+Worker redirect to `https://malahidechessclub.com`.
+
+To serve the portal at `malahidechessclub.com/admin` instead, move the zone to
+Cloudflare first. Copy and verify the existing DNS records, including the
+GitHub Pages addresses and mail records, and keep mail records DNS-only. Proxy
+the web records with **Full (strict)** TLS, set `workers_dev` to `false`, and
+add the route shown in `site/admin-worker/wrangler.jsonc`. Monitor the GitHub
+Pages origin certificate afterwards, since proxying can interfere with renewal.
 
 Add these as [Actions secrets](https://github.com/soggyfox/chessClub/settings/secrets/actions)
 in the source `soggyfox/chessClub` repository. A repository administrator can
@@ -80,18 +82,20 @@ open this settings page:
 | `ADMIN_PASSWORD` | Unique, strong club password of at least 20 characters. |
 | `SESSION_SECRET` | Independently generated random secret of at least 32 characters. |
 | `PUBLISH_TOKEN` | Fine-grained GitHub token restricted to `soggyfox/malahidechessclub-site` with Contents write access. |
-| `CLOUDFLARE_API_TOKEN` | Token restricted to the Cloudflare account and club zone, with Workers Scripts Edit, Workers Routes Edit, and Zone Read permissions. |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare **Edit Cloudflare Workers** template token, restricted to the club's account. |
 | `CLOUDFLARE_ACCOUNT_ID` | ID of the account hosting the Worker. |
 
 Run **Deploy private club admin** from `main` in the source repository and
-turn off the dry-run option when the secrets and zone are ready. Wrangler
+turn off the dry-run option when the secrets are ready. Wrangler
 installs the three application secrets as encrypted Worker bindings. Never
 commit them or enter them into chat. When rotating the admin password,
 rotate `SESSION_SECRET` too and redeploy to revoke active sessions.
 The publishing repository must have `content/videos.json` and
 `content/site-copy.json` and copy them into `source/site/content/` in its
-Pages workflow before deploying the Worker. Until the Worker is deployed,
-the public `/admin` path shows an availability notice and does not
+Pages workflow before deploying the Worker. After the first deployment, set
+the Worker's `https://…workers.dev` origin as the `ADMIN_URL` Actions variable
+in `soggyfox/malahidechessclub-site` and run its publishing workflow. Until
+then, the public `/admin` path shows an availability notice and does not
 accept passwords. After deployment, verify `/admin` shows the login over
 HTTPS, `/videos/` is in public navigation, and `/drama/` stays unlisted
 and marked `noindex`.
