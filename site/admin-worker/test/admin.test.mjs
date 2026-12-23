@@ -93,6 +93,14 @@ test("on workers.dev, public paths redirect to the club site instead of looping 
   assert.equal(response.headers.get("Location"), `${publicSite}/videos/?page=2`);
 });
 
+test("GitHub API calls use the content fetcher, not the public-site redirect", async () => {
+  const cookie = await login();
+  const github = async () => Response.json({ content: btoa("[]"), sha: "file" });
+  const redirectOnly = () => assert.fail("Admin GitHub calls must not use the public-site fetcher");
+  const response = await handleRequest(requestAt(dramaPath, undefined, { Cookie: cookie }), env, github, redirectOnly);
+  assert.equal(response.status, 200);
+});
+
 test("publishing keeps the event and attached PDF in the same commit", async () => {
   const cookie = await login();
   const form = new FormData();

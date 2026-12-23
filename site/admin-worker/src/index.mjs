@@ -153,11 +153,11 @@ async function handleCopy(request, section, store) {
   }
 }
 
-export async function handleRequest(request, env, fetcher = fetch) {
+export async function handleRequest(request, env, fetcher = fetch, publicFetcher = fetcher) {
   const url = new URL(request.url);
   const onDashboard = url.pathname === adminPath;
   const underAdmin = url.pathname.startsWith(`${adminPath}/`);
-  if (!onDashboard && !underAdmin) return fetcher(request, { redirect: "manual" });
+  if (!onDashboard && !underAdmin) return publicFetcher(request, { redirect: "manual" });
   if (url.protocol !== "https:" && !["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)) {
     if (request.method !== "GET") return plain("HTTPS is required.", 403);
     url.protocol = "https:";
@@ -239,4 +239,4 @@ export function fetchPublicSite(request, options) {
   return Response.redirect(`${publicSite}${url.pathname}${url.search}`, 302);
 }
 
-export default { fetch: (request, env) => handleRequest(request, env, fetchPublicSite) };
+export default { fetch: (request, env) => handleRequest(request, env, fetch, fetchPublicSite) };
