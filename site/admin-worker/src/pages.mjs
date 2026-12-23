@@ -230,7 +230,7 @@ function storyInteractions(path, { id, comments = [], reactions = {}, reactionSe
   <h2>Reactions</h2>
   ${counted(reactions)}
   ${typeof mine === "number" ? `<p class="muted">You already reacted to this story in this session.</p>` : `<details class="picker"${pickerOpen ? " open" : ""}>
-    <summary>${current ? `${storyReactions[current]} Your reaction` : "🙂 React"}</summary>
+    <summary>${current ? `${storyReactions[current]} Your reaction` : "React"}</summary>
     <form method="post" action="${base}/react">
       ${storyReactionGroups.map(({ label, options }) => `<fieldset><legend>${label}</legend>${options.map(([key, emoji, name]) =>
         `<button name="${key === current ? "remove" : "reaction"}" value="${key}" aria-label="${key === current ? `Remove ${name}` : name}" title="${name}" aria-pressed="${key === current}">${emoji}</button>`).join("")}</fieldset>`).join("")}

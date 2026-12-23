@@ -436,7 +436,7 @@ test("each sign-in has one reaction per story that it can change or remove", asy
   assert.match(mine, /<li title="White knight">♘ 1<\/li>/);
 
   const pickerPage = await open(second);
-  assert.match(pickerPage, /<summary>🙂 React<\/summary>[\s\S]+White pieces[\s\S]+Black pieces[\s\S]+value="blackQueen"/);
+  assert.match(pickerPage, /<summary>React<\/summary>[\s\S]+White pieces[\s\S]+Black pieces[\s\S]+value="blackQueen"/);
   assert.match(pickerPage, /value="angry"/);
   assert.doesNotMatch(pickerPage, /aria-pressed="true"/);
   assert.equal((await react(second, seed.id, "whiteKnight")).status, 303);
