@@ -52,10 +52,24 @@ function page(title, content, status, headers = {}) {
     .notice{border-left:4px solid #235848;padding:.75rem;background:#e3efe7}
     .error{border-color:#aa3728;background:#fce7e1}
     .story-body{white-space:pre-wrap;overflow-wrap:anywhere}
+    .topbar{background:#183c32;color:#fff}
+    .topbar div{max-width:64rem;margin:auto;padding:.75rem clamp(1rem,4vw,2.5rem);display:flex;justify-content:space-between;gap:1rem;align-items:center}
+    .topbar a{color:#fff;font-weight:bold}
+    main{max-width:64rem}
+    .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:1rem;margin:0 0 1.5rem;padding:0;list-style:none}
+    .cards a{display:block;height:100%;padding:1.1rem;background:#fffefa;border:1px solid #dedfd6;border-radius:.75rem;color:inherit;text-decoration:none}
+    .cards a:hover{border-color:#183c32;box-shadow:0 2px 8px #183c3222}
+    .cards strong{display:block;font:1.2rem Georgia,serif;margin-bottom:.3rem}
+    .cards span{color:#56665d;font-size:.95rem}
+    .tag{display:inline-block;margin-left:.4rem;padding:0 .4rem;border-radius:.3rem;background:#efe3f0;color:#643e61;font:600 .75rem system-ui,sans-serif;vertical-align:middle}
+    .forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:0 1rem;align-items:start}
+    .forms .panel{margin-block:0 1rem}
+    .muted{color:#56665d}
   </style>
 </head>
 <body>
-<main><p class="eyebrow">Malahide Chess Club</p>${content}</main>
+<header class="topbar"><div><a href="${adminPath}">Malahide Chess Club admin</a><a href="https://malahidechessclub.com/">View website ↗</a></div></header>
+<main>${content}</main>
 </body>
 </html>`, {
     status,
@@ -95,20 +109,22 @@ export function dashboard(message, status = 200) {
   <form method="post" action="${adminPath}/logout"><button>Sign out</button></form>
 </div>
 ${notice(message, status)}
-<section class="panel">
-  <h2>Manage pages</h2>
-  <ul>
-    <li><a href="${dramaPath}">Club Drama</a> &ndash; add or edit unlisted stories.</li>
-    <li><a href="${mediaPath}">Media</a> &ndash; add or edit Instagram posts and YouTube videos.</li>
-    <li><a href="${copyPath}/home">Home page</a> &ndash; edit the headline and introduction.</li>
-    <li><a href="${copyPath}/visit">Club Night</a> &ndash; edit the welcome message, times and venue.</li>
-  </ul>
-</section>
+<p class="muted">Changes appear on the public website a minute or two after saving.</p>
+<h2>Edit pages</h2>
+<ul class="cards">
+  <li><a href="${mediaPath}"><strong>Media</strong><span>Add Instagram posts and YouTube videos.</span></a></li>
+  <li><a href="${copyPath}/home"><strong>Home page</strong><span>Headline and introduction.</span></a></li>
+  <li><a href="${copyPath}/visit"><strong>Club Night</strong><span>Welcome message, times and venue.</span></a></li>
+  <li><a href="${dramaPath}"><strong>Club Drama <em class="tag">Hidden</em></strong><span>Unlisted stories, only reachable by direct link.</span></a></li>
+</ul>
+<h2>Add to the website</h2>
+<div class="forms">
 <section class="panel">
   <h2>Upload a photo</h2>
-  <p>Choose a JPG, PNG or WebP under 5 MB. Use a descriptive hyphenated filename and upload only photos you have permission to publish.</p>
+  <p>JPG, PNG or WebP under 5 MB. Photos appear on the Media page. Only upload photos you have permission to publish.</p>
   <form method="post" enctype="multipart/form-data" action="${adminPath}/photo">
     <label>Photo <input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp" required></label>
+    <label>Caption <input name="caption" maxlength="80" placeholder="Christmas Blitz 2026"></label>
     <button>Publish photo</button>
   </form>
 </section>
@@ -137,7 +153,8 @@ ${notice(message, status)}
     <label>Chess-Results link <input type="url" name="url" maxlength="500" required></label>
     <button>Publish result</button>
   </form>
-</section>`, status);
+</section>
+</div>`, status);
 }
 
 export function copyEditor(section, draft = {}, saved = false, message, status = 200) {

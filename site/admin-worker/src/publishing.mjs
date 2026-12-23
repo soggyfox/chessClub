@@ -36,17 +36,32 @@ function base64(bytes) {
   return btoa(binary);
 }
 
-async function upload(file, kind) {
+function slug(text) {
+  return text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80).replace(/-+$/, "");
+}
+
+// Phones name photos like IMG_1234.JPG, so build a valid public filename from the caption or original name.
+export function photoFilename(original, caption) {
+  const dot = original.lastIndexOf(".");
+  const extension = dot > 0 ? original.slice(dot + 1).toLowerCase() : "";
+  const base = slug(caption || (dot > 0 ? original.slice(0, dot) : original)) || "club-photo";
+  return `${base}.${extension}`;
+}
+
+async function upload(file, kind, name = file?.name) {
   if (!(file instanceof File) || !file.size) throw new InputError(`Choose a ${kind} file.`);
   if (file.size > maxUploadBytes) throw new InputError("Files must be 5 MB or less.", 413);
 
   const pattern = kind === "PDF" ? pdfName : photoName;
-  if (!pattern.test(file.name)) {
-    throw new InputError(`Use a lowercase, hyphenated ${kind} filename, such as ${kind === "PDF" ? "entry-form.pdf" : "club-night.jpg"}.`);
+  if (!pattern.test(name)) {
+    throw new InputError(kind === "PDF"
+      ? "Use a lowercase, hyphenated PDF filename, such as entry-form.pdf."
+      : "Photos must be JPG, PNG or WebP files.");
   }
 
   const bytes = new Uint8Array(await file.arrayBuffer());
-  const extension = file.name.split(".").at(-1);
+  const extension = name.split(".").at(-1);
   const startsWith = (signature) => signature.every((byte, index) => byte === bytes[index]);
   const valid = {
     pdf: () => startsWith([...encoder.encode("%PDF-")]),
@@ -59,11 +74,15 @@ async function upload(file, kind) {
   }
 
   const folder = kind === "PDF" ? "documents" : "photos";
-  return { path: `uploads/${folder}/${file.name}`, content: base64(bytes) };
+  return { path: `uploads/${folder}/${name}`, content: base64(bytes) };
 }
 
 async function prepare(kind, form) {
-  if (kind === "photo") return { file: await upload(form.get("photo"), "photo") };
+  if (kind === "photo") {
+    const photo = form.get("photo");
+    const caption = value(form, "caption");
+    return { file: await upload(photo, "photo", photo instanceof File ? photoFilename(photo.name, caption) : undefined) };
+  }
 
   if (kind === "result") {
     const entry = parse(resultSchema, { year: Number(value(form, "year")), title: value(form, "title"), url: value(form, "url") });
@@ -147,7 +166,7 @@ export async function publish(kind, form, token, fetcher) {
     if (change.file) {
       const { path, content } = change.file;
       if (await github(`contents/${path}?ref=${parent}`, "GET", undefined, true)) {
-        throw new InputError("That filename already exists. Rename the file before uploading.", 409);
+        throw new InputError("That filename already exists. Use a different caption and try again.", 409);
       }
       const { sha } = await github("git/blobs", "POST", { content, encoding: "base64" });
       tree.push({ path, mode: "100644", type: "blob", sha });

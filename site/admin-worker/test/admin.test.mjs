@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import test from "node:test";
 import { fetchPublicSite, handleRequest, publicSite } from "../src/app.mjs";
 import { adminPath, copyPath, dramaPath, mediaPath } from "../src/pages.mjs";
+import { photoFilename } from "../src/publishing.mjs";
 
 const origin = "https://malahidechessclub.com";
 const env = {
@@ -254,6 +255,12 @@ test("photo uploads publish to the gallery's source folder and cannot overwrite 
   const duplicate = await submit();
   assert.equal(duplicate.status, 409);
   assert.match(await duplicate.text(), /That filename already exists/);
+});
+
+test("phone photo filenames are renamed from the caption or original name", () => {
+  assert.equal(photoFilename("IMG_1234.JPG", "Christmas Blitz 2026!"), "christmas-blitz-2026.jpg");
+  assert.equal(photoFilename("IMG_1234.HEIC.jpeg", ""), "img-1234-heic.jpeg");
+  assert.equal(photoFilename("___.png", ""), "club-photo.png");
 });
 
 test("admins can append a standings link without replacing existing results", async () => {
