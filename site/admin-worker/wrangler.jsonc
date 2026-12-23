@@ -8,6 +8,7 @@
   // "routes": [{ "pattern": "malahidechessclub.com/admin*", "zone_name": "malahidechessclub.com" }]
   "workers_dev": true,
   "preview_urls": false,
+  "observability": { "enabled": true },
   "secrets": {
     "required": ["ADMIN_PASSWORD", "SESSION_SECRET", "PUBLISH_TOKEN"]
   },

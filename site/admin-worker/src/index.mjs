@@ -217,15 +217,16 @@ export async function handleRequest(request, env, fetcher = fetch, publicFetcher
     await publish(action, form, env.PUBLISH_TOKEN, fetcher);
     return redirect(`${adminPath}?saved=1`);
   } catch (error) {
+    const detail = error instanceof Error ? error.message : "unexpected error";
     if (entry) {
-      console.error(`Club ${entry.collection.item} request failed:`, error instanceof Error ? error.name : "unexpected error");
-      return plain(`Could not complete the ${entry.collection.item} request. Try again later.`, 502);
+      console.error(`Club ${entry.collection.item} request failed:`, detail);
+      return plain(`Could not complete the ${entry.collection.item} request: ${detail}`, 502);
     }
     if (error instanceof InputError) {
       return action === "login" ? login(error.message, error.status) : dashboard(error.message, error.status);
     }
-    console.error("Admin request failed:", error instanceof Error ? error.message : "unexpected error");
-    const message = "Could not complete the request. Try again later.";
+    console.error("Admin request failed:", detail);
+    const message = `Could not complete the request: ${detail}`;
     return onDashboard || section || action === "login" ? plain(message, 502) : dashboard(message, 502);
   }
 }
