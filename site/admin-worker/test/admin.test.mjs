@@ -155,7 +155,7 @@ test("the publishing API rejects unsupported uploads and results before touching
   assert.match(await photo.text(), /does not match its file type/);
 });
 
-test("the dashboard links to editors only after sign-in", async () => {
+test("the dashboard lists editors after sign-in but keeps Club Drama direct-only", async () => {
   const id = randomUUID();
   const detail = `${dramaPath}/${id}`;
   const unexpected = () => assert.fail("Blocked requests must not access the publishing repository");
@@ -181,7 +181,8 @@ test("the dashboard links to editors only after sign-in", async () => {
   const dashboard = await handle(request("", undefined, { Cookie }));
   assert.equal(dashboard.status, 200);
   const body = await dashboard.text();
-  assert.ok(body.includes(`href="${dramaPath}"`));
+  assert.ok(!body.includes(dramaPath));
+  assert.doesNotMatch(body, /Club Drama/);
   assert.ok(body.includes(`href="${mediaPath}"`));
   assert.ok(body.includes(`href="${copyPath}/home"`));
   assert.ok(body.includes(`href="${copyPath}/visit"`));

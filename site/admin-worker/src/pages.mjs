@@ -61,7 +61,6 @@ function page(title, content, status, headers = {}) {
     .cards a:hover{border-color:#183c32;box-shadow:0 2px 8px #183c3222}
     .cards strong{display:block;font:1.2rem Georgia,serif;margin-bottom:.3rem}
     .cards span{color:#56665d;font-size:.95rem}
-    .tag{display:inline-block;margin-left:.4rem;padding:0 .4rem;border-radius:.3rem;background:#efe3f0;color:#643e61;font:600 .75rem system-ui,sans-serif;vertical-align:middle}
     .forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:0 1rem;align-items:start}
     .forms .panel{margin-block:0 1rem}
     .muted{color:#56665d}
@@ -115,7 +114,6 @@ ${notice(message, status)}
   <li><a href="${mediaPath}"><strong>Media</strong><span>Add Instagram posts and YouTube videos.</span></a></li>
   <li><a href="${copyPath}/home"><strong>Home page</strong><span>Headline and introduction.</span></a></li>
   <li><a href="${copyPath}/visit"><strong>Club Night</strong><span>Welcome message, times and venue.</span></a></li>
-  <li><a href="${dramaPath}"><strong>Club Drama <em class="tag">Hidden</em></strong><span>Unlisted stories, only reachable by direct link.</span></a></li>
 </ul>
 <h2>Add to the website</h2>
 <div class="forms">
