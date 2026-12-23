@@ -1,5 +1,5 @@
-export const adminPath = "/secret/admin";
-export const dramaPath = "/drama";
+export const adminPath = "/admin";
+export const dramaPath = `${adminPath}/drama`;
 
 const escape = (text) => text.replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",

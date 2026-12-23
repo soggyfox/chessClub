@@ -2,17 +2,18 @@ import { storyDraftSchema, storyIdSchema } from "../../src/editorial-schema.mjs"
 import { adminPath, dashboard, dramaPath, login, storyDetails, storyEditor, storyList } from "./pages.mjs";
 import { InputError, maxUploadBytes, publish, storyStore } from "./publishing.mjs";
 
-const cookie = "__Host-malahide-admin";
+const cookie = "__Secure-malahide-admin";
 const ttl = 60 * 60;
 const encoder = new TextEncoder();
 const actions = new Set(["login", "logout", "photo", "event", "result"]);
-const cookieAttributes = "Path=/; Secure; HttpOnly; SameSite=Strict";
+const cookieAttributes = `Path=${adminPath}; Secure; HttpOnly; SameSite=Strict`;
 
 function storyRoute(pathname) {
   const path = pathname.replace(/\/$/, "");
   if (path === dramaPath) return { path };
   if (path === `${dramaPath}/new`) return { path, editor: true };
-  const match = /^\/drama\/([^/]+)(\/edit)?$/.exec(path);
+  if (!path.startsWith(`${dramaPath}/`)) return;
+  const match = /^([^/]+)(\/edit)?$/.exec(path.slice(dramaPath.length + 1));
   if (match && storyIdSchema.safeParse(match[1]).success) {
     return { path, id: match[1], editor: Boolean(match[2]) };
   }
@@ -117,14 +118,16 @@ async function handleStory(request, route, stories) {
 
 export async function handleRequest(request, env, fetcher = fetch) {
   const url = new URL(request.url);
+  const onDashboard = url.pathname === adminPath;
+  const underAdmin = url.pathname.startsWith(`${adminPath}/`);
+  if (!onDashboard && !underAdmin) return fetcher(request, { redirect: "manual" });
   if (url.protocol !== "https:" && !["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)) {
     if (request.method !== "GET") return plain("HTTPS is required.", 403);
     url.protocol = "https:";
     return redirect(url.href);
   }
-  if (request.method === "GET" && url.pathname === `${adminPath}/`) return redirect(adminPath);
-  const action = url.pathname.startsWith(`${adminPath}/`) ? url.pathname.slice(adminPath.length + 1) : "";
-  const onDashboard = url.pathname === adminPath;
+  if (request.method === "GET" && url.pathname === `${adminPath}/`) return redirect(`${adminPath}${url.search}`);
+  const action = underAdmin ? url.pathname.slice(adminPath.length + 1) : "";
   const story = storyRoute(url.pathname);
   const posting = request.method === "POST";
   if (!story && !onDashboard && !actions.has(action)) return plain("Not found", 404);

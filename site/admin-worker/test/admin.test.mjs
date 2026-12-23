@@ -4,7 +4,7 @@ import test from "node:test";
 import { handleRequest } from "../src/index.mjs";
 import { adminPath, dramaPath } from "../src/pages.mjs";
 
-const origin = "https://admin.malahidechessclub.com";
+const origin = "https://malahidechessclub.com";
 const env = {
   ADMIN_PASSWORD: randomUUID(),
   SESSION_SECRET: randomUUID(),
@@ -28,15 +28,18 @@ async function login() {
   const response = await handleRequest(request("/login", new URLSearchParams({ password: env.ADMIN_PASSWORD })), env);
   assert.equal(response.status, 303);
   const cookie = response.headers.get("Set-Cookie");
-  assert.match(cookie, /;\s*Secure;\s*HttpOnly;\s*SameSite=Strict$/);
+  assert.match(cookie, /^__Secure-malahide-admin=.*; Path=\/admin; Secure; HttpOnly; SameSite=Strict$/);
   return cookie.split(";")[0];
 }
 
 test("the password protects the dashboard and publishing routes", async () => {
-  const insecure = await handleRequest(new Request(`http://admin.malahidechessclub.com${adminPath}`), env);
+  const insecure = await handleRequest(new Request("http://malahidechessclub.com/admin"), env);
   assert.equal(insecure.headers.get("Location"), `${origin}${adminPath}`);
-  const anonymous = await handleRequest(request(), env);
-  assert.match(await anonymous.text(), /Club admin login/);
+  const anonymous = await handleRequest(requestAt("/admin"), env);
+  assert.equal(anonymous.status, 200);
+  assert.match(await anonymous.text(), /Club admin login[\s\S]+action="\/admin\/login"/);
+  const trailingSlash = await handleRequest(requestAt("/admin/?saved=1"), env);
+  assert.equal(trailingSlash.headers.get("Location"), "/admin?saved=1");
   const wrong = await handleRequest(request("/login", new URLSearchParams({ password: "wrong" })), env);
   assert.equal(wrong.status, 401);
   assert.equal(wrong.headers.has("Set-Cookie"), false);
@@ -50,12 +53,29 @@ test("the password protects the dashboard and publishing routes", async () => {
   assert.match(await admin.text(), /Upload a photo/);
   assert.equal(admin.headers.get("Cache-Control"), "no-store");
   const logout = await handleRequest(request("/logout", new URLSearchParams(), { Cookie: cookie }), env);
-  assert.match(logout.headers.get("Set-Cookie"), /Max-Age=0/);
+  assert.match(logout.headers.get("Set-Cookie"), /^__Secure-malahide-admin=; Max-Age=0; Path=\/admin;/);
 
   const invalidSession = await handleRequest(request("/result", new URLSearchParams(), { Cookie: `${cookie}x` }), env);
   assert.equal(invalidSession.status, 401);
   const crossSite = await handleRequest(request("/result", new URLSearchParams(), { Origin: "https://another.example", Cookie: cookie }), env);
   assert.equal(crossSite.status, 403);
+});
+
+test("only /admin and its subpaths are handled by the Worker", async () => {
+  for (const path of ["/admin-notes?view=full", "/drama/the-triumph-with-grief-to-follow/"]) {
+    const publicRequest = requestAt(path);
+    const originResponse = new Response("Public site");
+    const response = await handleRequest(publicRequest, {}, (forwarded, options) => {
+      assert.equal(forwarded, publicRequest);
+      assert.equal(options.redirect, "manual");
+      return originResponse;
+    });
+    assert.equal(response, originResponse);
+  }
+  const invalidAdmin = await handleRequest(requestAt("/admin/not-a-route"), env, () => {
+    assert.fail("Admin requests must not reach the public origin");
+  });
+  assert.equal(invalidAdmin.status, 404);
 });
 
 test("publishing keeps the event and attached PDF in the same commit", async () => {
@@ -116,7 +136,7 @@ test("the unlisted story editor requires admin sign-in and is not linked from th
   const detail = `${dramaPath}/${id}`;
   const unexpected = () => assert.fail("Blocked requests must not access the publishing repository");
   const handle = (req) => handleRequest(req, env, unexpected);
-  for (const path of [dramaPath, detail, `${detail}/edit`]) {
+  for (const path of ["/admin/drama", detail, `${detail}/edit`]) {
     const response = await handle(requestAt(path));
     assert.equal(response.status, 401);
     assert.equal(response.headers.get("Cache-Control"), "no-store");
@@ -183,7 +203,7 @@ test("admins can publish, open and edit dated stories through the Pages content 
   const saveLocation = new URL(created.headers.get("Location"), origin);
   assert.equal(saveLocation.search, "?saved=1");
   const detail = saveLocation.pathname;
-  assert.match(detail, /^\/drama\/[a-f0-9-]+$/);
+  assert.match(detail, /^\/admin\/drama\/[a-f0-9-]+$/);
 
   const list = await visit(dramaPath);
   assert.match(list.headers.get("X-Robots-Tag"), /noindex/);
