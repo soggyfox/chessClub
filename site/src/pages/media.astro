@@ -1,0 +1,43 @@
+---
+import entries from "../../content/videos.json";
+import ExternalLink from "../components/ExternalLink.astro";
+import { photos } from "../editorial";
+import { instagramEmbed, videosSchema } from "../editorial-schema.mjs";
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const media = videosSchema.parse(entries).reverse().map((item) => ({ ...item, embed: instagramEmbed(item.url) }));
+---
+
+<SiteLayout title="Media" description="Photos, Instagram posts and videos from Malahide Chess Club.">
+  <div class="page-heading" data-section="media">
+    <p class="eyebrow">Malahide Chess Club</p>
+    <h1>Media</h1>
+    <p>Photos, posts and videos from club nights and tournaments.</p>
+    <p><ExternalLink href="https://www.instagram.com/malahidechessclub/">Follow @malahidechessclub on Instagram</ExternalLink></p>
+  </div>
+
+  <div class="content-stack">
+    {media.length ? (
+      <ul class="media-grid">
+        {media.map(({ title, url, embed }) => (
+          <li class="panel">
+            {embed
+              ? <iframe src={embed} title={title} loading="lazy" scrolling="no"></iframe>
+              : <h2><ExternalLink href={url}>{title}</ExternalLink></h2>}
+          </li>
+        ))}
+      </ul>
+    ) : null}
+
+    {photos.length ? (
+      <section>
+        <h2>Club photos</h2>
+        <ul class="photo-grid">{photos.map(({ src, caption }) => (
+          <li><img src={src} alt={caption} loading="lazy" decoding="async" /></li>
+        ))}</ul>
+      </section>
+    ) : null}
+
+    {!media.length && !photos.length && <p>No media yet.</p>}
+  </div>
+</SiteLayout>

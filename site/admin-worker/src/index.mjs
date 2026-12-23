@@ -1,5 +1,5 @@
 import { editorialIdSchema, siteCopySchema, storiesSchema, storyDraftSchema, videosSchema, videoDraftSchema } from "../../src/editorial-schema.mjs";
-import { adminPath, copyEditor, copyPath, dashboard, dramaPath, entryDetails, entryEditor, entryList, login, videosPath } from "./pages.mjs";
+import { adminPath, copyEditor, copyPath, dashboard, dramaPath, entryDetails, entryEditor, entryList, login, mediaPath } from "./pages.mjs";
 import { entryStore, InputError, maxUploadBytes, publish, siteCopyStore } from "./publishing.mjs";
 
 const cookie = "__Secure-malahide-admin";
@@ -9,7 +9,7 @@ const actions = new Set(["login", "logout", "photo", "event", "result"]);
 const cookieAttributes = `Path=${adminPath}; Secure; HttpOnly; SameSite=Strict`;
 const collections = [
   { path: dramaPath, item: "story", title: "Club Drama", file: "content/stories.json", schema: storiesSchema, draft: storyDraftSchema },
-  { path: videosPath, item: "video", title: "Videos", file: "content/videos.json", schema: videosSchema, draft: videoDraftSchema },
+  { path: mediaPath, item: "post", title: "Media", file: "content/videos.json", schema: videosSchema, draft: videoDraftSchema },
 ];
 
 function entryRoute(pathname) {
@@ -95,7 +95,7 @@ async function handleEntry(request, route, store) {
   if (request.method === "GET") {
     if (!id) return editor ? entryEditor(collection) : entryList(collection, await store.list());
     const entry = await store.get(id);
-    if (!entry) return plain(`${collection.item === "story" ? "Story" : "Video"} not found.`, 404);
+    if (!entry) return plain(`${collection.item === "story" ? "Story" : "Post"} not found.`, 404);
     return editor ? entryEditor(collection, id, entry) : entryDetails(collection, entry, new URL(request.url).searchParams.get("saved") === "1");
   }
 

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import test from "node:test";
 import { fetchPublicSite, handleRequest, publicSite } from "../src/index.mjs";
-import { adminPath, copyPath, dramaPath, videosPath } from "../src/pages.mjs";
+import { adminPath, copyPath, dramaPath, mediaPath } from "../src/pages.mjs";
 
 const origin = "https://malahidechessclub.com";
 const env = {
@@ -71,7 +71,7 @@ test("non-empty admin secrets are accepted without a minimum length", async () =
 });
 
 test("only /admin and its subpaths are handled by the Worker", async () => {
-  for (const path of ["/admin-notes?view=full", "/drama/the-triumph-with-grief-to-follow/", "/videos/"]) {
+  for (const path of ["/admin-notes?view=full", "/drama/the-triumph-with-grief-to-follow/", "/media/"]) {
     const publicRequest = requestAt(path);
     const originResponse = new Response("Public site");
     const response = await handleRequest(publicRequest, {}, (forwarded, options) => {
@@ -88,9 +88,9 @@ test("only /admin and its subpaths are handled by the Worker", async () => {
 });
 
 test("on workers.dev, public paths redirect to the club site instead of looping back to the Worker", async () => {
-  const response = await fetchPublicSite(new Request("https://malahide-chess-club-admin.example.workers.dev/videos/?page=2"), { redirect: "manual" });
+  const response = await fetchPublicSite(new Request("https://malahide-chess-club-admin.example.workers.dev/media/?page=2"), { redirect: "manual" });
   assert.equal(response.status, 302);
-  assert.equal(response.headers.get("Location"), `${publicSite}/videos/?page=2`);
+  assert.equal(response.headers.get("Location"), `${publicSite}/media/?page=2`);
 });
 
 test("GitHub API calls use the content fetcher, not the public-site redirect", async () => {
@@ -159,7 +159,7 @@ test("the dashboard links to editors only after sign-in", async () => {
   const detail = `${dramaPath}/${id}`;
   const unexpected = () => assert.fail("Blocked requests must not access the publishing repository");
   const handle = (req) => handleRequest(req, env, unexpected);
-  for (const path of [dramaPath, detail, `${detail}/edit`, videosPath, `${videosPath}/new`, `${copyPath}/home`, `${copyPath}/visit`]) {
+  for (const path of [dramaPath, detail, `${detail}/edit`, mediaPath, `${mediaPath}/new`, `${copyPath}/home`, `${copyPath}/visit`]) {
     const response = await handle(requestAt(path));
     assert.equal(response.status, 401);
     assert.equal(response.headers.get("Cache-Control"), "no-store");
@@ -169,7 +169,7 @@ test("the dashboard links to editors only after sign-in", async () => {
   }
   const edit = requestAt(`${detail}/edit`, new URLSearchParams());
   assert.equal((await handle(edit)).status, 401);
-  assert.equal((await handle(requestAt(`${videosPath}/new`, new URLSearchParams()))).status, 401);
+  assert.equal((await handle(requestAt(`${mediaPath}/new`, new URLSearchParams()))).status, 401);
   assert.equal((await handle(requestAt(`${copyPath}/home`, new URLSearchParams()))).status, 401);
 
   const signedIn = await handle(request("/login", new URLSearchParams({
@@ -181,7 +181,7 @@ test("the dashboard links to editors only after sign-in", async () => {
   assert.equal(dashboard.status, 200);
   const body = await dashboard.text();
   assert.ok(body.includes(`href="${dramaPath}"`));
-  assert.ok(body.includes(`href="${videosPath}"`));
+  assert.ok(body.includes(`href="${mediaPath}"`));
   assert.ok(body.includes(`href="${copyPath}/home"`));
   assert.ok(body.includes(`href="${copyPath}/visit"`));
   const crossSite = requestAt(`${detail}/edit`, new URLSearchParams(), { Cookie, Origin: "https://another.example" });
@@ -339,31 +339,31 @@ test("admins can publish, open and edit dated stories through the Pages content 
   assert.equal((await visit(`${dramaPath}/${randomUUID()}/edit`)).status, 404);
 });
 
-test("admins can add and edit public video links without accepting lookalike or non-video URLs", async () => {
+test("admins can add and edit Instagram and YouTube media links without accepting lookalike URLs", async () => {
   const { github, entries } = publishingRepo("content/videos.json", []);
   const headers = { Cookie: await login() };
   const visit = (path, form, fetcher = github) =>
     handleRequest(requestAt(path, form && new URLSearchParams(form), headers), env, fetcher);
-  const newPath = `${videosPath}/new`;
+  const newPath = `${mediaPath}/new`;
   const title = "Endgames & tactics";
-  for (const url of ["https://youtube.com.example.org/watch?v=abcdefghijk", "https://www.youtube.com/watch", "https://www.youtube.com/redirect?v=abcdefghijk"]) {
-    const invalid = await visit(newPath, { title, url }, () => assert.fail("Invalid video must not reach GitHub"));
+  for (const url of ["https://youtube.com.example.org/watch?v=abcdefghijk", "https://www.youtube.com/watch", "https://www.youtube.com/redirect?v=abcdefghijk", "https://instagram.com.example.org/p/DhQc6AYFzwV/", "https://www.instagram.com/malahidechessclub/"]) {
+    const invalid = await visit(newPath, { title, url }, () => assert.fail("Invalid media must not reach GitHub"));
     assert.equal(invalid.status, 400);
-    assert.match(await invalid.text(), /role="alert"[\s\S]+YouTube/);
+    assert.match(await invalid.text(), /role="alert"[\s\S]+YouTube video or Instagram post/);
   }
 
   const url = "https://youtu.be/abcdefghijk";
   const created = await visit(newPath, { title, url });
   assert.equal(created.status, 303);
   const detail = new URL(created.headers.get("Location"), origin).pathname;
-  assert.match(detail, /^\/admin\/videos\/[a-f0-9-]+$/);
+  assert.match(detail, /^\/admin\/media\/[a-f0-9-]+$/);
   const id = detail.split("/").at(-1);
   assert.deepEqual(entries(), [{ id, title, url }]);
-  assert.match(await (await visit(videosPath)).text(), /Endgames &amp; tactics/);
+  assert.match(await (await visit(mediaPath)).text(), /Endgames &amp; tactics/);
 
   const edit = `${detail}/edit`;
   assert.match(await (await visit(edit)).text(), /name="url" value="https:\/\/youtu\.be\/abcdefghijk"/);
-  const revised = { title: "Updated video", url: "https://www.youtube.com/watch?v=zyxwvutsrqp" };
+  const revised = { title: "Christmas Blitz", url: "https://www.instagram.com/malahidechessclub/p/DhQc6AYFzwV/" };
   assert.equal((await visit(edit, revised)).headers.get("Location"), `${detail}?saved=1`);
   assert.deepEqual(entries(), [{ id, ...revised }]);
 });

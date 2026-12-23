@@ -5,4 +5,8 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: "https://malahidechessclub.com",
   output: "static",
+  redirects: {
+    "/videos": "/media/",
+    "/gallery": "/media/",
+  },
 });

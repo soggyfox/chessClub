@@ -55,9 +55,10 @@ Approved submissions trigger the ordinary Pages workflow.
 Club stories are unlisted, not private. Anyone with the direct public link can
 read them, but the story index and individual stories are omitted from
 navigation and marked `noindex`. Sign in to `/admin` and choose **Club Drama**
-to create or edit a dated story. Choose **Videos** to add or edit YouTube
-watch, Shorts, or share links. Videos are listed publicly at
-`https://malahidechessclub.com/videos/`. Saves go through the ordinary Pages
+to create or edit a dated story. Choose **Media** to add or edit Instagram
+post or reel links and YouTube watch, Shorts, or share links. Instagram posts
+are embedded, and uploaded club photos appear below them, at
+`https://malahidechessclub.com/media/` (`/videos/` and `/gallery/` redirect there). Saves go through the ordinary Pages
 publishing workflow and become readable after a successful deployment.
 
 ### Deploying the private portal
@@ -97,7 +98,7 @@ the Worker's `https://…workers.dev` origin as the `ADMIN_URL` Actions variable
 in `soggyfox/malahidechessclub-site` and run its publishing workflow. Until
 then, the public `/admin` path shows an availability notice and does not
 accept passwords. After deployment, verify `/admin` shows the login over
-HTTPS, `/videos/` is in public navigation, and `/drama/` stays unlisted
+HTTPS, `/media/` is in public navigation, and `/drama/` stays unlisted
 and marked `noindex`.
 
 For local development with Node 24, install dependencies in both `site/`

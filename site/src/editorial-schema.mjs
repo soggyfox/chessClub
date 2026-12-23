@@ -3,13 +3,15 @@ import { z } from "astro/zod";
 export const photoName = /^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:jpg|jpeg|png|webp)$/;
 export const pdfName = /^[a-z0-9]+(?:-[a-z0-9]+)*\.pdf$/;
 
+function isProviderUrl(value, host, pathname) {
+  if (!URL.canParse(value)) return false;
+  const url = new URL(value);
+  return url.protocol === "https:" && !url.port && !url.username && !url.password
+    && host.test(url.hostname) && pathname.test(url.pathname);
+}
+
 function providerUrl(host, pathname, message) {
-  return z.string().max(500).url().refine((value) => {
-    if (!URL.canParse(value)) return false;
-    const url = new URL(value);
-    return url.protocol === "https:" && !url.port && !url.username && !url.password
-      && host.test(url.hostname) && pathname.test(url.pathname);
-  }, message);
+  return z.string().max(500).url().refine((value) => isProviderUrl(value, host, pathname), message);
 }
 
 const text = z.string().trim().min(1).max(160);
@@ -64,14 +66,27 @@ function entriesOf(draftSchema) {
 export const storiesSchema = entriesOf(storyDraftSchema);
 
 const videoId = /^[a-zA-Z0-9_-]{11}$/;
-const youtubeUrl = providerUrl(/^(?:(?:www\.|m\.)?youtube\.com|youtu\.be)$/, /^\/(?:watch|shorts\/[\w-]+|[\w-]+)$/, "Use an HTTPS YouTube video link.")
-  .refine((value) => {
-    if (!URL.canParse(value)) return false;
-    const url = new URL(value);
-    if (url.hostname === "youtu.be") return videoId.test(url.pathname.slice(1));
-    if (url.pathname === "/watch") return videoId.test(url.searchParams.get("v") ?? "");
-    return url.pathname.startsWith("/shorts/") && videoId.test(url.pathname.slice("/shorts/".length));
-  }, "Use a YouTube watch, Shorts or share link.");
+const instagramPost = /^\/(?:[\w.]+\/)?(?:p|reel|tv)\/([\w-]{5,40})\/?$/;
 
-export const videoDraftSchema = z.object({ title: text, url: youtubeUrl }).strict();
+function isYoutubeUrl(value) {
+  if (!isProviderUrl(value, /^(?:(?:www\.|m\.)?youtube\.com|youtu\.be)$/, /^\/(?:watch|shorts\/[\w-]+|[\w-]+)$/)) return false;
+  const url = new URL(value);
+  if (url.hostname === "youtu.be") return videoId.test(url.pathname.slice(1));
+  if (url.pathname === "/watch") return videoId.test(url.searchParams.get("v") ?? "");
+  return url.pathname.startsWith("/shorts/") && videoId.test(url.pathname.slice("/shorts/".length));
+}
+
+/** Returns the Instagram embed URL for a post or reel link, or undefined for other links. */
+export function instagramEmbed(value) {
+  if (!isProviderUrl(value, /^(?:www\.)?instagram\.com$/, instagramPost)) return;
+  const url = new URL(value);
+  const [, code] = instagramPost.exec(url.pathname);
+  const kind = /\/reel\//.test(url.pathname) ? "reel" : "p";
+  return `https://www.instagram.com/${kind}/${code}/embed/`;
+}
+
+const mediaUrl = z.string().max(500).url()
+  .refine((value) => isYoutubeUrl(value) || Boolean(instagramEmbed(value)), "Use an HTTPS YouTube video or Instagram post link.");
+
+export const videoDraftSchema = z.object({ title: text, url: mediaUrl }).strict();
 export const videosSchema = entriesOf(videoDraftSchema);

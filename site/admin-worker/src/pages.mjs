@@ -2,7 +2,7 @@ import { siteCopySchema } from "../../src/editorial-schema.mjs";
 
 export const adminPath = "/admin";
 export const dramaPath = `${adminPath}/drama`;
-export const videosPath = `${adminPath}/videos`;
+export const mediaPath = `${adminPath}/media`;
 export const copyPath = `${adminPath}/copy`;
 
 const copyFields = {
@@ -99,7 +99,7 @@ ${notice(message, status)}
   <h2>Manage pages</h2>
   <ul>
     <li><a href="${dramaPath}">Club Drama</a> &ndash; add or edit unlisted stories.</li>
-    <li><a href="${videosPath}">Videos</a> &ndash; add or edit YouTube links.</li>
+    <li><a href="${mediaPath}">Media</a> &ndash; add or edit Instagram posts and YouTube videos.</li>
     <li><a href="${copyPath}/home">Home page</a> &ndash; edit the headline and introduction.</li>
     <li><a href="${copyPath}/visit">Club Night</a> &ndash; edit the welcome message, times and venue.</li>
   </ul>
@@ -169,7 +169,7 @@ function dateLabel(date) {
 
 export function entryList({ path, title, item }, entries) {
   const isStory = item === "story";
-  const plural = isStory ? "stories" : "videos";
+  const plural = isStory ? "stories" : "posts";
   if (isStory) entries.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
   else entries.reverse();
 
@@ -187,7 +187,7 @@ ${entries.length ? entries.map(({ id, title, date }) => `<article class="panel">
 
 export function entryDetails({ path, item }, { id, title, date, body, url }, saved) {
   const isStory = item === "story";
-  return page(title, `<p><a href="${path}">All ${isStory ? "stories" : "videos"}</a></p>
+  return page(title, `<p><a href="${path}">All ${isStory ? "stories" : "posts"}</a></p>
 ${saved ? notice("Saved. The public website will update after the publishing build passes.", 200) : ""}
 <article class="panel">
   <h1>${escape(title)}</h1>
@@ -200,7 +200,7 @@ export function entryEditor({ path, item }, id, { title = "", date = new Date().
   const isStory = item === "story";
   const heading = `${id ? "Edit" : "New"} ${item}`;
   const back = id ? `${path}/${id}` : path;
-  return page(heading, `<p><a href="${back}">${id ? `Back to ${item}` : `All ${isStory ? "stories" : "videos"}`}</a></p>
+  return page(heading, `<p><a href="${back}">${id ? `Back to ${item}` : `All ${isStory ? "stories" : "posts"}`}</a></p>
 <section class="panel">
   <h1>${heading}</h1>
   ${notice(message, status)}
@@ -208,7 +208,7 @@ export function entryEditor({ path, item }, id, { title = "", date = new Date().
     <label>Title <input name="title" value="${escape(title)}" maxlength="160" required></label>
     ${isStory ? `<label>Story date <input name="date" type="date" value="${escape(date)}" required></label>
     <label>Story <textarea name="body" maxlength="8000" rows="10" required>${escape(body)}</textarea></label>` :
-    `<label>YouTube video link <input type="url" name="url" value="${escape(url)}" maxlength="500" required></label>`}
+    `<label>Instagram post or YouTube video link <input type="url" name="url" value="${escape(url)}" maxlength="500" required></label>`}
     <button>Save ${item}</button>
   </form>
 </section>`, status);
