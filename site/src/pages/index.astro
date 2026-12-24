@@ -5,9 +5,32 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import { sections } from "../sections";
 
 const { home } = siteCopySchema.parse(copy);
+const clubStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "SportsOrganization",
+  name: "Malahide Chess Club",
+  url: "https://malahidechessclub.com/",
+  logo: "https://malahidechessclub.com/club-logo.svg",
+  sameAs: [
+    "https://www.icu.ie/clubs/36",
+    "https://www.instagram.com/malahidechessclub/",
+  ],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "St. Sylvester's GAA Club, 2 Church Road",
+    addressLocality: "Malahide",
+    addressRegion: "County Dublin",
+    postalCode: "K36 EW81",
+    addressCountry: "IE",
+  },
+};
 ---
 
-<SiteLayout description="Join Malahide Chess Club, find tournament dates and results, or try the daily chess puzzle.">
+<SiteLayout description="Malahide Chess Club in County Dublin welcomes new and experienced players. Find club-night details, junior chess, tournaments, results and daily puzzles.">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(clubStructuredData)} />
+  </Fragment>
+
   <nav class="section-grid" aria-label="Explore the club">
     {
       sections.map(({ id, title, href, piece, summary }) => (
