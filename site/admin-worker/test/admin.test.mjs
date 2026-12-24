@@ -431,12 +431,12 @@ test("each sign-in has one reaction per story that it can change or remove", asy
   assert.equal((await react(first, seed.id, "whiteKnight")).status, 303);
   assert.deepEqual(entries()[0].reactions, { heart: 4, whiteKnight: 1 }, "changing replaces the earlier reaction");
   const mine = await open(first);
-  assert.match(mine, /<summary>♘ Your reaction<\/summary>/);
+  assert.match(mine, /<summary aria-label="Change your reaction \(White knight\)"[^>]*>♘<\/summary>/);
   assert.match(mine, /name="remove" value="whiteKnight" aria-label="Remove White knight"[^>]+aria-pressed="true"/);
   assert.match(mine, /<li title="White knight">♘ 1<\/li>/);
 
   const pickerPage = await open(second);
-  assert.match(pickerPage, /<summary>React<\/summary>[\s\S]+White pieces[\s\S]+Black pieces[\s\S]+value="blackQueen"/);
+  assert.match(pickerPage, /<details class="picker">\s*<summary aria-label="React"[^>]*><svg[\s\S]+White pieces[\s\S]+Black pieces[\s\S]+value="blackQueen"/);
   assert.match(pickerPage, /value="angry"/);
   assert.doesNotMatch(pickerPage, /aria-pressed="true"/);
   assert.equal((await react(second, seed.id, "whiteKnight")).status, 303);

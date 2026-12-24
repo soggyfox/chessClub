@@ -56,11 +56,12 @@ Club stories are unlisted, not private. Anyone with the direct public link can
 read them, but the story index and individual stories are omitted from
 navigation and marked `noindex`. The story editor is also unlisted: open
 `/admin/drama` directly on the admin Worker and sign in to create or edit a
-dated story. On a story's admin page, admins can open the **React** picker
-and choose one reaction per story per sign-in (emojis or white and black chess
-pieces); choosing another replaces it and choosing it again removes it. Admins
-can also post anonymous comments under a consistent generated alias. Comments are limited to 200 characters and cannot be deleted from the
-admin panel. Reactions and comments are saved with
+dated story. On a story's admin page, the smiley button opens the **React**
+picker. Admins can choose one reaction per story per sign-in (emojis or white
+and black chess pieces). Choosing another replaces it; choosing it again removes
+it. Admins can also post anonymous comments under a consistent generated alias.
+Comments are limited to 200 characters and cannot be deleted from the admin panel.
+Reactions and comments are saved with
 the story in `content/stories.json` and shown read-only on the public
 story page. Choose **Media** on the dashboard to add or edit Instagram
 post or reel links and YouTube watch, Shorts, or share links. Instagram posts
